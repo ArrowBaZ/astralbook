@@ -1,0 +1,14 @@
+#!/bin/sh
+# Requires Conventional Commits with a task ID: type(AB-123): subject
+# Merge, revert and fixup/squash commits are allowed through.
+msg=$(head -n 1 "$1")
+case "$msg" in
+  Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;;
+esac
+if printf '%s' "$msg" | grep -Eq '^(feat|fix|docs|test|refactor|perf|ci|build|chore|style)\(AB-[0-9]{3}\): .+'; then
+  exit 0
+fi
+echo "Commit message must look like: feat(AB-107): short summary" >&2
+echo "Got: $msg" >&2
+echo "Use the task ID from planning/BACKLOG.md. Bypass only for emergencies: git commit --no-verify" >&2
+exit 1

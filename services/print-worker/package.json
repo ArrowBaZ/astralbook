@@ -1,0 +1,16 @@
+{
+	"name": "print-worker",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Print worker: Lulu integration, job queue and PDF handoff (epic E09). Holds the Lulu shipping probe for now.",
+	"scripts": {
+		"lint": "node --check shipping-probe.mjs && node --check lib/lulu.mjs",
+		"probe": "node --env-file-if-exists=.env shipping-probe.mjs",
+		"test": "node --test test/*.test.mjs",
+		"mock": "node mock/lulu-mock.mjs"
+	},
+	"engines": {
+		"node": ">=22"
+	}
+}

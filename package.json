@@ -1,0 +1,23 @@
+{
+	"name": "astralbook",
+	"version": "0.0.0",
+	"private": true,
+	"description": "AstralBook monorepo: personalised natal-chart books",
+	"workspaces": [
+		"apps/*",
+		"services/*"
+	],
+	"scripts": {
+		"prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+		"dev": "npm run dev --workspace ecommerce-site",
+		"lint": "npm run planning:check && npm run lint --workspaces --if-present",
+		"planning:check": "node scripts/planning-check.mjs",
+		"check": "npm run check --workspaces --if-present",
+		"test": "npm run test --workspaces --if-present",
+		"e2e": "npm run e2e --workspace ecommerce-site",
+		"build": "npm run build --workspace ecommerce-site"
+	},
+	"engines": {
+		"node": ">=22"
+	}
+}

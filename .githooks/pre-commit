@@ -1,0 +1,22 @@
+#!/bin/sh
+# Fast checks on staged files only. The full suite runs in CI.
+set -e
+root=$(git rev-parse --show-toplevel)
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+if printf '%s\n' "$staged" | grep -q '^planning/'; then
+  node "$root/scripts/planning-check.mjs"
+fi
+
+# Lint staged storefront files with the workspace's ESLint config.
+files=$(printf '%s\n' "$staged" | grep -E '^apps/ecommerce-site/.*\.(ts|js|svelte)$' | sed 's#^apps/ecommerce-site/##' || true)
+if [ -n "$files" ]; then
+  cd "$root/apps/ecommerce-site"
+  # shellcheck disable=SC2086
+  npx eslint $files
+fi
+
+# Print-worker files are plain Node: syntax check them.
+for f in $(printf '%s\n' "$staged" | grep -E '^services/print-worker/.*\.mjs$' || true); do
+  node --check "$root/$f"
+done

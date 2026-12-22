@@ -1,0 +1,24 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended"],
+	"timezone": "Europe/Paris",
+	"schedule": ["before 6am on monday"],
+	"prConcurrentLimit": 3,
+	"packageRules": [
+		{
+			"description": "Group Svelte and SvelteKit updates; they move together",
+			"matchPackageNames": ["svelte", "@sveltejs/**", "svelte-check"],
+			"groupName": "svelte"
+		},
+		{
+			"description": "Paraglide and its plugin move together",
+			"matchPackageNames": ["@inlang/**"],
+			"groupName": "paraglide"
+		},
+		{
+			"description": "Wait for a week before taking a new major of any dependency",
+			"matchUpdateTypes": ["major"],
+			"minimumReleaseAge": "7 days"
+		}
+	]
+}

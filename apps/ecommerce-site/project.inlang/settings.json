@@ -1,0 +1,36 @@
+{
+	"$schema": "https://inlang.com/schema/project-settings",
+	"baseLocale": "en",
+	"locales": [
+		"en",
+		"bg",
+		"cs",
+		"da",
+		"de",
+		"el",
+		"es",
+		"et",
+		"fi",
+		"fr",
+		"ga",
+		"hr",
+		"hu",
+		"it",
+		"lt",
+		"lv",
+		"mt",
+		"nl",
+		"pl",
+		"pt",
+		"ro",
+		"sk",
+		"sl",
+		"sv"
+	],
+	"modules": [
+		"../../node_modules/@inlang/plugin-message-format/dist/index.js"
+	],
+	"plugin.inlang.messageFormat": {
+		"pathPattern": "./messages/{locale}.json"
+	}
+}

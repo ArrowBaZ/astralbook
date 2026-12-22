@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets (only the .env.example files are tracked)
+.env
+.env.*
+!.env.example
+*.pem
+service-account-key.json
+
+# Generated output: PDFs, print files, build artefacts
+/output/
+/generated/
+/build/
+/dist/
+.svelte-kit/
+.vercel/
+.netlify/
+.output/
+*.tsbuildinfo
+coverage/
+
+# Logs and OS / IDE noise
+*.log
+.DS_Store
+Thumbs.db
+.idea/workspace.xml
+
+# IDE project files (personal, not shared)
+.idea/
