@@ -30,7 +30,7 @@ The site handles all 24 EU languages. Decisions 23 to 25 in `questions.md` cover
 | AB-1003 probe run | Lulu sandbox keys, hardcover `pod_package_id` |
 | AB-104 Supabase, AB-105 bucket | Keys reported set; project and bucket setup to verify |
 | AB-106 CI goes green on GitHub | First push to the `astralbook` repo (push blocked in this session) |
-| AB-102 first commit | Done locally; pushed only after your confirmation |
+| AB-102 first commit | Committed locally (628f6ea). Push: run `! git push -u origin main` yourself |
 | AB-004 VAT (two points), AB-1209 legal name, AB-1102 sending domain, AB-1003 hardcover ID | Open items in `questions.md` (#4, #11, #12, #18) |
 
 Reply with your answers in chat, or edit the files directly. When you answer, I update the epic status and the logbook.
