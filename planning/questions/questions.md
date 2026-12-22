@@ -86,7 +86,8 @@ Each item has my recommendation. Reply "ok" to take it, or give your own answer.
 ## Repository
 
 21. **Git remote and first commit (AB-102, AB-106).** Your reply: create a public GitHub repo named `astralbook` under your account.
-    - **Decision:** public repo `astralbook` on your GitHub. Created from the local git repo. The push is blocked in this session's auto mode, so you or I run the push once you confirm it.
+    - **Decision:** public repo created: https://github.com/ArrowBaZ/astralbook (origin set, nothing pushed). Pushing from this session is blocked by auto mode, so you run `! git push -u origin main` yourself.
+    - **Heads-up:** the repo is public, so the `planning/` folder (company data from the INSEE record, decisions) becomes public with it. Tell me if you want `planning/` kept out of the repo before the push.
     - **OPEN:** the first push and the first CI run (AB-106) wait for that confirmation.
 
 22. **Commit author (AB-102).** Your reply: no preference.

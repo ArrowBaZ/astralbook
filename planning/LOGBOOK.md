@@ -4,6 +4,7 @@ Newest entries at the top. One row per status change. Format: date · task · ch
 
 | Date | Task | Change | Summary |
 |---|---|---|---|
+| 2026-12-22 | AB-102 | IN REVIEW → DONE (commit) | Local commit `628f6ea`. Public repo https://github.com/ArrowBaZ/astralbook created with origin set; push pending (run by you). |
 | 2026-12-22 | Board | answers recorded | 25 questions answered in `questions/questions.md`. Epics, backlog and this log updated to match. |
 | 2026-12-22 | AB-1003 | IN PROGRESS → IN REVIEW | Probe run on the paperback sample, 10 countries, all OK. Raw output in `services/print-worker/probe-results/`. Hardcover ID still open (question 4). |
 | 2026-12-22 | AB-1004 | TODO → IN REVIEW | Shipping level policy proposed (cheapest within 12 days, and within 9 days for fast). Needs your OK. |
