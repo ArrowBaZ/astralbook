@@ -1,7 +1,7 @@
 # E08 · Orders & Book Jobs
 
 **Goal:** reliable order state, from payment to a queued print job, with no duplicate jobs.
-**Status:** 0 of 8 done.
+**Status:** 0 of 10 done.
 
 ### AB-801 · Data model
 - **Status:** TODO · **Priority:** P0 · **Size:** M · **Depends on:** AB-104
@@ -34,3 +34,13 @@
 ### AB-808 · Order keeps the book language per line and the UI language
 - **Status:** TODO · **Priority:** P0 · **Size:** S · **Depends on:** AB-801, AB-709
 - **Acceptance:** each order line stores `book_language` (required, one of the 24 codes). The order stores `ui_locale` (language the visitor used at checkout, for emails). The book job (AB-804) uses the line language for text and the Lulu/PDF output. A test creates an order with two lines in different languages and checks both values are kept.
+
+### AB-809 · Mollie webhook: re-fetch the payment, never trust the body
+- **Status:** TODO · **Priority:** P0 · **Size:** S · **Depends on:** AB-703
+- **Acceptance:** the webhook reads only the payment ID from the form body, then fetches the payment from the Mollie API with our key and acts on that status. An unknown or unrelated payment ID writes nothing and returns 200. A test sends a forged "paid" body for an unpaid payment and checks that no order moves to PAID.
+- **Notes (2026-12-22):** Mollie sends no signature (Mollie entry in `planning/questions/questions.md`). AB-802's acceptance ("signature checked on every event") cannot be met with Mollie. Rewrite AB-802 once this task is done.
+
+### AB-810 · Order status link: unguessable token
+- **Status:** TODO · **Priority:** P1 · **Size:** S · **Depends on:** AB-801
+- **Acceptance:** the secret link carries at least 128 random bits, generated on the server. Only a hash of the token is stored. Links are not sequential and do not contain the order number or the customer name. An unknown or wrong token gets the same 404 as a missing order. The page sends `noindex` and `Referrer-Policy: no-referrer`.
+- **Notes (2026-12-22):** written from the security review. AB-806 says "secret link" with no strength rule. This must exist before AB-806 ships.

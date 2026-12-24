@@ -1,7 +1,7 @@
 # E12 · Legal, Privacy & Operations
 
 **Goal:** the site can legally sell, handles birth data properly, and fails loudly when something breaks.
-**Status:** 0 of 9 done.
+**Status:** 0 of 10 done.
 
 ### AB-1201 · Terms of sale (CGV)
 - **Status:** TODO · **Priority:** P0 · **Size:** M · **Depends on:** AB-004
@@ -46,4 +46,9 @@
 - **Decision:** `planning/questions/questions.md` #12 (company data given; legal name and contact email open)
 - **Acceptance:** company name, address, VAT number and host listed in the footer and legal page.
 - **Notes (2026-12-22):** Filled from the INSEE record: SAS, SIREN 952 850 980, VAT FR06952850980, head office 4 Chemin des Châtaigniers, 38560 Champ-sur-Drac, NAF 6201Z. Still needed: the legal name as on the Kbis, and the contact email.
+
+### AB-1210 · Birth-draft expiry and clear on order
+- **Status:** TODO · **Priority:** P1 · **Size:** S · **Depends on:** AB-604
+- **Acceptance:** the saved birth draft (`astralbook.birthDraft.v1`) expires after 7 days. It is deleted when the order is placed, and a visitor can clear it from the form. An expired draft is ignored and removed on load. A test checks expiry and removal.
+- **Notes (2026-12-22):** `src/lib/draft.ts` keeps name, date, time and place in localStorage with no expiry, so it stays on a shared computer until the browser is cleared. The 7-day window is my proposal; change it if you prefer another.
 

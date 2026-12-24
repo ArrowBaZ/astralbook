@@ -1,7 +1,7 @@
 # E01 · Foundations & Monorepo
 
 **Goal:** a clean monorepo with the agreed packages, environments and CI.
-**Status:** 7 of 14 done, 5 in review, 2 TODO. The two TODO tasks wait on your accounts, see `planning/questions/`.
+**Status:** 7 of 18 done, 5 in review, 6 TODO. AB-104 and AB-105 wait on your accounts, see `planning/questions/`. AB-115 to AB-118 come from the 2026-12-22 security review.
 
 ### AB-101 · Initialise the monorepo layout
 - **Status:** DONE · **Priority:** P0 · **Size:** S · **Depends on:** —
@@ -74,6 +74,7 @@
 
 ### AB-113 · Language switch keeps the page, the query and the cart
 - **Status:** IN REVIEW · **Priority:** P0 · **Size:** S · **Depends on:** AB-112, AB-701 (cart model, E07)
+- **Note (2026-12-22):** browser test added in `apps/ecommerce-site/e2e/locale.spec.ts`; the switch keeps route, query and typed input. Cart part still unchecked.
 - **Acceptance:** choosing another language stays on the same page with the same query string and fragment, with no full reload and no scroll jump. The cart is not lost: its state lives on the server keyed by the visitor, not in the URL or in page state. Works with and without JavaScript.
 - **Notes (2026-12-22):** `src/lib/components/LanguageSwitcher.svelte` uses `setLocale` (keeps the cookie) and `goto(..., { reset: false })` (client navigation). The cart part is a rule for E07; no cart exists yet.
 - **Left to close:** a browser test of the switch in Chrome and Safari (not run yet), and a cart check once AB-701 exists.
@@ -83,3 +84,23 @@
 - **Decision:** `planning/questions/questions.md` #24 (short list: EN, FR, DE, ES, IT, NL; to confirm)
 - **Acceptance:** the book language is one of the 24 EU languages. It defaults to the visitor language when supported, else English. Every cart line carries its own book language. The order keeps the book language per line and the visitor UI language.
 - **Notes (2026-12-22):** `src/lib/book-language.ts` (`defaultBookLanguage`, `createCartLine`, `assertBookLanguage`). Tests in `book-language.spec.ts`. The picker (AB-608), checkout display (AB-709) and order storage (AB-808) are in their epics.
+
+### AB-115 · Security headers and CSP on the storefront
+- **Status:** TODO · **Priority:** P0 · **Size:** S · **Depends on:** AB-107
+- **Acceptance:** every page response sends a `Content-Security-Policy` (SvelteKit `kit.csp`, hash or nonce, no `unsafe-inline` scripts), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `frame-ancestors 'none'`, and a `Permissions-Policy` that turns off camera, microphone and geolocation. Checked with `curl` on the built app.
+- **Notes (2026-12-22):** the security review found none of these set. `src/hooks.server.ts` handles only locale and `Vary` today. The storefront will take birth data and payments (E07), so this comes first.
+
+### AB-116 · Secret scanning in pre-commit and CI
+- **Status:** TODO · **Priority:** P0 · **Size:** S · **Depends on:** AB-103
+- **Acceptance:** a secret scanner (gitleaks or similar, choice recorded) runs on staged files in `.githooks/pre-commit` and on the full history in CI. A commit that adds a key-shaped string fails. `.env` files stay ignored. Tested once with a fake key that is never committed.
+- **Notes (2026-12-22):** no secret pattern found in tracked files or in `git log --all -p`. Real keys already sit in `apps/ecommerce-site/.env` and `services/print-worker/.env`. Both are git-ignored, but nothing automated stops one reaching a commit.
+
+### AB-117 · CI least privilege and pinned actions
+- **Status:** TODO · **Priority:** P1 · **Size:** S · **Depends on:** AB-106
+- **Acceptance:** `.github/workflows/ci.yml` sets `permissions: contents: read` at workflow level. Third-party actions are pinned to a full commit SHA (`actions/checkout`, `actions/setup-node`, `actions/upload-artifact`), and Renovate updates the SHAs. No `pull_request_target` trigger.
+- **Notes (2026-12-22):** the workflow has no `permissions:` block, so the token gets the repo default. Actions are pinned by tag only.
+
+### AB-118 · Dependency audit gate in CI
+- **Status:** TODO · **Priority:** P1 · **Size:** S · **Depends on:** AB-106
+- **Acceptance:** CI fails on high or critical advisories in production dependencies (`npm audit --omit=dev --audit-level=high`). Renovate vulnerability alerts are enabled in `renovate.json`.
+- **Notes (2026-12-22):** `npm audit --omit=dev` reports 0 vulnerabilities today. Dev dependencies are not covered by this gate yet.

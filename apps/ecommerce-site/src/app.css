@@ -1,0 +1,305 @@
+/* Celestial Editorial tokens (E02). Source: stitch_natal_chart_book/ditions_c_lestes_design_system.md */
+
+:root {
+	/* Light only, as designed in Stitch: the dark variant was never reviewed for contrast. */
+	color-scheme: light;
+
+	--color-surface: #faf8f5;
+	--color-on-surface: #232321;
+	--color-surface-container: #f2ede4;
+	--color-on-surface-variant: #65625c;
+	--color-primary: #2c2c2a;
+	--color-on-primary: #faf8f5;
+	--color-outline-variant: #e3ddd3;
+	--color-sage: #7a8b7a;
+	--color-gold: #c5a869;
+	--color-error: #9b1c1c;
+	/* Placeholder highlight on legal text still awaiting validation. */
+	--color-highlight: #fff3cd;
+
+	--font-display: 'Cormorant Garamond', Georgia, serif;
+	--font-body: 'DM Sans', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+	--space-xs: 4px;
+	--space-sm: 8px;
+	--space-md: 16px;
+	--space-lg: 24px;
+	--space-xl: 32px;
+	--space-2xl: 48px;
+	--space-3xl: 64px;
+
+	--radius: 4px;
+	--radius-sm: 2px;
+
+	--content-width: 1200px;
+	--focused-width: 960px;
+	--gutter: 16px;
+
+	/* Type scale. 11px is the floor: nothing in the UI is smaller (AB-205). */
+	--text-micro: 11px;
+	--text-caption: 12px;
+	--text-small: 13px;
+	--text-body-sm: 14px;
+
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--duration-state: 150ms;
+}
+
+@media (min-width: 720px) {
+	:root {
+		--gutter: 24px;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--color-surface);
+	color: var(--color-on-surface);
+	font-family: var(--font-body);
+	font-size: 16px;
+	line-height: 26px;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	font-weight: 500;
+	line-height: 1.15;
+	margin: 0;
+}
+
+h1 {
+	font-size: 36px;
+	line-height: 42px;
+	letter-spacing: -0.25px;
+}
+
+h2 {
+	font-size: 26px;
+	line-height: 32px;
+}
+
+h3 {
+	font-size: 22px;
+	line-height: 28px;
+	font-weight: 600;
+}
+
+p {
+	margin: 0;
+}
+
+em {
+	font-family: var(--font-display);
+	font-style: italic;
+}
+
+a {
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-on-surface);
+	outline-offset: 3px;
+}
+
+.skip-link {
+	position: absolute;
+	left: var(--gutter);
+	top: -100px;
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+	padding: var(--space-sm) var(--space-md);
+	z-index: 10;
+}
+
+.skip-link:focus {
+	top: var(--space-sm);
+}
+
+.eyebrow {
+	font-family: var(--font-body);
+	font-size: var(--text-caption);
+	font-weight: 500;
+	letter-spacing: 0.6px;
+	text-transform: uppercase;
+	color: var(--color-on-surface-variant);
+}
+
+.mono {
+	font-family: var(--font-mono);
+	font-size: var(--text-small);
+	letter-spacing: 0.2px;
+	font-variant-numeric: tabular-nums;
+}
+
+.container {
+	width: min(100% - 2 * var(--gutter), var(--content-width));
+	margin-inline: auto;
+}
+
+.container-focused {
+	width: min(100% - 2 * var(--gutter), var(--focused-width));
+	margin-inline: auto;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* Form controls (AB-203). Default, hover, focus, disabled and error states. */
+.field {
+	display: grid;
+	gap: var(--space-xs);
+	margin-block: var(--space-md);
+}
+
+.field > label,
+.field-label {
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.3px;
+}
+
+input[type='text'],
+input[type='date'],
+input[type='time'],
+input:not([type]),
+select,
+textarea {
+	font: inherit;
+	color: var(--color-on-surface);
+	background: var(--color-surface);
+	border: 1px solid var(--color-outline-variant);
+	border-radius: var(--radius-sm);
+	padding: 10px var(--space-md);
+	min-height: 44px;
+	width: 100%;
+	transition: border-color var(--duration-state) ease-out;
+}
+
+textarea {
+	min-height: 96px;
+	resize: vertical;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+	border-color: var(--color-on-surface-variant);
+}
+
+input:disabled,
+select:disabled {
+	background: var(--color-surface-container);
+	color: var(--color-on-surface-variant);
+	cursor: not-allowed;
+}
+
+input[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+	border-color: var(--color-error);
+}
+
+input[type='checkbox'] {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	accent-color: var(--color-primary);
+}
+
+.hint {
+	font-size: var(--text-small);
+	line-height: 19px;
+	color: var(--color-on-surface-variant);
+}
+
+/* Small uppercase label above a heading. Pages that need another size or colour override it locally. */
+.kicker {
+	font-size: var(--text-micro);
+	font-weight: 500;
+	letter-spacing: 0.8px;
+	text-transform: uppercase;
+	color: var(--color-on-surface-variant);
+}
+
+.error {
+	font-size: var(--text-small);
+	line-height: 19px;
+	color: var(--color-error);
+}
+
+/* Cards (AB-203): 1px hairline, no shadow. */
+.card {
+	background: var(--color-surface-container);
+	border: 1px solid var(--color-outline-variant);
+	border-radius: var(--radius);
+	padding: var(--space-lg);
+}
+
+/* Buttons (AB-203): 4px radius, primary is charcoal with alabaster text. */
+.button,
+.language-switcher > button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-sm);
+	white-space: nowrap;
+	min-height: 48px;
+	padding: 0 var(--space-lg);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: 0.3px;
+	text-decoration: none;
+	color: var(--color-on-primary);
+	background: var(--color-primary);
+	border: 1px solid var(--color-primary);
+	border-radius: var(--radius);
+	cursor: pointer;
+	transition:
+		background-color var(--duration-state) ease-out,
+		color var(--duration-state) ease-out;
+}
+
+.button:hover {
+	background: var(--color-on-surface-variant);
+	border-color: var(--color-on-surface-variant);
+}
+
+.button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.button-secondary,
+.language-switcher > button {
+	color: var(--color-on-surface);
+	background: transparent;
+	border-color: var(--color-outline-variant);
+}
+
+.button-secondary:hover,
+.language-switcher > button:hover {
+	color: var(--color-on-surface);
+	background: var(--color-surface-container);
+	border-color: var(--color-on-surface-variant);
+}

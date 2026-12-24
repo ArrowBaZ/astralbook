@@ -4,6 +4,26 @@ Newest entries at the top. One row per status change. Format: date · task · ch
 
 | Date | Task | Change | Summary |
 |---|---|---|---|
+| 2026-12-22 | Board | status check against code | Storefront checked in the browser: home, `/create`, preview, cart drawer, `/checkout` all reachable; 14 e2e tests pass on the dev server. Statuses updated below. Index counts recomputed from the epics (total is 129). |
+| 2026-12-22 | AB-709 | correction | The earlier row for AB-608 / AB-709 / AB-808 said per-line language was on the cart and checkout. The code does not show it yet. AB-709 stays TODO. |
+| 2026-12-22 | AB-201 | TODO → IN REVIEW | Design tokens in `src/app.css`, used by the pages. File not committed yet. |
+| 2026-12-22 | AB-203 | TODO → IN REVIEW | Base components in `src/lib/components`: header, stepper, cover, cart drawer, language switcher, natal wheel, zodiac glyphs. No Storybook yet (AB-204). |
+| 2026-12-22 | AB-501 | TODO → IN REVIEW | Home page: hero, editions, journal sections. Mobile QA still open (AB-506). |
+| 2026-12-22 | AB-502 | TODO → IN REVIEW | PDP: gallery and 1/2/3 book bundle selector with discount. Shipping saving per bundle still missing (AB-1005). |
+| 2026-12-22 | AB-504 | TODO → IN REVIEW | Header built and the language switcher is in it. Footer has no legal or contact links yet. |
+| 2026-12-22 | AB-601 | TODO → IN REVIEW | Step 1: first name, dedication, unknown birth time option. |
+| 2026-12-22 | AB-602 | TODO → IN REVIEW | Step 2: date, time and place validated in the browser. No timezone shown back, no server validation (AB-307). |
+| 2026-12-22 | AB-608 | TODO → IN REVIEW | Book language picker on step 2, saved with the draft. Not yet shown on preview or cart (AB-709). |
+| 2026-12-22 | AB-113 | note | Browser test added in `e2e/locale.spec.ts` and passing. Cart part still unchecked. |
+| 2026-12-22 | AB-503, AB-505, AB-603, AB-604, AB-606, AB-607, AB-701, AB-702, AB-703, AB-704, AB-709 | notes | Still TODO. Notes say what is built and what is missing. Checkout submit is a no-op and prices are set in the browser (fix before payment). |
+| 2026-12-22 | AB-1307 | added | Security review: private pages (birth form, cart, checkout, order status) get `noindex`; robots.txt blocks cart and checkout. Depends on AB-1304. |
+| 2026-12-22 | AB-1210 | added | Security review: birth draft in localStorage expires after 7 days and is cleared on order. Depends on AB-604. |
+| 2026-12-22 | AB-810 | added | Security review: order status link carries 128+ random bits, only a hash stored, same 404 for wrong token. Depends on AB-801. |
+| 2026-12-22 | AB-809 | added | Security review: Mollie webhook re-fetches the payment from the API and never trusts the body. AB-802 signature rule does not fit Mollie. |
+| 2026-12-22 | AB-118 | added | Security review: `npm audit --omit=dev` gate in CI (high and critical), Renovate vulnerability alerts. Depends on AB-106. |
+| 2026-12-22 | AB-117 | added | Security review: CI `permissions: contents: read`, third-party actions pinned to SHA. Depends on AB-106. |
+| 2026-12-22 | AB-116 | added | Security review: secret scanner in pre-commit and CI; real keys sit in git-ignored `.env` files. Depends on AB-103. |
+| 2026-12-22 | AB-115 | added | Security review: storefront sends no security headers today. Add CSP, HSTS, nosniff, referrer and frame policies. Depends on AB-107. |
 | 2026-12-22 | AB-102 | IN REVIEW → DONE (commit) | Local commit `628f6ea`. Public repo https://github.com/ArrowBaZ/astralbook created with origin set; push pending (run by you). |
 | 2026-12-22 | Board | answers recorded | 25 questions answered in `questions/questions.md`. Epics, backlog and this log updated to match. |
 | 2026-12-22 | AB-1003 | IN PROGRESS → IN REVIEW | Probe run on the paperback sample, 10 countries, all OK. Raw output in `services/print-worker/probe-results/`. Hardcover ID still open (question 4). |

@@ -1,7 +1,7 @@
 # E13 · Acquisition: SEO, Journal, Horoscope & Video
 
 **Goal:** organic and recurring traffic that leads to the configurator.
-**Status:** 0 of 6 done.
+**Status:** 0 of 7 done.
 
 ### AB-1301 · Journal (blog) pipeline
 - **Status:** TODO · **Priority:** P1 · **Size:** M · **Depends on:** AB-107
@@ -28,3 +28,8 @@
 ### AB-1306 · Promo video (25–30 s)
 - **Status:** TODO · **Priority:** P2 · **Size:** L · **Depends on:** AB-1401
 - **Acceptance:** video cut from the physical BAT or mockup. Hook, page turn, generic-vs-personalised contrast, call to action.
+
+### AB-1307 · Keep private pages out of search
+- **Status:** TODO · **Priority:** P1 · **Size:** S · **Depends on:** AB-1304
+- **Acceptance:** the birth form (`/create`), cart, checkout and order status pages send `<meta name="robots" content="noindex">`. `static/robots.txt` disallows the cart and checkout paths. The sitemap lists catalogue and content pages only. Checked with `curl` on each private page.
+- **Notes (2026-12-22):** `static/robots.txt` has an empty `Disallow:`, so everything is crawlable. robots.txt only stops crawling, and a linked URL can still show up in search. `noindex` on the page is the control that counts, which is why the private pages are not disallowed.

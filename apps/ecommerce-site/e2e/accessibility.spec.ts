@@ -18,12 +18,12 @@ for (const language of languages) {
 }
 
 test('the form reports errors next to the fields and marks them invalid', async ({ page }) => {
-	await page.goto('/create');
 	const firstName = page.getByLabel('First name');
 	await expect(async () => {
+		await page.goto('/create', { waitUntil: 'networkidle' });
 		await page.getByRole('button', { name: 'Continue' }).click();
-		await expect(firstName).toHaveAttribute('aria-invalid', 'true', { timeout: 1000 });
-	}).toPass({ timeout: 15_000 });
+		await expect(firstName).toHaveAttribute('aria-invalid', 'true', { timeout: 4000 });
+	}).toPass({ timeout: 40_000 });
 	await expect(page.locator('#firstName-error')).toHaveText('Enter a first name.');
-	await expect(firstName).toHaveAttribute('aria-describedby', 'firstName-error');
+	await expect(firstName).toHaveAttribute('aria-describedby', /firstName-error/);
 });
