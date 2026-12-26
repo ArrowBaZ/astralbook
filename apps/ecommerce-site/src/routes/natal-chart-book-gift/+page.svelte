@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { cart } from '#lib/cart.svelte.js';
@@ -37,6 +38,23 @@
 	let bundle = $state(0);
 	let gallery = $state<GalleryId>('cover');
 
+	// Schema.org Product for search engines and shopping agents: the three editions as offers, prices from EDITIONS.
+	const PRODUCT_LD = {
+		'@context': 'https://schema.org',
+		'@type': 'Product',
+		name: m.product_title(),
+		description: m.product_lede(),
+		brand: { '@type': 'Brand', name: 'Éditions Célestes' },
+		category: 'Personalised books',
+		offers: EDITIONS.map((e) => ({
+			'@type': 'Offer',
+			name: EDITION_COPY[e.id].name(),
+			price: String(e.price),
+			priceCurrency: 'EUR',
+			availability: 'https://schema.org/InStock'
+		}))
+	};
+
 	const unit = $derived(EDITIONS.find((e) => e.id === edition)?.price ?? 89);
 	const discount = $derived(BUNDLES[bundle].discount);
 	const copies = $derived(BUNDLES[bundle].copies);
@@ -51,8 +69,11 @@
 	}
 </script>
 
+<Seo title={m.product_title()} description={m.product_lede()} />
+
 <svelte:head>
-	<title>{m.product_title()}</title>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- static JSON from our own constants, '<' escaped; no user input -->
+	{@html `<script type="application/ld+json">${JSON.stringify(PRODUCT_LD).split('<').join(String.fromCharCode(92) + 'u003c')}</script>`}
 </svelte:head>
 
 <!-- shortcut: localized URLs are not route IDs, so resolve() cannot type them; switch when paths.base is set -->

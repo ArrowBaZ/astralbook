@@ -14,7 +14,8 @@
 - **Notes (2026-12-22):** Lulu kept as default. Final choice waits for the hardcover ID (#4), a probe run on it, and one proof order.
 
 ### AB-003 · Choose the payment provider (Polar.sh, Mollie or Stripe)
-- **Status:** IN REVIEW · **Priority:** P0 · **Size:** M · **Depends on:** AB-004, AB-002
+- **Status:** DONE · **Priority:** P0 · **Size:** M · **Depends on:** AB-004, AB-002
+- **Note (2026-12-26):** Mollie chosen over Stripe and Polar (cost, EU payment methods). See ADR 0007.
 - **Decision:** `planning/questions/questions.md` #5 (Mollie chosen)
 - **Acceptance:** provider confirmed for physical goods, EU VAT and guest checkout. Fees per transaction recorded against the price table.
 - **Notes (2026-12-22):** Mollie chosen; `MOLLIE_API_KEY` in `.env`. Fee table still to record in AB-702. Mollie sends no webhook signing secret: the webhook gets a payment ID and the status is fetched from the Mollie API.

@@ -1,0 +1,8 @@
+# OVHcloud shared hosting (Apache). Static site: keep these rules in the uploaded root.
+# Old product page moved to /natal-chart-book-gift (permanent redirect, same language prefix).
+RedirectMatch 301 ^/(?:([a-z]{2}(?:-[a-z]{2})?)/)?product/?$ /$1natal-chart-book-gift
+
+# Clickjacking protection: meta CSP cannot set frame-ancestors, so send it as a header.
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "frame-ancestors 'none'"
+</IfModule>

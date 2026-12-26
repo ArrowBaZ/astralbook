@@ -4,6 +4,58 @@ Newest entries at the top. One row per status change. Format: date · task · ch
 
 | Date | Task | Change | Summary |
 |---|---|---|---|
+| 2026-12-26 | AB-003 | IN REVIEW → DONE | Mollie chosen over Stripe and Polar (cost, EU payment methods). See ADR 0007. |
+| 2026-12-26 | AB-703 | TODO → IN REVIEW | create-payment and mollie-webhook deployed to AstralBook production. Checkout does not call them yet (AB-1417), so no end-to-end test has run. |
+| 2026-12-26 | AB-809 | TODO → IN REVIEW | Webhook fetches the payment from Mollie and trusts only the status returned there. |
+| 2026-12-26 | AB-803 | TODO → IN REVIEW | Conditional update pending to paid: a repeated webhook changes nothing. |
+| 2026-12-26 | AB-802 | TODO → CANCELLED | Mollie sends no signature to verify. Replaced by AB-809, as the 2026-12-22 security review recommends. |
+| 2026-12-26 | AB-1102 | BLOCKED → BLOCKED | Brevo domain added on 2026-12-26. Still needs the DNS records in OVH (DKIM, brevo-code, SPF include, DMARC) and sender authentication. Confirmation email code is in mollie-webhook. |
+| 2026-12-26 | AB-115 | IN REVIEW → IN REVIEW | Static build: .htaccess sends frame-ancestors. The CSP is a meta tag; HSTS and other headers depend on the host. |
+| 2026-12-26 | AB-1413 | NEW → IN REVIEW | Static build for OVH shared hosting. adapter-node removed. Server-side locale redirect skipped in static: visitors choose a language from the links. |
+| 2026-12-26 | AB-1414 | NEW → IN REVIEW | Thank-you page /checkout/merci. Built, not viewed in a browser yet. Other languages fall back to English (translations needed before launch). |
+| 2026-12-26 | AB-1415 | NEW → DONE | Dependency upgrade and TypeScript pin. TypeScript kept at 6.x: svelte-check does not support 7.x yet. |
+| 2026-12-26 | AB-1416 | NEW → IN REVIEW | Supabase schema and RLS (products, orders, order_items). Applied to production on 2026-12-26. The products table is still empty: real prices are needed. |
+| 2026-12-26 | AB-1417 | NEW → TODO | Wire checkout to the backend. Found in the 2026-12-26 pre-prod review: the checkout submit handler does nothing today, so no order can be placed. |
+| 2026-12-25 | AB-1412 | DONE | Product page moved from /product to /natal-chart-book-gift (FR /fr/natal-chart-book-gift). Old URLs answer 301. Sitemap, checkout link and smoke list updated. EN and FR title and description rewritten around gift intent; FR description no longer says Swiss ephemeris (decision 14). |
+| 2026-12-25 | AB-1310 | DONE | /llms.txt added: short site map for agents, only facts the site states (editions, prices, bundles, pages). |
+| 2026-12-25 | AB-1303 | DONE | Product JSON-LD on the gift page: three editions as offers with EUR prices, localized name and description. |
+| 2026-12-25 | AB-1308 | note | `/og-image.png` now exists: 1200×630 PNG rendered from the brand palette and the real natal wheel (Stitch screen download was refused). |
+| 2026-12-25 | AB-1411 | DONE | Browser pass via chrome-devtools on the Node 22 build: 36 views, no console errors, no failed requests, no overflow. Basket and language switch verified. |
+| 2026-12-25 | AB-121 | IN REVIEW → DONE | Brand favicon replaces the SvelteKit template logo; apple-touch-icon 180×180 added and linked. |
+| 2026-12-25 | AB-121 | TODO → IN REVIEW | `/favicon.ico` (SVG, 200) and `/manifest.webmanifest` (200) added and linked. apple-touch-icon still missing. |
+| 2026-12-25 | AB-120 | TODO → DONE | Lint clean: create page `void lookup()`, `communes.ts` typed. Lint, check and 45 tests pass. |
+| 2026-12-25 | AB-119 | TODO → IN REVIEW | Home HTML 107 → 89 kB, home CSS 39 → 22 kB, home total 278 → 260 kB. Wheel coordinates rounded, colours as classes, fonts latin + latin-ext only. JS runtime unchanged. |
+| 2026-12-25 | AB-1411 | note | Browser pass on the production build: 36 views, no console errors, no failed or 5xx requests, no mobile overflow. CSP fix: fonts (data: URIs) were blocked, now allowed. Clicks on the language switcher and basket did not respond in the IDE browser; still to check in a real browser. |
+| 2026-12-25 | AB-115 | note | CSP font-src now allows data: (inlined fontsource woff2). |
+| 2026-12-25 | AB-509 | IN REVIEW | Generic card now says 240 pages in all 24 locales, matching home, product and cart. Choice made by the board, to confirm. |
+| 2026-12-25 | AB-1311 | IN REVIEW | Journal is French-only: /journal returns 404 elsewhere, journal links and sitemap entries show only in French. |
+| 2026-12-25 | AB-1308 | IN REVIEW | Shared Seo component: unique title, description, canonical, og and twitter tags on every page. og:image points at /og-image.png, which does not exist yet (1200x630 PNG needed). |
+| 2026-12-25 | AB-1304 | IN REVIEW | Sitemap at /sitemap.xml with hreflang per route; robots.txt is now a route with the Sitemap line and checkout disallowed in all languages. |
+| 2026-12-25 | AB-1307 | IN REVIEW | noindex on /create, /checkout and /preview in every language; checkout disallowed in robots.txt. Order status page not built yet (AB-801). |
+| 2026-12-25 | AB-115 | IN REVIEW | Security headers in hooks.server.ts; CSP in hash mode via kit.csp in vite.config.ts (no unsafe-inline scripts). Checked with curl on the built app. |
+| 2026-12-25 | AB-1411 | IN REVIEW | scripts/preprod-smoke.mjs (npm run smoke) checks 18 HTTP page views, headers, metadata, sitemap and robots: 0 failures. Browser pass (console errors, 36 views, mobile) still open. |
+| 2026-12-24 | Board | added report | Preprod review of the storefront (9 routes, EN and FR, desktop and mobile). Full report in `reviews/2026-12-24-preprod-review.md`. |
+| 2026-12-24 | AB-1411 | added | Preprod smoke run on the production build: 36 page views, headers, sitemap, metadata. P0. Depends on AB-115, AB-1304, AB-1308. |
+| 2026-12-24 | AB-1409 | added | Keyboard and screen-reader pass on the full path. P1. |
+| 2026-12-24 | AB-1408 | added | Accessibility axe checks in E2E on 9 routes, EN and FR, two widths. P1. |
+| 2026-12-24 | AB-1407 | added | Core Web Vitals and bundle budget in CI (Lighthouse CI on production build). P1. |
+| 2026-12-24 | AB-1311 | added | English journal chronicles show French text. Translate or hide per language. P0. |
+| 2026-12-24 | AB-1310 | added | llms.txt and AI-crawler policy. P2. |
+| 2026-12-24 | AB-1309 | added | Organization and Article JSON-LD. P1. |
+| 2026-12-24 | AB-1308 | added | Per-page title, description, canonical and og/twitter tags; robots meta on private pages. P0. |
+| 2026-12-24 | AB-609 | added | Separate interface language and book language on the create page. P2. |
+| 2026-12-24 | AB-510 | added | Minimum text size and decorative SVG labels. P2. |
+| 2026-12-24 | AB-509 | added | One page count per edition (240 vs 180 today). P0. |
+| 2026-12-24 | AB-508 | added | Touch targets 24 px minimum: journal sign links, product radios. P1. |
+| 2026-12-24 | AB-507 | added | Basket button accessible name does not contain visible text (WCAG 2.5.3). P1. |
+| 2026-12-24 | AB-121 | added | Favicon and app icons; /favicon.ico and manifest return 404. P2. |
+| 2026-12-24 | AB-120 | added | ESLint error in create page (no-misused-promises). P2. |
+| 2026-12-24 | AB-119 | added | Bundle size budget and route-level code splitting; one 458 kB shared chunk on every route. P1. |
+| 2026-12-24 | AB-602 | note | Date input replaced with day, month and year selects. Tests updated (2026-12-24). |
+| 2026-12-24 | AB-115 | note | Headers confirmed missing on the production build (2026-12-24). |
+| 2026-12-24 | AB-1304 | note | Sitemap 404 and no Sitemap line in robots.txt (2026-12-24). |
+| 2026-12-24 | AB-1307 | note | No robots meta on any page today (2026-12-24). |
+| 2026-12-24 | AB-506 | note | Review covered Chromium only; real devices still needed (2026-12-24). |
 | 2026-12-22 | Board | status check against code | Storefront checked in the browser: home, `/create`, preview, cart drawer, `/checkout` all reachable; 14 e2e tests pass on the dev server. Statuses updated below. Index counts recomputed from the epics (total is 129). |
 | 2026-12-22 | AB-709 | correction | The earlier row for AB-608 / AB-709 / AB-808 said per-line language was on the cart and checkout. The code does not show it yet. AB-709 stays TODO. |
 | 2026-12-22 | AB-201 | TODO → IN REVIEW | Design tokens in `src/app.css`, used by the pages. File not committed yet. |

@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<!-- saved from url=(0081)https://api.eu.ovhcloud.com/console/?section=%2Faccount&branch=v2&version=2026-06 -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>OVHcloud API</title>
+  <meta rel="icon" href="favicon.ico" type="image/gif">
+  <script type="text/javascript" src="./OVHcloud API_files/rapidoc-min.js"></script><style>pre[class*="language-"].line-numbers {
+	position: relative;
+	padding-left: 3.8em;
+	counter-reset: linenumber;
+}
+
+pre[class*="language-"].line-numbers > code {
+	position: relative;
+	white-space: inherit;
+}
+
+.line-numbers .line-numbers-rows {
+	position: absolute;
+	pointer-events: none;
+	top: 0;
+	font-size: 100%;
+	left: -3.8em;
+	width: 3em; /* works for line-numbers below 1000 lines */
+	letter-spacing: -1px;
+	border-right: 1px solid #999;
+
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+
+}
+
+	.line-numbers-rows > span {
+		display: block;
+		counter-increment: linenumber;
+	}
+
+		.line-numbers-rows > span:before {
+			content: counter(linenumber);
+			color: #999;
+			display: block;
+			padding-right: 0.8em;
+			text-align: right;
+		}
+
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uL25vZGVfbW9kdWxlcy9wcmlzbWpzL3BsdWdpbnMvbGluZS1udW1iZXJzL3ByaXNtLWxpbmUtbnVtYmVycy5jc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7Q0FDQyxrQkFBa0I7Q0FDbEIsbUJBQW1CO0NBQ25CLHlCQUF5QjtBQUMxQjs7QUFFQTtDQUNDLGtCQUFrQjtDQUNsQixvQkFBb0I7QUFDckI7O0FBRUE7Q0FDQyxrQkFBa0I7Q0FDbEIsb0JBQW9CO0NBQ3BCLE1BQU07Q0FDTixlQUFlO0NBQ2YsWUFBWTtDQUNaLFVBQVUsRUFBRSw0Q0FBNEM7Q0FDeEQsb0JBQW9CO0NBQ3BCLDRCQUE0Qjs7Q0FFNUIseUJBQXlCO0NBQ3pCLHNCQUFzQjtDQUN0QixxQkFBcUI7Q0FDckIsaUJBQWlCOztBQUVsQjs7Q0FFQztFQUNDLGNBQWM7RUFDZCw2QkFBNkI7Q0FDOUI7O0VBRUM7R0FDQyw0QkFBNEI7R0FDNUIsV0FBVztHQUNYLGNBQWM7R0FDZCxvQkFBb0I7R0FDcEIsaUJBQWlCO0VBQ2xCIiwic291cmNlc0NvbnRlbnQiOlsicHJlW2NsYXNzKj1cImxhbmd1YWdlLVwiXS5saW5lLW51bWJlcnMge1xuXHRwb3NpdGlvbjogcmVsYXRpdmU7XG5cdHBhZGRpbmctbGVmdDogMy44ZW07XG5cdGNvdW50ZXItcmVzZXQ6IGxpbmVudW1iZXI7XG59XG5cbnByZVtjbGFzcyo9XCJsYW5ndWFnZS1cIl0ubGluZS1udW1iZXJzID4gY29kZSB7XG5cdHBvc2l0aW9uOiByZWxhdGl2ZTtcblx0d2hpdGUtc3BhY2U6IGluaGVyaXQ7XG59XG5cbi5saW5lLW51bWJlcnMgLmxpbmUtbnVtYmVycy1yb3dzIHtcblx0cG9zaXRpb246IGFic29sdXRlO1xuXHRwb2ludGVyLWV2ZW50czogbm9uZTtcblx0dG9wOiAwO1xuXHRmb250LXNpemU6IDEwMCU7XG5cdGxlZnQ6IC0zLjhlbTtcblx0d2lkdGg6IDNlbTsgLyogd29ya3MgZm9yIGxpbmUtbnVtYmVycyBiZWxvdyAxMDAwIGxpbmVzICovXG5cdGxldHRlci1zcGFjaW5nOiAtMXB4O1xuXHRib3JkZXItcmlnaHQ6IDFweCBzb2xpZCAjOTk5O1xuXG5cdC13ZWJraXQtdXNlci1zZWxlY3Q6IG5vbmU7XG5cdC1tb3otdXNlci1zZWxlY3Q6IG5vbmU7XG5cdC1tcy11c2VyLXNlbGVjdDogbm9uZTtcblx0dXNlci1zZWxlY3Q6IG5vbmU7XG5cbn1cblxuXHQubGluZS1udW1iZXJzLXJvd3MgPiBzcGFuIHtcblx0XHRkaXNwbGF5OiBibG9jaztcblx0XHRjb3VudGVyLWluY3JlbWVudDogbGluZW51bWJlcjtcblx0fVxuXG5cdFx0LmxpbmUtbnVtYmVycy1yb3dzID4gc3BhbjpiZWZvcmUge1xuXHRcdFx0Y29udGVudDogY291bnRlcihsaW5lbnVtYmVyKTtcblx0XHRcdGNvbG9yOiAjOTk5O1xuXHRcdFx0ZGlzcGxheTogYmxvY2s7XG5cdFx0XHRwYWRkaW5nLXJpZ2h0OiAwLjhlbTtcblx0XHRcdHRleHQtYWxpZ246IHJpZ2h0O1xuXHRcdH1cbiJdLCJzb3VyY2VSb290IjoiIn0= */</style><style>.token a {
+	color: inherit;
+}
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uL25vZGVfbW9kdWxlcy9wcmlzbWpzL3BsdWdpbnMvYXV0b2xpbmtlci9wcmlzbS1hdXRvbGlua2VyLmNzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtDQUNDLGNBQWM7QUFDZiIsInNvdXJjZXNDb250ZW50IjpbIi50b2tlbiBhIHtcblx0Y29sb3I6IGluaGVyaXQ7XG59Il0sInNvdXJjZVJvb3QiOiIifQ== */</style><style>/**
+ * prism.js Twilight theme
+ * Based (more or less) on the Twilight theme originally of Textmate fame.
+ * @author Remy Bach
+ */
+code[class*="language-"],
+pre[class*="language-"] {
+	color: white;
+	background: none;
+	font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	font-size: 1em;
+	text-align: left;
+	text-shadow: 0 -.1em .2em black;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	word-wrap: normal;
+	line-height: 1.5;
+
+	-moz-tab-size: 4;
+	-o-tab-size: 4;
+	tab-size: 4;
+
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+}
+
+pre[class*="language-"],
+:not(pre) > code[class*="language-"] {
+	background: hsl(0, 0%, 8%); /* #141414 */
+}
+
+/* Code blocks */
+pre[class*="language-"] {
+	border-radius: .5em;
+	border: .3em solid hsl(0, 0%, 33%); /* #282A2B */
+	box-shadow: 1px 1px .5em black inset;
+	margin: .5em 0;
+	overflow: auto;
+	padding: 1em;
+}
+
+pre[class*="language-"]::-moz-selection {
+	/* Firefox */
+	background: hsl(200, 4%, 16%); /* #282A2B */
+}
+
+pre[class*="language-"]::selection {
+	/* Safari */
+	background: hsl(200, 4%, 16%); /* #282A2B */
+}
+
+/* Text Selection colour */
+pre[class*="language-"]::-moz-selection, pre[class*="language-"] ::-moz-selection,
+code[class*="language-"]::-moz-selection, code[class*="language-"] ::-moz-selection {
+	text-shadow: none;
+	background: hsla(0, 0%, 93%, 0.15); /* #EDEDED */
+}
+
+pre[class*="language-"]::selection, pre[class*="language-"] ::selection,
+code[class*="language-"]::selection, code[class*="language-"] ::selection {
+	text-shadow: none;
+	background: hsla(0, 0%, 93%, 0.15); /* #EDEDED */
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+	border-radius: .3em;
+	border: .13em solid hsl(0, 0%, 33%); /* #545454 */
+	box-shadow: 1px 1px .3em -.1em black inset;
+	padding: .15em .2em .05em;
+	white-space: normal;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: hsl(0, 0%, 47%); /* #777777 */
+}
+
+.token.punctuation {
+	opacity: .7;
+}
+
+.token.namespace {
+	opacity: .7;
+}
+
+.token.tag,
+.token.boolean,
+.token.number,
+.token.deleted {
+	color: hsl(14, 58%, 55%); /* #CF6A4C */
+}
+
+.token.keyword,
+.token.property,
+.token.selector,
+.token.constant,
+.token.symbol,
+.token.builtin {
+	color: hsl(53, 89%, 79%); /* #F9EE98 */
+}
+
+.token.attr-name,
+.token.attr-value,
+.token.string,
+.token.char,
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.token.variable,
+.token.inserted {
+	color: hsl(76, 21%, 52%); /* #8F9D6A */
+}
+
+.token.atrule {
+	color: hsl(218, 22%, 55%); /* #7587A6 */
+}
+
+.token.regex,
+.token.important {
+	color: hsl(42, 75%, 65%); /* #E9C062 */
+}
+
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
+}
+
+.token.entity {
+	cursor: help;
+}
+
+/* Markup */
+.language-markup .token.tag,
+.language-markup .token.attr-name,
+.language-markup .token.punctuation {
+	color: hsl(33, 33%, 52%); /* #AC885B */
+}
+
+/* Make the tokens sit above the line highlight so the colours don't look faded. */
+.token {
+	position: relative;
+	z-index: 1;
+}
+
+.line-highlight.line-highlight {
+	background: hsla(0, 0%, 33%, 0.25); /* #545454 */
+	background: linear-gradient(to right, hsla(0, 0%, 33%, .1) 70%, hsla(0, 0%, 33%, 0)); /* #545454 */
+	border-bottom: 1px dashed hsl(0, 0%, 33%); /* #545454 */
+	border-top: 1px dashed hsl(0, 0%, 33%); /* #545454 */
+	margin-top: 0.75em; /* Same as .prism’s padding-top */
+	z-index: 0;
+}
+
+.line-highlight.line-highlight:before,
+.line-highlight.line-highlight[data-end]:after {
+	background-color: hsl(215, 15%, 59%); /* #8794A6 */
+	color: hsl(24, 20%, 95%); /* #F5F2F0 */
+}
+
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIndlYnBhY2s6Ly8uL25vZGVfbW9kdWxlcy9wcmlzbWpzL3RoZW1lcy9wcmlzbS10d2lsaWdodC5jc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7Ozs7RUFJRTtBQUNGOztDQUVDLFlBQVk7Q0FDWixnQkFBZ0I7Q0FDaEIsc0VBQXNFO0NBQ3RFLGNBQWM7Q0FDZCxnQkFBZ0I7Q0FDaEIsK0JBQStCO0NBQy9CLGdCQUFnQjtDQUNoQixvQkFBb0I7Q0FDcEIsa0JBQWtCO0NBQ2xCLGlCQUFpQjtDQUNqQixnQkFBZ0I7O0NBRWhCLGdCQUFnQjtDQUNoQixjQUFjO0NBQ2QsV0FBVzs7Q0FFWCxxQkFBcUI7Q0FDckIsa0JBQWtCO0NBQ2xCLGlCQUFpQjtDQUNqQixhQUFhO0FBQ2Q7O0FBRUE7O0NBRUMsMEJBQTBCLEVBQUUsWUFBWTtBQUN6Qzs7QUFFQSxnQkFBZ0I7QUFDaEI7Q0FDQyxtQkFBbUI7Q0FDbkIsa0NBQWtDLEVBQUUsWUFBWTtDQUNoRCxvQ0FBb0M7Q0FDcEMsY0FBYztDQUNkLGNBQWM7Q0FDZCxZQUFZO0FBQ2I7O0FBRUE7Q0FDQyxZQUFZO0NBQ1osNkJBQTZCLEVBQUUsWUFBWTtBQUM1Qzs7QUFFQTtDQUNDLFdBQVc7Q0FDWCw2QkFBNkIsRUFBRSxZQUFZO0FBQzVDOztBQUVBLDBCQUEwQjtBQUMxQjs7Q0FFQyxpQkFBaUI7Q0FDakIsa0NBQWtDLEVBQUUsWUFBWTtBQUNqRDs7QUFFQTs7Q0FFQyxpQkFBaUI7Q0FDakIsa0NBQWtDLEVBQUUsWUFBWTtBQUNqRDs7QUFFQSxnQkFBZ0I7QUFDaEI7Q0FDQyxtQkFBbUI7Q0FDbkIsbUNBQW1DLEVBQUUsWUFBWTtDQUNqRCwwQ0FBMEM7Q0FDMUMseUJBQXlCO0NBQ3pCLG1CQUFtQjtBQUNwQjs7QUFFQTs7OztDQUlDLHNCQUFzQixFQUFFLFlBQVk7QUFDckM7O0FBRUE7Q0FDQyxXQUFXO0FBQ1o7O0FBRUE7Q0FDQyxXQUFXO0FBQ1o7O0FBRUE7Ozs7Q0FJQyx3QkFBd0IsRUFBRSxZQUFZO0FBQ3ZDOztBQUVBOzs7Ozs7Q0FNQyx3QkFBd0IsRUFBRSxZQUFZO0FBQ3ZDOztBQUVBOzs7Ozs7Ozs7OztDQVdDLHdCQUF3QixFQUFFLFlBQVk7QUFDdkM7O0FBRUE7Q0FDQyx5QkFBeUIsRUFBRSxZQUFZO0FBQ3hDOztBQUVBOztDQUVDLHdCQUF3QixFQUFFLFlBQVk7QUFDdkM7O0FBRUE7O0NBRUMsaUJBQWlCO0FBQ2xCO0FBQ0E7Q0FDQyxrQkFBa0I7QUFDbkI7O0FBRUE7Q0FDQyxZQUFZO0FBQ2I7O0FBRUEsV0FBVztBQUNYOzs7Q0FHQyx3QkFBd0IsRUFBRSxZQUFZO0FBQ3ZDOztBQUVBLGtGQUFrRjtBQUNsRjtDQUNDLGtCQUFrQjtDQUNsQixVQUFVO0FBQ1g7O0FBRUE7Q0FDQyxrQ0FBa0MsRUFBRSxZQUFZO0NBQ2hELG9GQUFvRixFQUFFLFlBQVk7Q0FDbEcseUNBQXlDLEVBQUUsWUFBWTtDQUN2RCxzQ0FBc0MsRUFBRSxZQUFZO0NBQ3BELGtCQUFrQixFQUFFLGlDQUFpQztDQUNyRCxVQUFVO0FBQ1g7O0FBRUE7O0NBRUMsb0NBQW9DLEVBQUUsWUFBWTtDQUNsRCx3QkFBd0IsRUFBRSxZQUFZO0FBQ3ZDIiwic291cmNlc0NvbnRlbnQiOlsiLyoqXG4gKiBwcmlzbS5qcyBUd2lsaWdodCB0aGVtZVxuICogQmFzZWQgKG1vcmUgb3IgbGVzcykgb24gdGhlIFR3aWxpZ2h0IHRoZW1lIG9yaWdpbmFsbHkgb2YgVGV4dG1hdGUgZmFtZS5cbiAqIEBhdXRob3IgUmVteSBCYWNoXG4gKi9cbmNvZGVbY2xhc3MqPVwibGFuZ3VhZ2UtXCJdLFxucHJlW2NsYXNzKj1cImxhbmd1YWdlLVwiXSB7XG5cdGNvbG9yOiB3aGl0ZTtcblx0YmFja2dyb3VuZDogbm9uZTtcblx0Zm9udC1mYW1pbHk6IENvbnNvbGFzLCBNb25hY28sICdBbmRhbGUgTW9ubycsICdVYnVudHUgTW9ubycsIG1vbm9zcGFjZTtcblx0Zm9udC1zaXplOiAxZW07XG5cdHRleHQtYWxpZ246IGxlZnQ7XG5cdHRleHQtc2hhZG93OiAwIC0uMWVtIC4yZW0gYmxhY2s7XG5cdHdoaXRlLXNwYWNlOiBwcmU7XG5cdHdvcmQtc3BhY2luZzogbm9ybWFsO1xuXHR3b3JkLWJyZWFrOiBub3JtYWw7XG5cdHdvcmQtd3JhcDogbm9ybWFsO1xuXHRsaW5lLWhlaWdodDogMS41O1xuXG5cdC1tb3otdGFiLXNpemU6IDQ7XG5cdC1vLXRhYi1zaXplOiA0O1xuXHR0YWItc2l6ZTogNDtcblxuXHQtd2Via2l0LWh5cGhlbnM6IG5vbmU7XG5cdC1tb3otaHlwaGVuczogbm9uZTtcblx0LW1zLWh5cGhlbnM6IG5vbmU7XG5cdGh5cGhlbnM6IG5vbmU7XG59XG5cbnByZVtjbGFzcyo9XCJsYW5ndWFnZS1cIl0sXG46bm90KHByZSkgPiBjb2RlW2NsYXNzKj1cImxhbmd1YWdlLVwiXSB7XG5cdGJhY2tncm91bmQ6IGhzbCgwLCAwJSwgOCUpOyAvKiAjMTQxNDE0ICovXG59XG5cbi8qIENvZGUgYmxvY2tzICovXG5wcmVbY2xhc3MqPVwibGFuZ3VhZ2UtXCJdIHtcblx0Ym9yZGVyLXJhZGl1czogLjVlbTtcblx0Ym9yZGVyOiAuM2VtIHNvbGlkIGhzbCgwLCAwJSwgMzMlKTsgLyogIzI4MkEyQiAqL1xuXHRib3gtc2hhZG93OiAxcHggMXB4IC41ZW0gYmxhY2sgaW5zZXQ7XG5cdG1hcmdpbjogLjVlbSAwO1xuXHRvdmVyZmxvdzogYXV0bztcblx0cGFkZGluZzogMWVtO1xufVxuXG5wcmVbY2xhc3MqPVwibGFuZ3VhZ2UtXCJdOjotbW96LXNlbGVjdGlvbiB7XG5cdC8qIEZpcmVmb3ggKi9cblx0YmFja2dyb3VuZDogaHNsKDIwMCwgNCUsIDE2JSk7IC8qICMyODJBMkIgKi9cbn1cblxucHJlW2NsYXNzKj1cImxhbmd1YWdlLVwiXTo6c2VsZWN0aW9uIHtcblx0LyogU2FmYXJpICovXG5cdGJhY2tncm91bmQ6IGhzbCgyMDAsIDQlLCAxNiUpOyAvKiAjMjgyQTJCICovXG59XG5cbi8qIFRleHQgU2VsZWN0aW9uIGNvbG91ciAqL1xucHJlW2NsYXNzKj1cImxhbmd1YWdlLVwiXTo6LW1vei1zZWxlY3Rpb24sIHByZVtjbGFzcyo9XCJsYW5ndWFnZS1cIl0gOjotbW96LXNlbGVjdGlvbixcbmNvZGVbY2xhc3MqPVwibGFuZ3VhZ2UtXCJdOjotbW96LXNlbGVjdGlvbiwgY29kZVtjbGFzcyo9XCJsYW5ndWFnZS1cIl0gOjotbW96LXNlbGVjdGlvbiB7XG5cdHRleHQtc2hhZG93OiBub25lO1xuXHRiYWNrZ3JvdW5kOiBoc2xhKDAsIDAlLCA5MyUsIDAuMTUpOyAvKiAjRURFREVEICovXG59XG5cbnByZVtjbGFzcyo9XCJsYW5ndWFnZS1cIl06OnNlbGVjdGlvbiwgcHJlW2NsYXNzKj1cImxhbmd1YWdlLVwiXSA6OnNlbGVjdGlvbixcbmNvZGVbY2xhc3MqPVwibGFuZ3VhZ2UtXCJdOjpzZWxlY3Rpb24sIGNvZGVbY2xhc3MqPVwibGFuZ3VhZ2UtXCJdIDo6c2VsZWN0aW9uIHtcblx0dGV4dC1zaGFkb3c6IG5vbmU7XG5cdGJhY2tncm91bmQ6IGhzbGEoMCwgMCUsIDkzJSwgMC4xNSk7IC8qICNFREVERUQgKi9cbn1cblxuLyogSW5saW5lIGNvZGUgKi9cbjpub3QocHJlKSA+IGNvZGVbY2xhc3MqPVwibGFuZ3VhZ2UtXCJdIHtcblx0Ym9yZGVyLXJhZGl1czogLjNlbTtcblx0Ym9yZGVyOiAuMTNlbSBzb2xpZCBoc2woMCwgMCUsIDMzJSk7IC8qICM1NDU0NTQgKi9cblx0Ym94LXNoYWRvdzogMXB4IDFweCAuM2VtIC0uMWVtIGJsYWNrIGluc2V0O1xuXHRwYWRkaW5nOiAuMTVlbSAuMmVtIC4wNWVtO1xuXHR3aGl0ZS1zcGFjZTogbm9ybWFsO1xufVxuXG4udG9rZW4uY29tbWVudCxcbi50b2tlbi5wcm9sb2csXG4udG9rZW4uZG9jdHlwZSxcbi50b2tlbi5jZGF0YSB7XG5cdGNvbG9yOiBoc2woMCwgMCUsIDQ3JSk7IC8qICM3Nzc3NzcgKi9cbn1cblxuLnRva2VuLnB1bmN0dWF0aW9uIHtcblx0b3BhY2l0eTogLjc7XG59XG5cbi50b2tlbi5uYW1lc3BhY2Uge1xuXHRvcGFjaXR5OiAuNztcbn1cblxuLnRva2VuLnRhZyxcbi50b2tlbi5ib29sZWFuLFxuLnRva2VuLm51bWJlcixcbi50b2tlbi5kZWxldGVkIHtcblx0Y29sb3I6IGhzbCgxNCwgNTglLCA1NSUpOyAvKiAjQ0Y2QTRDICovXG59XG5cbi50b2tlbi5rZXl3b3JkLFxuLnRva2VuLnByb3BlcnR5LFxuLnRva2VuLnNlbGVjdG9yLFxuLnRva2VuLmNvbnN0YW50LFxuLnRva2VuLnN5bWJvbCxcbi50b2tlbi5idWlsdGluIHtcblx0Y29sb3I6IGhzbCg1MywgODklLCA3OSUpOyAvKiAjRjlFRTk4ICovXG59XG5cbi50b2tlbi5hdHRyLW5hbWUsXG4udG9rZW4uYXR0ci12YWx1ZSxcbi50b2tlbi5zdHJpbmcsXG4udG9rZW4uY2hhcixcbi50b2tlbi5vcGVyYXRvcixcbi50b2tlbi5lbnRpdHksXG4udG9rZW4udXJsLFxuLmxhbmd1YWdlLWNzcyAudG9rZW4uc3RyaW5nLFxuLnN0eWxlIC50b2tlbi5zdHJpbmcsXG4udG9rZW4udmFyaWFibGUsXG4udG9rZW4uaW5zZXJ0ZWQge1xuXHRjb2xvcjogaHNsKDc2LCAyMSUsIDUyJSk7IC8qICM4RjlENkEgKi9cbn1cblxuLnRva2VuLmF0cnVsZSB7XG5cdGNvbG9yOiBoc2woMjE4LCAyMiUsIDU1JSk7IC8qICM3NTg3QTYgKi9cbn1cblxuLnRva2VuLnJlZ2V4LFxuLnRva2VuLmltcG9ydGFudCB7XG5cdGNvbG9yOiBoc2woNDIsIDc1JSwgNjUlKTsgLyogI0U5QzA2MiAqL1xufVxuXG4udG9rZW4uaW1wb3J0YW50LFxuLnRva2VuLmJvbGQge1xuXHRmb250LXdlaWdodDogYm9sZDtcbn1cbi50b2tlbi5pdGFsaWMge1xuXHRmb250LXN0eWxlOiBpdGFsaWM7XG59XG5cbi50b2tlbi5lbnRpdHkge1xuXHRjdXJzb3I6IGhlbHA7XG59XG5cbi8qIE1hcmt1cCAqL1xuLmxhbmd1YWdlLW1hcmt1cCAudG9rZW4udGFnLFxuLmxhbmd1YWdlLW1hcmt1cCAudG9rZW4uYXR0ci1uYW1lLFxuLmxhbmd1YWdlLW1hcmt1cCAudG9rZW4ucHVuY3R1YXRpb24ge1xuXHRjb2xvcjogaHNsKDMzLCAzMyUsIDUyJSk7IC8qICNBQzg4NUIgKi9cbn1cblxuLyogTWFrZSB0aGUgdG9rZW5zIHNpdCBhYm92ZSB0aGUgbGluZSBoaWdobGlnaHQgc28gdGhlIGNvbG91cnMgZG9uJ3QgbG9vayBmYWRlZC4gKi9cbi50b2tlbiB7XG5cdHBvc2l0aW9uOiByZWxhdGl2ZTtcblx0ei1pbmRleDogMTtcbn1cblxuLmxpbmUtaGlnaGxpZ2h0LmxpbmUtaGlnaGxpZ2h0IHtcblx0YmFja2dyb3VuZDogaHNsYSgwLCAwJSwgMzMlLCAwLjI1KTsgLyogIzU0NTQ1NCAqL1xuXHRiYWNrZ3JvdW5kOiBsaW5lYXItZ3JhZGllbnQodG8gcmlnaHQsIGhzbGEoMCwgMCUsIDMzJSwgLjEpIDcwJSwgaHNsYSgwLCAwJSwgMzMlLCAwKSk7IC8qICM1NDU0NTQgKi9cblx0Ym9yZGVyLWJvdHRvbTogMXB4IGRhc2hlZCBoc2woMCwgMCUsIDMzJSk7IC8qICM1NDU0NTQgKi9cblx0Ym9yZGVyLXRvcDogMXB4IGRhc2hlZCBoc2woMCwgMCUsIDMzJSk7IC8qICM1NDU0NTQgKi9cblx0bWFyZ2luLXRvcDogMC43NWVtOyAvKiBTYW1lIGFzIC5wcmlzbeKAmXMgcGFkZGluZy10b3AgKi9cblx0ei1pbmRleDogMDtcbn1cblxuLmxpbmUtaGlnaGxpZ2h0LmxpbmUtaGlnaGxpZ2h0OmJlZm9yZSxcbi5saW5lLWhpZ2hsaWdodC5saW5lLWhpZ2hsaWdodFtkYXRhLWVuZF06YWZ0ZXIge1xuXHRiYWNrZ3JvdW5kLWNvbG9yOiBoc2woMjE1LCAxNSUsIDU5JSk7IC8qICM4Nzk0QTYgKi9cblx0Y29sb3I6IGhzbCgyNCwgMjAlLCA5NSUpOyAvKiAjRjVGMkYwICovXG59XG4iXSwic291cmNlUm9vdCI6IiJ9 */</style>
+</head>
+
+<body style="height: 100vh; margin: 0px;">
+
+  <rapi-doc allow-authentication="true" render-style="focused" id="thedoc" show-header="false" allow-spec-url-load="false" nav-item-spacing="relaxed" schema-style="table" show-method-in-nav-bar="as-colored-block" use-path-in-nav-bar="true" theme="light" on-nav-tag-click="show-description" show-components="true" show-info="true" allow-search="true" allow-advanced-search="true" allow-spec-file-download="true" allow-server-selection="true" update-route="true" match-type="regex" persist-auth="true" font-size="large" regular-font="'Source Sans Pro', 'Trebuchet MS', Arial, 'Segoe UI', sans-serif" mono-font="Monaco, Menlo, Consolas, 'Courier New', monospace" primary-color="#000E9C" nav-bg-color="#FFF" bg-color="#fff" schema-description-expanded="true" schema-expand-level="2" spec-url="" spec-roots="https://api.eu.ovhcloud.com/v1,https://api.eu.ovhcloud.com/v2" use-nic="false" api2-available-schemas-versions="2.0/2025-01,2.0/2026-06" show-curl-before-try="true" sort-tags="true" spec-root="https://api.eu.ovhcloud.com/v2"><template shadowrootmode="open"><!---->
+    <!--?lit$931299676$-->
+  <style>
+  *, *:before, *:after { box-sizing: border-box; }
+  
+  :host {
+    /* Common Styles - irrespective of themes */  
+    --border-radius: 2px;
+    --layout: <!---->row;
+    --font-mono: <!---->Monaco, Menlo, Consolas, 'Courier New', monospace;
+    --font-regular: <!---->'Source Sans Pro', 'Trebuchet MS', Arial, 'Segoe UI', sans-serif;
+    --scroll-bar-width: 8px;
+    --nav-item-padding: <!---->10px 16px 10px 10px;
+    
+    --resp-area-height: <!---->400px;
+    --font-size-small: <!---->13px;
+    --font-size-mono: <!---->14px;
+    --font-size-regular: <!---->15px;
+    --dialog-z-index: 1000;
+
+    --focus-shadow: 0 0 0 1px transparent, 0 0 0 3px <!---->rgba(0, 14, 156, 0.4);
+
+    /* Theme specific styles */  
+    --bg:<!---->#fff;
+    --bg2:<!---->#fafafa;
+    --bg3:<!---->#f0f0f0;
+    --light-bg:<!---->#d2d2d2;
+    --fg:<!---->#444444;
+    --fg2:<!---->#555555;
+    --fg3:<!---->#626262;
+    --light-fg:<!---->#8a8a8a;
+    --selection-bg:<!---->#444;
+    --selection-fg:<!---->#eee;
+    --overlay-bg:<!---->rgba(0, 0, 0, 0.4);
+    
+    /* Border Colors */
+    --border-color:<!---->#d9d9d9;
+    --light-border-color:<!---->#e8e8e8;
+    --code-border-color:<!---->transparent;
+
+    --input-bg:<!---->#ffffff;
+    --placeholder-color:<!---->#9e9e9e;
+    --hover-color:<!---->#fafafa;
+    --red:<!---->#F06560;
+    --light-red:<!---->#fff0f0;
+    --pink:<!---->#990055;
+    --light-pink:<!---->#ffb2b2;
+    --green:<!---->#690;
+    --light-green:<!---->#fbfff0;
+    --blue:<!---->#47AFE8;
+    --light-blue:<!---->#eff8fd;
+    --orange:<!---->#FF9900;
+    --light-orange:<!---->#fff5e6;
+    --yellow:<!---->#827717;
+    --light-yellow:<!---->#fff5cc;
+    --purple:<!---->#786FF1;
+    --brown:<!---->#D4AC0D;
+
+    /* Header Color */
+    --header-bg:<!---->#4b4b4b;
+    --header-fg:<!---->#fff;
+    --header-color-darker:<!---->#373737;
+    --header-color-border:<!---->#555555;
+
+    /* Nav Colors */  
+    --nav-bg-color:<!---->#FFF;
+    --nav-text-color:<!---->rgba(0, 0, 0, 0.65);
+    --nav-hover-bg-color:<!---->#f0f0f0;
+    --nav-hover-text-color:<!---->#000;
+    --nav-accent-color:<!---->#1927b5;
+    --nav-accent-text-color:<!---->#fff;
+
+    /* Nav API Method Colors*/
+    --nav-get-color:<!---->#47AFE8;
+    --nav-put-color:<!---->#FF9900;
+    --nav-post-color:<!---->#690;
+    --nav-delete-color:<!---->#F06560;
+    --nav-head-color:<!---->#827717;
+
+    /* Primary Colors */  
+    --primary-color:<!---->#000E9C;
+    --primary-color-invert:<!---->#fff;
+    --primary-color-trans:<!---->rgba(0, 14, 156, 0.4);
+
+    /*Code Syntax Color*/
+    --code-bg:<!---->rgba(240, 240, 240, 0.7);
+    --code-fg:<!---->#666;
+    --inline-code-fg:<!---->brown;
+    --code-property-color:<!---->#905;
+    --code-keyword-color:<!---->#07a;
+    --code-operator-color:<!---->#9a6e3a;
+  }
+  <!----></style>
+
+    <!-- Header -->
+    <!--?lit$931299676$-->
+
+    <!-- Advanced Search -->
+    <!--?lit$931299676$-->
+    <dialog-box heading="Search" show="false"><template shadowrootmode="open"><!---->
+    <!--?lit$931299676$--><!--?--></template>
+      <span class="advanced-search-options">
+        <input style="width:100%; padding-right:20px;" type="text" part="textbox textbox-search-dialog" placeholder="search text..." spellcheck="false">
+        <div style="display:flex; margin:8px 0 24px;">
+          <div>
+            <input style="cursor:pointer;" type="checkbox" part="checkbox checkbox-search-dialog" id="search-api-path" checked="">
+            <label for="search-api-path" style="cursor:pointer;"> API Path </label>
+            </div>
+          <div style="margin-left: 16px;">
+            <input style="cursor:pointer;" type="checkbox" part="checkbox checkbox-search-dialog" id="search-api-descr" checked="">
+            <label style="cursor:pointer;" for="search-api-descr"> API Description </label>
+          </div>
+          <div style="margin-left: 16px;">
+            <input style="cursor:pointer;" type="checkbox" part="checkbox checkbox-search-dialog" id="search-api-params">
+            <label style="cursor:pointer;" for="search-api-params"> API Parameters </label>
+          </div>
+          <div style="margin-left: 16px;">
+            <input style="cursor:pointer;" type="checkbox" part="checkbox checkbox-search-dialog" id="search-api-request-body">
+            <label style="cursor:pointer;" for="search-api-request-body"> Request Body Parameters </label>
+          </div>
+          <div style="margin-left: 16px;">
+            <input style="cursor:pointer;" type="checkbox" part="checkbox checkbox-search-dialog" id="search-api-resp-descr">
+            <label style="cursor:pointer;" for="search-api-resp-descr"> Response Description </label>
+          </div>
+          <div style="margin-left: 16px;">
+            <input style="cursor:pointer;" type="checkbox" part="checkbox checkbox-search-dialog" id="search-api-state">
+            <label style="cursor:pointer;" for="search-api-state"> Operation state </label>
+          </div>
+        </div>
+      </span>
+      
+      <!--?lit$931299676$-->
+    </dialog-box>
+  
+
+    <div id="the-main-body" class="body " dir="">
+      <!-- Side Nav -->
+      <!--?lit$931299676$-->
+  <nav part="section-navbar" class="nav-bar focused">
+    <!-- OVH API -->
+    <div style="display:flex; padding:20px 24px 0px 24px;">
+      <a href="https://api.eu.ovhcloud.com/console/?section=%2Faccount&amp;branch=v2&amp;version=2026-06#overview">
+        <slot name="nav-logo" class="logo">
+        </slot>
+      </a>
+    </div>
+
+    <!-- View switcher -->
+    <div class="nav-view-switcher">
+      <button class="nav-view-tab active">API Explorer</button>
+      <button class="nav-view-tab ">Terraform <span class="top-nav-badge">Beta</span></button>
+    </div>
+
+    <!--?lit$931299676$-->
+        <div id="logo-branch" style="display:flex; flex-direction:column; align-items:stretch; gap:8px; padding:8px 24px 12px 24px;">
+          <!--?lit$931299676$-->
+              <div id="branch-dropdown" style="display:flex; width:100%; line-height:22px;">
+                <oui-dropdown options="[&quot;v1&quot;,&quot;v2 (Revision 2025-01)&quot;,&quot;v2 (Revision 2026-06)&quot;]" selected="v2 (Revision 2026-06)"><template shadowrootmode="open"><!---->
+      <button>
+        <span class="label"><!--?lit$931299676$-->v2 (Revision 2026-06)</span>
+        <i class="arrow__down"></i>
+      </button>
+      <div class="dropdown">
+        <ul>
+          <!--?lit$931299676$--><!---->
+            <li value="0"><!--?lit$931299676$-->v1</li>
+          <!----><!---->
+            <li value="1"><!--?lit$931299676$-->v2 (Revision 2025-01)</li>
+          <!----><!---->
+            <li selected="" value="2"><!--?lit$931299676$-->v2 (Revision 2026-06)</li>
+          <!---->
+        </ul>
+      </div>
+    </template></oui-dropdown>
+              </div>
+            
+          <div id="section-links" style="display:flex; width: 100%;">
+            <!--?lit$931299676$-->
+      <search-dropdown id="sections-search-dropdown" style="width: 100%;" options="[&quot;/account&quot;,&quot;/backupServices&quot;,&quot;/cloudHSM&quot;,&quot;/commercialCatalog&quot;,&quot;/dedicated/server&quot;,&quot;/dns&quot;,&quot;/domain&quot;,&quot;/financialDocument&quot;,&quot;/finops&quot;,&quot;/iam&quot;,&quot;/location&quot;,&quot;/managedCMS&quot;,&quot;/networkDefense&quot;,&quot;/notification&quot;,&quot;/okms&quot;,&quot;/privateVCFaaS&quot;,&quot;/publicCloud&quot;,&quot;/videocenter&quot;,&quot;/vmwareCloudDirector&quot;,&quot;/vrackServices&quot;,&quot;/webhosting&quot;,&quot;/zimbra&quot;]" selected="/account"><template shadowrootmode="open"><!---->
+      <div id="search-dropdown-content">
+        <button id="section-button">
+          <span class="label"><!--?lit$931299676$-->/account</span>
+          <i class="arrow__down"></i>
+        </button>
+        <div id="search-div" style="display: none; position: relative;">
+          <input type="text" placeholder="Search..." id="sectionsInput">
+          <div class="dropdown" id="dropdown-wrapper">
+            <ul id="dropdown-ul">
+              <!--?lit$931299676$--><!---->
+                <li selected="" value="0"><!--?lit$931299676$-->/account</li>
+              <!----><!---->
+                <li value="1"><!--?lit$931299676$-->/backupServices</li>
+              <!----><!---->
+                <li value="2"><!--?lit$931299676$-->/cloudHSM</li>
+              <!----><!---->
+                <li value="3"><!--?lit$931299676$-->/commercialCatalog</li>
+              <!----><!---->
+                <li value="4"><!--?lit$931299676$-->/dedicated/server</li>
+              <!----><!---->
+                <li value="5"><!--?lit$931299676$-->/dns</li>
+              <!----><!---->
+                <li value="6"><!--?lit$931299676$-->/domain</li>
+              <!----><!---->
+                <li value="7"><!--?lit$931299676$-->/financialDocument</li>
+              <!----><!---->
+                <li value="8"><!--?lit$931299676$-->/finops</li>
+              <!----><!---->
+                <li value="9"><!--?lit$931299676$-->/iam</li>
+              <!----><!---->
+                <li value="10"><!--?lit$931299676$-->/location</li>
+              <!----><!---->
+                <li value="11"><!--?lit$931299676$-->/managedCMS</li>
+              <!----><!---->
+                <li value="12"><!--?lit$931299676$-->/networkDefense</li>
+              <!----><!---->
+                <li value="13"><!--?lit$931299676$-->/notification</li>
+              <!----><!---->
+                <li value="14"><!--?lit$931299676$-->/okms</li>
+              <!----><!---->
+                <li value="15"><!--?lit$931299676$-->/privateVCFaaS</li>
+              <!----><!---->
+                <li value="16"><!--?lit$931299676$-->/publicCloud</li>
+              <!----><!---->
+                <li value="17"><!--?lit$931299676$-->/videocenter</li>
+              <!----><!---->
+                <li value="18"><!--?lit$931299676$-->/vmwareCloudDirector</li>
+              <!----><!---->
+                <li value="19"><!--?lit$931299676$-->/vrackServices</li>
+              <!----><!---->
+                <li value="20"><!--?lit$931299676$-->/webhosting</li>
+              <!----><!---->
+                <li value="21"><!--?lit$931299676$-->/zimbra</li>
+              <!---->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </template></search-dropdown>
+    
+          </div>
+        </div>
+      
+    <!--?lit$931299676$-->
+        <!--?lit$931299676$-->
+            <div part="section-navbar-search" style="display:flex; flex-direction:row; justify-content:center; align-items:stretch; padding:8px 24px 12px 24px; ">
+              <!--?lit$931299676$-->
+                  <div style="display:flex; flex:1; line-height:22px;">
+                    <input id="nav-bar-search" part="textbox textbox-nav-filter" style="width:100%; padding-right:20px; color:var(--nav-hover-text-color); border-color:var(--nav-accent-color); background-color:var(--nav-hover-bg-color)" type="text" placeholder="Filter" spellcheck="false">
+                    <div style="margin: 6px 5px 0 -24px; font-size:var(--font-size-regular); cursor:pointer;">↩</div>
+                  </div>
+                  <!--?lit$931299676$-->
+                
+              <!--?lit$931299676$-->
+                  <button class="m-btn primary" part="btn btn-fill btn-search" style="margin-left:5px; padding:6px 8px; width:75px">
+                    SEARCH
+                  </button>
+                
+            </div>
+          
+        <!--?lit$931299676$--><nav class="nav-scroll" tabindex="-1" part="section-navbar-scroll">
+          <!--?lit$931299676$-->
+              <!--?lit$931299676$--><div id="link-overview" data-action="navigate" data-content-id="overview" tabindex="0" class="nav-bar-info left-bar">
+                  <!--?lit$931299676$-->OVHcloud API specification
+                </div>
+            
+
+          <!--?lit$931299676$--><div id="link-auth" data-action="navigate" data-content-id="auth" tabindex="0" part="section-navbar-item section-navbar-auth" class="nav-bar-info left-bar"> Authentication </div>
+
+          <div id="link-operations-top" class="nav-bar-section operations" data-action="navigate" part="section-navbar-item section-navbar-operations-top" data-content-id="">
+            <div style="font-size:16px; display:flex; margin-left:10px;">
+              <!--?lit$931299676$-->
+                  <div class="nav-bar-expand-all" data-action="expand-all" tabindex="0" title="Expand all">▸</div>
+                  <div class="nav-bar-collapse-all" data-action="collapse-all" tabindex="0" title="Collapse all">▸</div>
+            </div>
+            <div class="nav-bar-section-title"> OPERATIONS </div>
+          </div>
+
+          <!-- TAGS AND PATHS-->
+          <!--?lit$931299676$--><!---->
+    <div class="nav-bar-tag-and-paths expanded" data-depth="0">
+      <!--?lit$931299676$--><hr style="border:none; border-top: 1px dotted var(--nav-text-color); opacity:0.3; margin:-1px 0 0 0;">
+      <!--?lit$931299676$-->
+      <div class="nav-bar-paths-under-tag">
+        <!--?lit$931299676$--><!---->
+          <div part="section-navbar-item section-navbar-path" data-action="navigate" tabindex="0" class="nav-bar-path left-bar small-font" data-content-id="get-/account/api/revision" id="link-get-/account/api/revision">
+            <span style="display:flex; pointer-events: none; align-items:start; ">
+              <span style="pointer-events: none;" class="nav-method as-colored-block get">
+                <!--?lit$931299676$-->GET
+              </span>
+              <!--?lit$931299676$-->
+              <!--?lit$931299676$--><span style="pointer-events: none;" class="mono-font"><!--?lit$931299676$-->/account/api/revision</span>
+            </span>
+            <div style="margin-left: 6px;">
+              <!--?lit$931299676$-->
+      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="41" height="15" role="img" aria-label="alpha">
+        <title>alpha</title>
+        <lineargradient id="s" x2="0" y2="100%">
+          <stop offset="0" stop-color="#bbb" stop-opacity=".1"></stop>
+          <stop offset="1" stop-opacity=".1"></stop>
+        </lineargradient>
+        <clippath id="ralpha">
+          <rect width="41" height="15" rx="3" fill="#fff"></rect>
+        </clippath>
+        <g clip-path="url(#ralpha)">
+          <rect width="0" height="15" fill="#9f9f9f"></rect>
+          <rect x="0" width="41" height="15" fill="#9f9f9f"></rect>
+          <rect width="41" height="15" fill="url(#s)"></rect>
+        </g>
+        <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">
+          <text aria-hidden="true" x="205" y="120" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="310">alpha</text>
+          <text x="205" y="110" transform="scale(.1)" fill="#fff" textLength="310">alpha</text>
+        </g>
+      </svg>
+    
+            </div>
+          </div><!----><!---->
+          <div part="section-navbar-item section-navbar-path" data-action="navigate" tabindex="0" class="nav-bar-path left-bar small-font" data-content-id="put-/account/api/revision" id="link-put-/account/api/revision">
+            <span style="display:flex; pointer-events: none; align-items:start; ">
+              <span style="pointer-events: none;" class="nav-method as-colored-block put">
+                <!--?lit$931299676$-->PUT
+              </span>
+              <!--?lit$931299676$-->
+              <!--?lit$931299676$--><span style="pointer-events: none;" class="mono-font"><!--?lit$931299676$-->/account/api/revision</span>
+            </span>
+            <div style="margin-left: 6px;">
+              <!--?lit$931299676$-->
+      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="41" height="15" role="img" aria-label="alpha">
+        <title>alpha</title>
+        <lineargradient id="s" x2="0" y2="100%">
+          <stop offset="0" stop-color="#bbb" stop-opacity=".1"></stop>
+          <stop offset="1" stop-opacity=".1"></stop>
+        </lineargradient>
+        <clippath id="ralpha">
+          <rect width="41" height="15" rx="3" fill="#fff"></rect>
+        </clippath>
+        <g clip-path="url(#ralpha)">
+          <rect width="0" height="15" fill="#9f9f9f"></rect>
+          <rect x="0" width="41" height="15" fill="#9f9f9f"></rect>
+          <rect width="41" height="15" fill="url(#s)"></rect>
+        </g>
+        <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">
+          <text aria-hidden="true" x="205" y="120" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="310">alpha</text>
+          <text x="205" y="110" transform="scale(.1)" fill="#fff" textLength="310">alpha</text>
+        </g>
+      </svg>
+    
+            </div>
+          </div><!---->
+        <!--?lit$931299676$-->
+      </div>
+    </div>
+  <!---->
+
+          <!-- COMPONENTS -->
+          <!--?lit$931299676$-->
+              <div id="link-components" class="nav-bar-section components">
+                <div></div>
+                <div class="nav-bar-section-title">COMPONENTS</div>
+              </div>
+              <!--?lit$931299676$--><!---->
+                  <div class="nav-bar-tag" part="section-navbar-item section-navbar-tag" data-action="navigate" data-content-id="cmp--schemas" id="link-cmp--schemas">
+                    <!--?lit$931299676$-->Schemas
+                  </div>
+                  <!--?lit$931299676$--><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-any" id="link-cmp--schemas-any">
+                      <span> <!--?lit$931299676$-->any </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-duration" id="link-cmp--schemas-duration">
+                      <span> <!--?lit$931299676$-->duration </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-email" id="link-cmp--schemas-email">
+                      <span> <!--?lit$931299676$-->email </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-internationalphonenumber" id="link-cmp--schemas-internationalphonenumber">
+                      <span> <!--?lit$931299676$-->internationalPhoneNumber </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-ip" id="link-cmp--schemas-ip">
+                      <span> <!--?lit$931299676$-->ip </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-ipblock" id="link-cmp--schemas-ipblock">
+                      <span> <!--?lit$931299676$-->ipBlock </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-ipinterface" id="link-cmp--schemas-ipinterface">
+                      <span> <!--?lit$931299676$-->ipInterface </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-ipv4" id="link-cmp--schemas-ipv4">
+                      <span> <!--?lit$931299676$-->ipv4 </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-ipv4block" id="link-cmp--schemas-ipv4block">
+                      <span> <!--?lit$931299676$-->ipv4Block </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-ipv6" id="link-cmp--schemas-ipv6">
+                      <span> <!--?lit$931299676$-->ipv6 </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-ipv6block" id="link-cmp--schemas-ipv6block">
+                      <span> <!--?lit$931299676$-->ipv6Block </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-macaddress" id="link-cmp--schemas-macaddress">
+                      <span> <!--?lit$931299676$-->macAddress </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-phonenumber" id="link-cmp--schemas-phonenumber">
+                      <span> <!--?lit$931299676$-->phoneNumber </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-revisions.revision.accountrevision" id="link-cmp--schemas-revisions.revision.accountrevision">
+                      <span> <!--?lit$931299676$-->revisions.revision.AccountRevision </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-revisions.revision.accountrevisioncurrentstate" id="link-cmp--schemas-revisions.revision.accountrevisioncurrentstate">
+                      <span> <!--?lit$931299676$-->revisions.revision.AccountRevisionCurrentState </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-revisions.revision.accountrevisioninput" id="link-cmp--schemas-revisions.revision.accountrevisioninput">
+                      <span> <!--?lit$931299676$-->revisions.revision.AccountRevisionInput </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-revisions.revision.accountrevisiontargetspec" id="link-cmp--schemas-revisions.revision.accountrevisiontargetspec">
+                      <span> <!--?lit$931299676$-->revisions.revision.AccountRevisionTargetSpec </span>
+                    </div><!----><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--schemas-time" id="link-cmp--schemas-time">
+                      <span> <!--?lit$931299676$-->time </span>
+                    </div><!----><!--?--><!----><!---->
+                  <div class="nav-bar-tag" part="section-navbar-item section-navbar-tag" data-action="navigate" data-content-id="cmp--security schemes" id="link-cmp--security schemes">
+                    <!--?lit$931299676$-->Security Schemes
+                  </div>
+                  <!--?lit$931299676$--><!---->
+                    <div class="nav-bar-path" data-action="navigate" data-content-id="cmp--securityschemes-oauth2authcode" id="link-cmp--securityschemes-oauth2authcode">
+                      <span> <!--?lit$931299676$-->oAuth2AuthCode </span>
+                    </div><!----><!--?--><!----><!--?-->
+        </nav>
+      
+</nav>
+
+
+      <!-- Main Content -->
+      <main class="main-content regular-font" tabindex="-1" part="section-main-content">
+        <slot></slot>
+        <div style="width:95%; height: 100%;" class="main-content-inner--focused-mode">
+          <!--?lit$931299676$-->
+              <!--?lit$931299676$-->
+                  <!--?lit$931299676$-->
+                      <div class="operations-root" style="height: 100%;">
+                      <!--?lit$931299676$--><!--?lit$931299676$-->
+    <div class="regular-font section-gap--focused-mode" part="section-operations-in-tag" style="height: 100%;">
+      <!--?lit$931299676$-->
+    <section id="overview" part="section-overview" style="height: 100%;" class="observe-me section-gap--read-mode">
+
+      <div style="display:flex; flex-flow: wrap; height: 100%;">
+
+        <!--?lit$931299676$-->
+        <div>
+
+          <div id="api-title" part="section-overview-title" style="font-size:32px">
+            <!--?lit$931299676$-->OVHcloud API specification
+            </div>
+            <div id="api-info" style="margin-top:8px;">
+              <!--?lit$931299676$--><span><!--?lit$931299676$-->OVH: 
+                  <a part="anchor anchor-overview" href="mailto:api@ml.ovh.net"><!--?lit$931299676$-->api@ml.ovh.net</a>
+                </span>
+                  <!--?lit$931299676$-->
+                  <!--?lit$931299676$-->
+              <!--?lit$931299676$-->
+              <!--?lit$931299676$-->
+            </div>
+            <slot name="overview"></slot>
+            <div id="api-description">
+            <!--?lit$931299676$--><!--?lit$931299676$-->
+                  <div class="m-markdown regular-font">
+                  <p>Specification for OVHcloud API</p>
+
+                </div><!--?-->
+                </div>
+
+              </div>
+              
+              
+              <div style="width: 100%;">
+                <h1>Introduction</h1>
+                <p>
+                The OVHcloud API provides access to your OVHcloud services. If you are new to the API, you can 
+                <a href="https://docs.ovh.com/gb/en/api/first-steps-with-ovh-api/">learn how to use the API from your code.</a><br>
+                </p>
+                <p>
+                  Discover products that you can manage with our API below:
+                </p>
+              </div>
+
+              <div style="display:flex; padding-top: 32px; flex-flow: row wrap; align-content: space-between; justify-content: start;">
+                <!--?lit$931299676$--><!---->
+    <product-card style="min-width: 350px; max-width: 500px; flex: 1; display: block; margin-right: .3em;" title="Dedicated servers" description="Bare-metal servers for your most demanding use-cases. Customize your hardware, configure your connectivity and install your preferred distribution." image="resources/baremetal.png" branch="v1" section="/dedicated/server" tag="" link="https://www.ovhcloud.com/en/bare-metal/"><template shadowrootmode="open"><!---->
+      <div class="product">
+        <div>
+          <h2><!--?lit$931299676$-->Dedicated servers</h2>
+        </div>
+        <div class="product-desc">
+          <!--?lit$931299676$-->Bare-metal servers for your most demanding use-cases. Customize your hardware, configure your connectivity and install your preferred distribution.
+        </div>
+        <div style="display:flex; flex-direction:row; flex-flow: row; align-items: center;">
+          
+          <div style="width: 100%; flex: 1;">
+            <a class="product-link" href="https://api.eu.ovhcloud.com/console/?branch=v1&amp;section=%2Fdedicated%2Fserver">
+              <span class="link-container primary">
+                View API
+              </span>
+            </a>
+            <a class="product-link" target="_blank" rel="noopener noreferrer" href="https://www.ovhcloud.com/en/bare-metal/">
+              <span class="link-container secondary">
+                Learn more
+              </span>
+            </a>
+          </div>
+
+          <div class="img-container">
+            <img class="product-img" src="https://api.eu.ovhcloud.com/console/resources/baremetal.png">
+          </div>
+
+        </div>
+      </div>
+    </template>
+    </product-card>
+  <!----><!---->
+    <product-card style="min-width: 350px; max-width: 500px; flex: 1; display: block; margin-right: .3em;" title="AI &amp; Machine Learning" description="Develop your machine learning and deep learning models using Jupyter/VSCode notebooks, train them using GPUs, and serve them via APIs." image="resources/ai.png" branch="v1" section="/cloud" tag="get-/cloud/project/-serviceName-/ai/app" link="https://www.ovhcloud.com/en/public-cloud/ai-machine-learning/"><template shadowrootmode="open"><!---->
+      <div class="product">
+        <div>
+          <h2><!--?lit$931299676$-->AI &amp; Machine Learning</h2>
+        </div>
+        <div class="product-desc">
+          <!--?lit$931299676$-->Develop your machine learning and deep learning models using Jupyter/VSCode notebooks, train them using GPUs, and serve them via APIs.
+        </div>
+        <div style="display:flex; flex-direction:row; flex-flow: row; align-items: center;">
+          
+          <div style="width: 100%; flex: 1;">
+            <a class="product-link" href="https://api.eu.ovhcloud.com/console/?branch=v1&amp;section=%2Fcloud#get-/cloud/project/-serviceName-/ai/app">
+              <span class="link-container primary">
+                View API
+              </span>
+            </a>
+            <a class="product-link" target="_blank" rel="noopener noreferrer" href="https://www.ovhcloud.com/en/public-cloud/ai-machine-learning/">
+              <span class="link-container secondary">
+                Learn more
+              </span>
+            </a>
+          </div>
+
+          <div class="img-container">
+            <img class="product-img" src="https://api.eu.ovhcloud.com/console/resources/ai.png">
+          </div>
+
+        </div>
+      </div>
+    </template>
+    </product-card>
+  <!----><!---->
+    <product-card style="min-width: 350px; max-width: 500px; flex: 1; display: block; margin-right: .3em;" title="Domain names" description="Order domain names, configure your DNS records and optionally secure your server with DNSSEC." image="resources/dns.png" branch="v1" section="/domain" tag="" link="https://www.ovhcloud.com/en/domains/"><template shadowrootmode="open"><!---->
+      <div class="product">
+        <div>
+          <h2><!--?lit$931299676$-->Domain names</h2>
+        </div>
+        <div class="product-desc">
+          <!--?lit$931299676$-->Order domain names, configure your DNS records and optionally secure your server with DNSSEC.
+        </div>
+        <div style="display:flex; flex-direction:row; flex-flow: row; align-items: center;">
+          
+          <div style="width: 100%; flex: 1;">
+            <a class="product-link" href="https://api.eu.ovhcloud.com/console/?branch=v1&amp;section=%2Fdomain">
+              <span class="link-container primary">
+                View API
+              </span>
+            </a>
+            <a class="product-link" target="_blank" rel="noopener noreferrer" href="https://www.ovhcloud.com/en/domains/">
+              <span class="link-container secondary">
+                Learn more
+              </span>
+            </a>
+          </div>
+
+          <div class="img-container">
+            <img class="product-img" src="https://api.eu.ovhcloud.com/console/resources/dns.png">
+          </div>
+
+        </div>
+      </div>
+    </template>
+    </product-card>
+  <!----><!---->
+    <product-card style="min-width: 350px; max-width: 500px; flex: 1; display: block; margin-right: .3em;" title="Data processing" description="Quick and simple data analysis running your Apache Spark jobs. Only write your code, Data processing runs it for you." image="resources/dataprocessing.png" branch="v1" section="/cloud" tag="get-/cloud/project/-serviceName-/dataProcessing/jobs" link="https://www.ovhcloud.com/en-gb/public-cloud/data-processing/"><template shadowrootmode="open"><!---->
+      <div class="product">
+        <div>
+          <h2><!--?lit$931299676$-->Data processing</h2>
+        </div>
+        <div class="product-desc">
+          <!--?lit$931299676$-->Quick and simple data analysis running your Apache Spark jobs. Only write your code, Data processing runs it for you.
+        </div>
+        <div style="display:flex; flex-direction:row; flex-flow: row; align-items: center;">
+          
+          <div style="width: 100%; flex: 1;">
+            <a class="product-link" href="https://api.eu.ovhcloud.com/console/?branch=v1&amp;section=%2Fcloud#get-/cloud/project/-serviceName-/dataProcessing/jobs">
+              <span class="link-container primary">
+                View API
+              </span>
+            </a>
+            <a class="product-link" target="_blank" rel="noopener noreferrer" href="https://www.ovhcloud.com/en-gb/public-cloud/data-processing/">
+              <span class="link-container secondary">
+                Learn more
+              </span>
+            </a>
+          </div>
+
+          <div class="img-container">
+            <img class="product-img" src="https://api.eu.ovhcloud.com/console/resources/dataprocessing.png">
+          </div>
+
+        </div>
+      </div>
+    </template>
+    </product-card>
+  <!----><!---->
+    <product-card style="min-width: 350px; max-width: 500px; flex: 1; display: block; margin-right: .3em;" title="Hosted Private Cloud" description="Run dedicated and managed VMWare virtualization platform in the cloud, including vSphere, vCenter, NSX and VROps." image="resources/vmware.png" branch="v1" section="/dedicatedCloud" tag="" link="https://www.ovhcloud.com/en-gb/enterprise/products/hosted-private-cloud/"><template shadowrootmode="open"><!---->
+      <div class="product">
+        <div>
+          <h2><!--?lit$931299676$-->Hosted Private Cloud</h2>
+        </div>
+        <div class="product-desc">
+          <!--?lit$931299676$-->Run dedicated and managed VMWare virtualization platform in the cloud, including vSphere, vCenter, NSX and VROps.
+        </div>
+        <div style="display:flex; flex-direction:row; flex-flow: row; align-items: center;">
+          
+          <div style="width: 100%; flex: 1;">
+            <a class="product-link" href="https://api.eu.ovhcloud.com/console/?branch=v1&amp;section=%2FdedicatedCloud">
+              <span class="link-container primary">
+                View API
+              </span>
+            </a>
+            <a class="product-link" target="_blank" rel="noopener noreferrer" href="https://www.ovhcloud.com/en-gb/enterprise/products/hosted-private-cloud/">
+              <span class="link-container secondary">
+                Learn more
+              </span>
+            </a>
+          </div>
+
+          <div class="img-container">
+            <img class="product-img" src="https://api.eu.ovhcloud.com/console/resources/vmware.png">
+          </div>
+
+        </div>
+      </div>
+    </template>
+    </product-card>
+  <!----><!---->
+    <product-card style="min-width: 350px; max-width: 500px; flex: 1; display: block; margin-right: .3em;" title="Managed databases" description="Managed Postgres, MySQL, MongoDB, Redis, Kafka, Opensearch, Cassandra, M3DB and Grafana. Includes setup, backup, scalability and security." image="resources/clouddb.png" branch="v1" section="/cloud" tag="get-/cloud/project/-serviceName-/database/availability" link="https://www.ovhcloud.com/en/public-cloud/databases/"><template shadowrootmode="open"><!---->
+      <div class="product">
+        <div>
+          <h2><!--?lit$931299676$-->Managed databases</h2>
+        </div>
+        <div class="product-desc">
+          <!--?lit$931299676$-->Managed Postgres, MySQL, MongoDB, Redis, Kafka, Opensearch, Cassandra, M3DB and Grafana. Includes setup, backup, scalability and security.
+        </div>
+        <div style="display:flex; flex-direction:row; flex-flow: row; align-items: center;">
+          
+          <div style="width: 100%; flex: 1;">
+            <a class="product-link" href="https://api.eu.ovhcloud.com/console/?branch=v1&amp;section=%2Fcloud#get-/cloud/project/-serviceName-/database/availability">
+              <span class="link-container primary">
+                View API
+              </span>
+            </a>
+            <a class="product-link" target="_blank" rel="noopener noreferrer" href="https://www.ovhcloud.com/en/public-cloud/databases/">
+              <span class="link-container secondary">
+                Learn more
+              </span>
+            </a>
+          </div>
+
+          <div class="img-container">
+            <img class="product-img" src="https://api.eu.ovhcloud.com/console/resources/clouddb.png">
+          </div>
+
+        </div>
+      </div>
+    </template>
+    </product-card>
+  <!----><!---->
+    <product-card style="min-width: 350px; max-width: 500px; flex: 1; display: block; margin-right: .3em;" title="Managed Kubernetes" description="Production-ready managed Kubernetes clusters to run your containers. Easily start Kubernetes clusters, deploy and scale your workloads." image="resources/k8s.png" branch="v1" section="/cloud" tag="get-/cloud/project/-serviceName-/kube" link="https://www.ovhcloud.com/en/public-cloud/kubernetes/"><template shadowrootmode="open"><!---->
+      <div class="product">
+        <div>
+          <h2><!--?lit$931299676$-->Managed Kubernetes</h2>
+        </div>
+        <div class="product-desc">
+          <!--?lit$931299676$-->Production-ready managed Kubernetes clusters to run your containers. Easily start Kubernetes clusters, deploy and scale your workloads.
+        </div>
+        <div style="display:flex; flex-direction:row; flex-flow: row; align-items: center;">
+          
+          <div style="width: 100%; flex: 1;">
+            <a class="product-link" href="https://api.eu.ovhcloud.com/console/?branch=v1&amp;section=%2Fcloud#get-/cloud/project/-serviceName-/kube">
+              <span class="link-container primary">
+                View API
+              </span>
+            </a>
+            <a class="product-link" target="_blank" rel="noopener noreferrer" href="https://www.ovhcloud.com/en/public-cloud/kubernetes/">
+              <span class="link-container secondary">
+                Learn more
+              </span>
+            </a>
+          </div>
+
+          <div class="img-container">
+            <img class="product-img" src="https://api.eu.ovhcloud.com/console/resources/k8s.png">
+          </div>
+
+        </div>
+      </div>
+    </template>
+    </product-card>
+  <!----><!---->
+    <product-card style="min-width: 350px; max-width: 500px; flex: 1; display: block; margin-right: .3em;" title="Managed Registry" description="Managed registry to store your Docker images and Helm charts, that can work with any containerisation platform, like Kubernetes." image="resources/registry.png" branch="v1" section="/cloud" tag="get-/cloud/project/-serviceName-/containerRegistry" link="https://www.ovhcloud.com/en/public-cloud/managed-private-registry/"><template shadowrootmode="open"><!---->
+      <div class="product">
+        <div>
+          <h2><!--?lit$931299676$-->Managed Registry</h2>
+        </div>
+        <div class="product-desc">
+          <!--?lit$931299676$-->Managed registry to store your Docker images and Helm charts, that can work with any containerisation platform, like Kubernetes.
+        </div>
+        <div style="display:flex; flex-direction:row; flex-flow: row; align-items: center;">
+          
+          <div style="width: 100%; flex: 1;">
+            <a class="product-link" href="https://api.eu.ovhcloud.com/console/?branch=v1&amp;section=%2Fcloud#get-/cloud/project/-serviceName-/containerRegistry">
+              <span class="link-container primary">
+                View API
+              </span>
+            </a>
+            <a class="product-link" target="_blank" rel="noopener noreferrer" href="https://www.ovhcloud.com/en/public-cloud/managed-private-registry/">
+              <span class="link-container secondary">
+                Learn more
+              </span>
+            </a>
+          </div>
+
+          <div class="img-container">
+            <img class="product-img" src="https://api.eu.ovhcloud.com/console/resources/registry.png">
+          </div>
+
+        </div>
+      </div>
+    </template>
+    </product-card>
+  <!----><!---->
+    <product-card style="min-width: 350px; max-width: 500px; flex: 1; display: block; margin-right: .3em;" title="Public cloud Compute" description="Cloud computing instances you can spawn and resize in seconds to build your cloud-native infrastructure." image="resources/pci.png" branch="v1" section="/cloud" tag="get-/cloud/project/-serviceName-/instance" link="https://www.ovhcloud.com/en/public-cloud/compute/"><template shadowrootmode="open"><!---->
+      <div class="product">
+        <div>
+          <h2><!--?lit$931299676$-->Public cloud Compute</h2>
+        </div>
+        <div class="product-desc">
+          <!--?lit$931299676$-->Cloud computing instances you can spawn and resize in seconds to build your cloud-native infrastructure.
+        </div>
+        <div style="display:flex; flex-direction:row; flex-flow: row; align-items: center;">
+          
+          <div style="width: 100%; flex: 1;">
+            <a class="product-link" href="https://api.eu.ovhcloud.com/console/?branch=v1&amp;section=%2Fcloud#get-/cloud/project/-serviceName-/instance">
+              <span class="link-container primary">
+                View API
+              </span>
+            </a>
+            <a class="product-link" target="_blank" rel="noopener noreferrer" href="https://www.ovhcloud.com/en/public-cloud/compute/">
+              <span class="link-container secondary">
+                Learn more
+              </span>
+            </a>
+          </div>
+
+          <div class="img-container">
+            <img class="product-img" src="https://api.eu.ovhcloud.com/console/resources/pci.png">
+          </div>
+
+        </div>
+      </div>
+    </template>
+    </product-card>
+  <!----><!---->
+    <product-card style="min-width: 350px; max-width: 500px; flex: 1; display: block; margin-right: .3em;" title="Public cloud Storage" description="High-performance S3™* compatible object storage and flexible block storage you can attach to your public cloud computing instances." image="resources/s3.png" branch="v1" section="/cloud" tag="get-/cloud/project/-serviceName-/region/-regionName-/storage" link="https://www.ovhcloud.com/en/public-cloud/storage/"><template shadowrootmode="open"><!---->
+      <div class="product">
+        <div>
+          <h2><!--?lit$931299676$-->Public cloud Storage</h2>
+        </div>
+        <div class="product-desc">
+          <!--?lit$931299676$-->High-performance S3™* compatible object storage and flexible block storage you can attach to your public cloud computing instances.
+        </div>
+        <div style="display:flex; flex-direction:row; flex-flow: row; align-items: center;">
+          
+          <div style="width: 100%; flex: 1;">
+            <a class="product-link" href="https://api.eu.ovhcloud.com/console/?branch=v1&amp;section=%2Fcloud#get-/cloud/project/-serviceName-/region/-regionName-/storage">
+              <span class="link-container primary">
+                View API
+              </span>
+            </a>
+            <a class="product-link" target="_blank" rel="noopener noreferrer" href="https://www.ovhcloud.com/en/public-cloud/storage/">
+              <span class="link-container secondary">
+                Learn more
+              </span>
+            </a>
+          </div>
+
+          <div class="img-container">
+            <img class="product-img" src="https://api.eu.ovhcloud.com/console/resources/s3.png">
+          </div>
+
+        </div>
+      </div>
+    </template>
+    </product-card>
+  <!----><!---->
+    <product-card style="min-width: 350px; max-width: 500px; flex: 1; display: block; margin-right: .3em;" title="Web PaaS" description="Serverless code application hosting, write your code and automatically deploy it from your Git repository." image="resources/webpaas.png" branch="v1" section="/webPaaS" tag="" link="https://www.ovhcloud.com/en-ie/web-paas/"><template shadowrootmode="open"><!---->
+      <div class="product">
+        <div>
+          <h2><!--?lit$931299676$-->Web PaaS</h2>
+        </div>
+        <div class="product-desc">
+          <!--?lit$931299676$-->Serverless code application hosting, write your code and automatically deploy it from your Git repository.
+        </div>
+        <div style="display:flex; flex-direction:row; flex-flow: row; align-items: center;">
+          
+          <div style="width: 100%; flex: 1;">
+            <a class="product-link" href="https://api.eu.ovhcloud.com/console/?branch=v1&amp;section=%2FwebPaaS">
+              <span class="link-container primary">
+                View API
+              </span>
+            </a>
+            <a class="product-link" target="_blank" rel="noopener noreferrer" href="https://www.ovhcloud.com/en-ie/web-paas/">
+              <span class="link-container secondary">
+                Learn more
+              </span>
+            </a>
+          </div>
+
+          <div class="img-container">
+            <img class="product-img" src="https://api.eu.ovhcloud.com/console/resources/webpaas.png">
+          </div>
+
+        </div>
+      </div>
+    </template>
+    </product-card>
+  <!----><!---->
+    <product-card style="min-width: 350px; max-width: 500px; flex: 1; display: block; margin-right: .3em;" title="Private network" description="Private network to interconnect your infrastructure across OVHcloud regions and products." image="resources/vrack.png" branch="v1" section="/vrack" tag="" link="https://www.ovhcloud.com/en/network/vrack/"><template shadowrootmode="open"><!---->
+      <div class="product">
+        <div>
+          <h2><!--?lit$931299676$-->Private network</h2>
+        </div>
+        <div class="product-desc">
+          <!--?lit$931299676$-->Private network to interconnect your infrastructure across OVHcloud regions and products.
+        </div>
+        <div style="display:flex; flex-direction:row; flex-flow: row; align-items: center;">
+          
+          <div style="width: 100%; flex: 1;">
+            <a class="product-link" href="https://api.eu.ovhcloud.com/console/?branch=v1&amp;section=%2Fvrack">
+              <span class="link-container primary">
+                View API
+              </span>
+            </a>
+            <a class="product-link" target="_blank" rel="noopener noreferrer" href="https://www.ovhcloud.com/en/network/vrack/">
+              <span class="link-container secondary">
+                Learn more
+              </span>
+            </a>
+          </div>
+
+          <div class="img-container">
+            <img class="product-img" src="https://api.eu.ovhcloud.com/console/resources/vrack.png">
+          </div>
+
+        </div>
+      </div>
+    </template>
+    </product-card>
+  <!---->
+              </div>
+
+              <div>
+                <h1>API wrappers</h1>
+                <span>
+                To simplify the development of your applications, OVHcloud provides API wrappers in multiple languages. 
+                Using them will help you to avoid worrying about signing requests, so that you can focus on developing your application.
+              </span>
+                <ul>
+                  <li><b>Go</b>: <a href="https://github.com/ovh/go-ovh" target="_blank" rel="noopener noreferrer">https://github.com/ovh/go-ovh</a>
+                  </li>
+                  <li><b>Python</b>: <a href="https://github.com/ovh/python-ovh" target="_blank" rel="noopener noreferrer">https://github.com/ovh/python-ovh</a></li>
+                  <li><b>PHP</b>: <a href="https://github.com/ovh/php-ovh" target="_blank" rel="noopener noreferrer">https://github.com/ovh/php-ovh</a>
+                  </li>
+                  <li><b>Node.js</b>: <a href="https://github.com/ovh/node-ovh" target="_blank" rel="noopener noreferrer">https://github.com/ovh/node-ovh</a></li>
+                  <li><b>Perl</b>: <a href="https://github.com/ovh/perl-ovh" target="_blank" rel="noopener noreferrer">https://github.com/ovh/perl-ovh</a>
+                  </li>
+                  <li><b>C#</b>: <a href="https://github.com/ovh/csharp-ovh" target="_blank" rel="noopener noreferrer">https://github.com/ovh/csharp-ovh</a>
+                  </li>
+                </ul>
+              </div>
+            
+        <div style="align-self: end; font-size: var(--font-size-small); margin-top: 5em;">
+          <p>
+            © Copyright 1999-2026 OVH SAS. 
+          </p>
+          <p>
+            Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+            documentation files (the "Software"), to deal in the Software without restriction, including without
+            limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+            the Software, and to permit persons to whom the Software is furnished to do so, subject to the following
+            conditions:
+          </p>
+          <p>
+            The above copyright notice and this permission notice shall be included in all copies or substantial
+            portions of the Software.
+          </p>
+          <p>
+            THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+            LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+            EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+            AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+            OR OTHER DEALINGS IN THE SOFTWARE.
+          </p>
+          <p>
+          <sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+  
+    </div><!--?-->
+                      </div>
+                    <!--?--><!--?-->
+        </div>
+        <slot name="footer"></slot>
+      </main>
+    </div>
+  </template>
+    <div slot="nav-logo">
+      <a href="https://api.eu.ovhcloud.com/console/?section=%2Faccount&amp;branch=v2&amp;version=2026-06#overview">
+        <img src="./OVHcloud API_files/logo.png" id="logo" alt="OVHcloud logo" style="align-items: center;width: 20%;padding-bottom: 1em;" loading="lazy">
+      </a>
+    </div>
+  </rapi-doc>
+
+
+
+</body></html>

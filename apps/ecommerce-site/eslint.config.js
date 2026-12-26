@@ -12,6 +12,8 @@ export default defineConfig(
 	js.configs.recommended,
 	ts.configs.recommendedTypeChecked,
 	svelte.configs.recommended,
+	// Standalone node scripts (scripts/preprod-smoke.mjs) sit outside the TypeScript project, so type-aware lint cannot parse them.
+	{ ignores: ['scripts/'] },
 	{
 		languageOptions: {
 			parserOptions: { projectService: true },

@@ -9,6 +9,7 @@
 
 ### AB-1102 · Email sending setup
 - **Status:** BLOCKED · **Priority:** P0 · **Size:** S · **Depends on:** your sending domain and DNS access (questions #18). Brevo is chosen.
+- **Note (2026-12-26):** Brevo domain added on 2026-12-26. Still needs the DNS records in OVH (DKIM, brevo-code, SPF include, DMARC) and sender authentication. Confirmation email code is in mollie-webhook.
 - **Decision:** `planning/questions/questions.md` #18 (Brevo; sending domain open)
 - **Acceptance:** provider chosen. SPF, DKIM and DMARC set on the domain. Test email reaches the inbox, not spam.
 - **Notes (2026-12-22):** Brevo chosen; key `EMAIL_PROVIDER_API_KEY` is in `.env`. Blocked on the sending domain for SPF, DKIM and DMARC. Brevo defaults are fine for tests only.

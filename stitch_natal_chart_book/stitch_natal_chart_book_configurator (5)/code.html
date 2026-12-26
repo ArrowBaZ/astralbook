@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Livre du Ciel — Éditions Célestes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2C2C2A',
+        'on-primary': '#FAF8F5',
+        'surface': '#FAF8F5',
+        'on-surface': '#232321',
+        'surface-container': '#F2EDE4',
+        'on-surface-container': '#232321',
+        'surface-variant': '#E3DDD3',
+        'on-surface-variant': '#65625C',
+        'outline': '#66625C',
+        'outline-variant': '#E3DDD3',
+        'sage': '#7A8B7A',
+        'gold': '#C5A869',
+        'alabaster': '#FAF8F5',
+        'cream-stone': '#F2EDE4',
+        'charcoal-ink': '#232321',
+        'taupe-grey': '#66625C',
+        'deep-charcoal': '#2C2C2A',
+        'dark-linen': '#E3DDD3',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '3px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'page-margin': '24px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Editorial Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+      <a href="../home/AccueilBoutique.html" class="flex items-center gap-sm text-on-surface focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="#C5A869" stroke-width="1"></circle>
+          <circle cx="12" cy="12" r="4" stroke="#232321" stroke-width="1"></circle>
+          <line x1="12" y1="2.5" x2="12" y2="21.5" stroke="#C5A869" stroke-width="0.75"></line>
+          <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#C5A869" stroke-width="0.75"></line>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg tracking-tight text-on-surface">Éditions Célestes</span>
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-xl">
+        <a href="#" class="font-body text-body-md text-on-surface underline underline-offset-4">
+          <span data-design-text-token="body-md">Le Livre</span>
+        </a>
+        <a href="../preview/ApercuThemeAstral.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">Horoscope</span>
+        </a>
+        <a href="../home/AccueilBoutique.html#feuilleter" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">Le Journal</span>
+        </a>
+        <a href="../home/AccueilBoutique.html#maison" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">À propos</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-md">
+        <a href="../configurator/ConfigurateurLivre.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-charcoal-ink">
+          <span data-design-text-token="label-lg">Créer mon thème</span>
+        </a>
+
+        <a href="../cart-drawer/PanierTiroir.html" aria-label="Ouvrir le panier (1 article)" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-sm" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-xs rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">1</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-lg py-2xl">
+    <!-- Split PDP Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+      <!-- LEFT COLUMN: Gallery of Cover & Interior Spreads -->
+      <div class="lg:col-span-6 flex flex-col gap-md lg:sticky lg:top-24">
+        <!-- Main Stage -->
+        <div class="rounded border border-outline-variant bg-surface-container p-sm">
+          <!-- Slide 1: Editorial Book Photo -->
+          <div id="gallery-cover" class="gallery-slide">
+            <img src="images/image_1.png" alt="Couverture rigide en lin naturel du Livre du Ciel" class="w-full aspect-[4/3] object-cover rounded-xs">
+          </div>
+
+          <!-- Slide 2: Interior Introduction Spread -->
+          <div id="gallery-intro" class="gallery-slide bg-surface rounded-xs border border-outline-variant p-xl aspect-[4/3] flex flex-col justify-between" hidden>
+            <div class="flex items-center justify-between border-b border-outline-variant pb-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">PAGE 01 · INTRODUCTION</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">PARIS · 1994</span>
+            </div>
+            <div class="flex flex-col gap-sm max-w-prose">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface italic">Pour Camille,</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Cet ouvrage rassemble la photographie exacte de votre ciel natal le 14 octobre 1994 à 08 h 42. Chaque chapitre déploie le dialogue entre vos planètes et vos douze maisons.
+              </p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">PAPIER MUNKEN 120G · RELIURE COUSUE</span>
+          </div>
+
+          <!-- Slide 3: Natal Wheel Spread -->
+          <div id="gallery-wheel" class="gallery-slide bg-surface rounded-xs border border-outline-variant p-xl aspect-[4/3] flex flex-col items-center justify-center gap-md" hidden>
+            <svg class="w-48 h-48" viewBox="0 0 200 200" fill="none" aria-label="Planche de la roue natale imprimée">
+              <circle cx="100" cy="100" r="88" stroke="#C5A869" stroke-width="1"></circle>
+              <circle cx="100" cy="100" r="68" stroke="#232321" stroke-width="0.75"></circle>
+              <circle cx="100" cy="100" r="32" stroke="#C5A869" stroke-width="0.75"></circle>
+              <line x1="12" y1="100" x2="188" y2="100" stroke="#232321" stroke-width="0.8"></line>
+              <line x1="100" y1="12" x2="100" y2="188" stroke="#232321" stroke-width="0.8"></line>
+              <polygon points="100,32 158,130 42,130" stroke="#C5A869" stroke-width="0.9" fill="none"></polygon>
+            </svg>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">PLANCHE ASTRONOMIQUE · SWISS EPHEMERIS</span>
+          </div>
+        </div>
+
+        <!-- Thumbnail Switcher -->
+        <div class="grid grid-cols-3 gap-sm">
+          <button type="button" data-gallery-tab="cover" class="gallery-tab px-md py-sm rounded border border-primary bg-surface-container text-on-surface font-label text-label-md text-center transition-colors">
+            <span data-design-text-token="label-md">Couverture lin</span>
+          </button>
+          <button type="button" data-gallery-tab="intro" class="gallery-tab px-md py-sm rounded border border-outline-variant bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-md text-center transition-colors">
+            <span data-design-text-token="label-md">Page d&#39;ouverture</span>
+          </button>
+          <button type="button" data-gallery-tab="wheel" class="gallery-tab px-md py-sm rounded border border-outline-variant bg-surface text-on-surface-variant hover:text-on-surface font-label text-label-md text-center transition-colors">
+            <span data-design-text-token="label-md">Carte du ciel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Edition & Bundle Selectors, CTA, Summary, FAQ -->
+      <div class="lg:col-span-6 flex flex-col gap-xl">
+
+        <!-- Title & Price -->
+        <div class="flex flex-col gap-xs border-b border-outline-variant pb-lg">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Ouvrage relié sur mesure · 240 pages</span>
+          <div class="flex items-baseline justify-between gap-md">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Le Livre du Ciel</h1>
+            <span id="pdp-price" data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-on-surface">89 €</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Votre thème astral complet calculé selon les éphémérides suisses et mis en page comme un livre d&#39;art.
+          </p>
+        </div>
+
+        <!-- 1. Edition Selector -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">1. Choisir l&#39;édition</span>
+          <div class="grid grid-cols-1 gap-sm">
+            <button type="button" data-edition="standard" data-price="89" class="edition-btn text-left rounded border border-primary bg-surface-container p-md flex items-center justify-between gap-md transition-colors">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Personnalisé Standard</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Couverture lin, carte natale complète &amp; dédicace</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-on-surface">89 €</span>
+            </button>
+
+            <button type="button" data-edition="premium" data-price="119" class="edition-btn text-left rounded border border-outline-variant bg-surface p-md flex items-center justify-between gap-md hover:bg-surface-container transition-colors">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Personnalisé Premium</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface border border-gold px-xs py-0.5 rounded-xs">Coffret &amp; PDF</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dorure or brossé, coffret lin, tirage A4 &amp; PDF inclus</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-on-surface">119 €</span>
+            </button>
+
+            <button type="button" data-edition="generique" data-price="59" class="edition-btn text-left rounded border border-outline-variant bg-surface p-md flex items-center justify-between gap-md hover:bg-surface-container transition-colors">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Édition Générique</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sans heure ni lieu de naissance · Archétypes solaires</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-on-surface">59 €</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Bundle Selector -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">2. Format &amp; coffret</span>
+          <div class="grid grid-cols-3 gap-sm">
+            <button type="button" data-bundle="1" data-discount="0" class="bundle-btn rounded border border-primary bg-surface-container p-sm flex flex-col gap-xs text-left transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Solo · 1 livre</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tarif standard</span>
+            </button>
+            <button type="button" data-bundle="2" data-discount="15" class="bundle-btn rounded border border-outline-variant bg-surface p-sm flex flex-col gap-xs text-left hover:bg-surface-container transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Duo · 2 livres</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">-15 € &amp; port offert</span>
+            </button>
+            <button type="button" data-bundle="3" data-discount="30" class="bundle-btn rounded border border-outline-variant bg-surface p-sm flex flex-col gap-xs text-left hover:bg-surface-container transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tribu · 3 livres</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">-30 € &amp; port offert</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <div class="flex flex-col gap-sm">
+          <a id="pdp-cta" href="../configurator/ConfigurateurLivre.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal-ink transition-colors duration-state-change">
+            <span id="pdp-cta-text" data-design-text-token="label-lg">Personnaliser mon livre · 89 €</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center">
+            Aperçu gratuit de votre carte du ciel avant paiement · Expédié sous 4 jours ouvrés
+          </span>
+        </div>
+
+        <!-- Lean Summary of What's Inside -->
+        <section class="rounded border border-outline-variant bg-surface-container p-lg flex flex-col gap-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Ce que contient chaque ouvrage</h2>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+            <li class="flex items-start gap-xs">
+              <span class="material-symbols-outlined text-title-md text-sage shrink-0" aria-hidden="true">check</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Carte du ciel gravée à votre minute exacte</span>
+            </li>
+            <li class="flex items-start gap-xs">
+              <span class="material-symbols-outlined text-title-md text-sage shrink-0" aria-hidden="true">check</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Analyse des 10 planètes &amp; 12 Maisons</span>
+            </li>
+            <li class="flex items-start gap-xs">
+              <span class="material-symbols-outlined text-title-md text-sage shrink-0" aria-hidden="true">check</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Papier Munken 120g &amp; reliure lin cousue</span>
+            </li>
+            <li class="flex items-start gap-xs">
+              <span class="material-symbols-outlined text-title-md text-sage shrink-0" aria-hidden="true">check</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Imprimé en Europe à la demande</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- FAQ Accordion -->
+        <section aria-label="Questions fréquentes" class="flex flex-col divide-y divide-outline-variant border-y border-outline-variant">
+          <details class="group py-md" open>
+            <summary class="flex items-center justify-between cursor-pointer list-none font-body text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Comment sont calculées les positions astronomiques ?</span>
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </summary>
+            <p data-design-text-token="body-md" class="pt-sm font-body text-body-md text-on-surface-variant">
+              Nous utilisons les éphémérides suisses (Swiss Ephemeris DE431) avec correction automatique des fuseaux horaires historiques et des coordonnées géographiques exactes.
+            </p>
+          </details>
+
+          <details class="group py-md">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-body text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Que faire si je ne connais pas l&#39;heure de naissance ?</span>
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </summary>
+            <p data-design-text-token="body-md" class="pt-sm font-body text-body-md text-on-surface-variant">
+              Pour un cadeau sans informations de naissance, choisissez l&#39;Édition Générique (59 €) qui explore les grands archétypes solaires sans nécessiter d&#39;heure exacte.
+            </p>
+          </details>
+
+          <details class="group py-md">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-body text-title-md text-on-surface">
+              <span data-design-text-token="title-md">Quels sont les délais de fabrication et de livraison ?</span>
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </summary>
+            <p data-design-text-token="body-md" class="pt-sm font-body text-body-md text-on-surface-variant">
+              Chaque exemplaire est imprimé et relié en Europe sous 4 jours ouvrés, puis livré chez vous en 48 à 72 h avec suivi.
+            </p>
+          </details>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var unitPrice = 89;
+      var bundleCount = 1;
+      var discount = 0;
+
+      var priceEl = document.getElementById('pdp-price');
+      var ctaTextEl = document.getElementById('pdp-cta-text');
+
+      function updatePrice() {
+        var total = unitPrice * bundleCount - discount;
+        priceEl.textContent = total + ' €';
+        ctaTextEl.textContent = 'Personnaliser mon livre · ' + total + ' €';
+      }
+
+      document.querySelectorAll('.edition-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          unitPrice = Number(btn.getAttribute('data-price'));
+          document.querySelectorAll('.edition-btn').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('bg-surface-container', active);
+            b.classList.toggle('border-outline-variant', !active);
+            b.classList.toggle('bg-surface', !active);
+          });
+          updatePrice();
+        });
+      });
+
+      document.querySelectorAll('.bundle-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bundleCount = Number(btn.getAttribute('data-bundle'));
+          discount = Number(btn.getAttribute('data-discount'));
+          document.querySelectorAll('.bundle-btn').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('bg-surface-container', active);
+            b.classList.toggle('border-outline-variant', !active);
+            b.classList.toggle('bg-surface', !active);
+          });
+          updatePrice();
+        });
+      });
+
+      document.querySelectorAll('.gallery-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-gallery-tab');
+          document.querySelectorAll('.gallery-slide').forEach(function (s) {
+            s.hidden = s.id !== 'gallery-' + target;
+          });
+          document.querySelectorAll('.gallery-tab').forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('border-primary', active);
+            t.classList.toggle('bg-surface-container', active);
+            t.classList.toggle('text-on-surface', active);
+            t.classList.toggle('border-outline-variant', !active);
+            t.classList.toggle('bg-surface', !active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,10 +1,9 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 </script>
 
-<svelte:head>
-	<title>Mentions légales — {m.site_title()}</title>
-</svelte:head>
+<Seo title={`Mentions légales — ${m.site_title()}`} description={m.footer_tagline()} />
 
 <!-- shortcut: French only, drafted from the company registry extract. Highlighted items are placeholders to fill before launch; the lawyer reviews the whole text. -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->

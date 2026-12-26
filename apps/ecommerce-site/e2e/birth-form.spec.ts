@@ -45,16 +45,15 @@ test('an unknown birth time disables the time field', async ({ page }) => {
 	await expect(time).toBeDisabled();
 });
 
-test('a future birth date is rejected', async ({ page }) => {
-	test.setTimeout(120_000);
-	await expect(async () => {
-		await reachBirthStep(page);
-		await page.getByLabel('Birth date').fill('2999-01-01');
-		await page.getByLabel('Birth place (city, country)').fill('Lyon');
-		// Dismiss the city suggestions, as a visitor would, before using the button they cover.
-		await page.keyboard.press('Escape');
-		await page.getByRole('button', { name: 'Generate the book preview' }).click();
-		await expect(page.locator('#birthDate-error')).toBeVisible({ timeout: 4000 });
-	}).toPass({ timeout: 60_000 });
-	await expect(page.locator('#birthDate-error')).toHaveText('The birth date cannot be in the future.');
+test('the day list follows the month and year', async ({ page }) => {
+	await reachBirthStep(page);
+	const day = page.getByLabel('Day', { exact: true });
+	await page.getByLabel('Year', { exact: true }).selectOption('2023');
+	await page.getByLabel('Month', { exact: true }).selectOption('2');
+	// 28 days in February 2023, plus the empty placeholder option.
+	await expect(day.locator('option')).toHaveCount(29);
+	await day.selectOption('28');
+	await page.getByLabel('Month', { exact: true }).selectOption('4');
+	await expect(day.locator('option')).toHaveCount(31);
+	await expect(day).toHaveValue('28');
 });

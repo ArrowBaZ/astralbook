@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { EDITIONS, formatEuro, type EditionId } from '#lib/editions.js';
@@ -38,9 +39,7 @@
 	const sampleHouseFourth = HOUSE_TEXTS[3];
 </script>
 
-<svelte:head>
-	<title>{m.site_title()}</title>
-</svelte:head>
+<Seo title={m.site_title()} description={m.home_lede()} />
 
 <!-- shortcut: localized URLs are not route IDs, so resolve() cannot type them; switch when paths.base is set -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->

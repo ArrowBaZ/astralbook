@@ -26,6 +26,7 @@ export function loadDraft(store: KeyValueStore): Partial<BirthInput> | undefined
 	if (typeof parsed !== 'object' || parsed === null) return undefined;
 	const d = parsed as Record<string, unknown>;
 	const str = (v: unknown, max: number) => (typeof v === 'string' && v.length <= max ? v : undefined);
+	const coord = (v: unknown, limit: number) => (typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= limit ? v : undefined);
 	const draft: Partial<BirthInput> = {
 		firstName: str(d.firstName, 60),
 		dedication: str(d.dedication, 200),
@@ -33,6 +34,8 @@ export function loadDraft(store: KeyValueStore): Partial<BirthInput> | undefined
 		birthTime: str(d.birthTime, 5),
 		timeUnknown: typeof d.timeUnknown === 'boolean' ? d.timeUnknown : undefined,
 		birthPlace: str(d.birthPlace, 120),
+		birthLat: coord(d.birthLat, 90),
+		birthLon: coord(d.birthLon, 180),
 		bookLanguage: isLocale(d.bookLanguage) ? d.bookLanguage : undefined
 	};
 	return Object.fromEntries(Object.entries(draft).filter(([, v]) => v !== undefined)) ;

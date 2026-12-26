@@ -1,7 +1,7 @@
 # E01 · Foundations & Monorepo
 
 **Goal:** a clean monorepo with the agreed packages, environments and CI.
-**Status:** 7 of 18 done, 5 in review, 6 TODO. AB-104 and AB-105 wait on your accounts, see `planning/questions/`. AB-115 to AB-118 come from the 2026-12-22 security review.
+**Status:** 7 of 21 done, 6 in review, 8 TODO. AB-104 and AB-105 wait on your accounts, see `planning/questions/`. AB-115 to AB-118 come from the 2026-12-22 security review.
 
 ### AB-101 · Initialise the monorepo layout
 - **Status:** DONE · **Priority:** P0 · **Size:** S · **Depends on:** —
@@ -86,10 +86,12 @@
 - **Notes (2026-12-22):** `src/lib/book-language.ts` (`defaultBookLanguage`, `createCartLine`, `assertBookLanguage`). Tests in `book-language.spec.ts`. The picker (AB-608), checkout display (AB-709) and order storage (AB-808) are in their epics.
 
 ### AB-115 · Security headers and CSP on the storefront
-- **Status:** TODO · **Priority:** P0 · **Size:** S · **Depends on:** AB-107
+- **Status:** IN REVIEW · **Priority:** P0 · **Size:** S · **Depends on:** AB-107
+- **Note (2026-12-26):** Static build: .htaccess sends frame-ancestors. The CSP is a meta tag; HSTS and other headers depend on the host.
+- **Note (2026-12-24):** confirmed on the production build: `/` returns no CSP, HSTS, nosniff, referrer or frame header (only content-length, content-type, etag). Priority stays P0.
 - **Acceptance:** every page response sends a `Content-Security-Policy` (SvelteKit `kit.csp`, hash or nonce, no `unsafe-inline` scripts), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `frame-ancestors 'none'`, and a `Permissions-Policy` that turns off camera, microphone and geolocation. Checked with `curl` on the built app.
 - **Notes (2026-12-22):** the security review found none of these set. `src/hooks.server.ts` handles only locale and `Vary` today. The storefront will take birth data and payments (E07), so this comes first.
-
+- **Built (2026-12-25):** Security headers in hooks.server.ts; CSP in hash mode via kit.csp in vite.config.ts (no unsafe-inline scripts). Checked with curl on the built app.
 ### AB-116 · Secret scanning in pre-commit and CI
 - **Status:** TODO · **Priority:** P0 · **Size:** S · **Depends on:** AB-103
 - **Acceptance:** a secret scanner (gitleaks or similar, choice recorded) runs on staged files in `.githooks/pre-commit` and on the full history in CI. A commit that adds a key-shaped string fails. `.env` files stay ignored. Tested once with a fake key that is never committed.
@@ -104,3 +106,31 @@
 - **Status:** TODO · **Priority:** P1 · **Size:** S · **Depends on:** AB-106
 - **Acceptance:** CI fails on high or critical advisories in production dependencies (`npm audit --omit=dev --audit-level=high`). Renovate vulnerability alerts are enabled in `renovate.json`.
 - **Notes (2026-12-22):** `npm audit --omit=dev` reports 0 vulnerabilities today. Dev dependencies are not covered by this gate yet.
+
+### AB-119 · Bundle size budget and route-level code splitting
+- **Status:** IN REVIEW · **Priority:** P1 · **Size:** M · **Depends on:** AB-107
+- **Measured (2026-12-25, build on Node 22.14):** home HTML 107 kB → 89 kB (natal wheel: coordinates rounded to 0.1, colours as classes); home CSS 39 kB → 22 kB (fontsource latin and latin-ext only); home total 278 kB → 260 kB. JS unchanged: the shared Svelte and SvelteKit runtime is 95 kB and each page adds 40–90 kB. Still open: the budget in CI (AB-1407) and the route-level split of the create flow.
+- **Note (2026-12-24):** preprod review measured one shared chunk of 458 kB raw (141 kB gzip) loaded on every route, plus 100–160 kB of fonts and a 108 kB home HTML. Source: `planning/reviews/2026-12-24-preprod-review.md`.
+- **Acceptance:** the chart, create-flow and print-related code load only on the routes that use them. Home HTML size explained (inline SVG?) and reduced where possible. A size budget for JS per route is written down and checked in CI (see AB-1407).
+
+### AB-120 · Lint clean on main
+- **Status:** DONE · **Priority:** P2 · **Size:** S · **Depends on:** AB-106
+- **Done (2026-12-25):** `npm run lint`, `npm run check` and `npm test` pass (45 tests). The create page uses `void lookup(...)` in the timer; `communes.ts` types the API response without an unsafe destructuring. No rule disabled. CI gate still to add (AB-106).
+- **Note (2026-12-24):** `npm run lint` reports one error: `no-misused-promises` at `apps/ecommerce-site/src/routes/create/+page.svelte` (the `setTimeout` lookup on place input). It predates the date-select change.
+- **Acceptance:** lint passes on the app with no disabled rule added. CI runs lint and fails on errors.
+
+### AB-121 · Favicon and app icons
+- **Status:** DONE · **Priority:** P2 · **Size:** S · **Depends on:** AB-201
+- **Done (2026-12-25):** `/favicon.ico` serves the brand favicon (200, image/svg+xml); `/manifest.webmanifest` (200) is linked from the layout; `/apple-touch-icon.png` (180×180) is linked. The old favicon was the SvelteKit template logo, replaced by a brand mark in the site palette.
+- **Note (2026-12-24):** `/favicon.ico` and `/manifest.webmanifest` return 404, so every first visit logs an error. The layout links an SVG favicon only.
+- **Acceptance:** `/favicon.ico` returns 200; an apple-touch-icon exists; a web manifest is added or the request is dropped. Checked with `curl` on the production build.
+
+### AB-1413 · Static build for OVH shared hosting
+- **Status:** IN REVIEW · **Priority:** P0 · **Size:** M · **Depends on:** —
+- **Acceptance:** Build runs with adapter-static, every route prerenders, output in build/ with .htaccess (product 301, frame-ancestors). Not uploaded yet.
+- **Note (2026-12-26):** adapter-node removed. Server-side locale redirect skipped in static: visitors choose a language from the links.
+
+### AB-1415 · Dependency upgrade and TypeScript pin
+- **Status:** DONE · **Priority:** P1 · **Size:** S · **Depends on:** —
+- **Acceptance:** Build, 45 unit tests and svelte-check pass on the upgraded packages.
+- **Note (2026-12-26):** TypeScript kept at 6.x: svelte-check does not support 7.x yet.

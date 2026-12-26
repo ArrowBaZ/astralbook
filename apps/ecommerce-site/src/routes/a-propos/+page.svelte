@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 
@@ -22,9 +23,7 @@
 	};
 </script>
 
-<svelte:head>
-	<title>{m.nav_about()} — {m.site_title()}</title>
-</svelte:head>
+<Seo title={`${m.nav_about()} — ${m.site_title()}`} description={m.about_lede()} />
 
 <!-- shortcut: localized URLs are not route IDs, so resolve() cannot type them; switch when paths.base is set -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->

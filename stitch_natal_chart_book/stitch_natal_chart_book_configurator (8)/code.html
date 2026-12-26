@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronique du Jour · Capricorne — Le Journal — Éditions Célestes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2C2C2A',
+        'on-primary': '#FAF8F5',
+        'surface': '#FAF8F5',
+        'on-surface': '#232321',
+        'surface-container': '#F2EDE4',
+        'on-surface-container': '#232321',
+        'surface-variant': '#E3DDD3',
+        'on-surface-variant': '#65625C',
+        'outline': '#66625C',
+        'outline-variant': '#E3DDD3',
+        'sage': '#7A8B7A',
+        'gold': '#C5A869',
+        'alabaster': '#FAF8F5',
+        'cream-stone': '#F2EDE4',
+        'charcoal-ink': '#232321',
+        'taupe-grey': '#66625C',
+        'deep-charcoal': '#2C2C2A',
+        'dark-linen': '#E3DDD3',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '3px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'page-margin': '24px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Editorial Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+      <a href="../home/AccueilBoutique.html" class="flex items-center gap-sm text-on-surface focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="#C5A869" stroke-width="1"></circle>
+          <circle cx="12" cy="12" r="4" stroke="#232321" stroke-width="1"></circle>
+          <line x1="12" y1="2.5" x2="12" y2="21.5" stroke="#C5A869" stroke-width="0.75"></line>
+          <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#C5A869" stroke-width="0.75"></line>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg tracking-tight text-on-surface">Éditions Célestes</span>
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-xl">
+        <a href="../home/AccueilBoutique.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">Le Livre</span>
+        </a>
+        <a href="../preview/ApercuThemeAstral.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">Horoscope</span>
+        </a>
+        <a href="LeJournal.html" class="font-body text-body-md text-on-surface underline underline-offset-4">
+          <span data-design-text-token="body-md">Le Journal</span>
+        </a>
+        <a href="../home/AccueilBoutique.html#maison" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">À propos</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-md">
+        <a href="../configurator/ConfigurateurLivre.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-charcoal-ink">
+          <span data-design-text-token="label-lg">Créer mon thème</span>
+        </a>
+
+        <a href="../cart-drawer/PanierTiroir.html" aria-label="Ouvrir le panier (1 article)" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-sm" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-xs rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">1</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+
+    <!-- Back Navigation & Sign Switcher -->
+    <div class="flex flex-col gap-md border-b border-outline-variant pb-md">
+      <a href="LeJournal.html" class="inline-flex items-center gap-xs font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change self-start">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md">Retour au Journal · Mardi 22 décembre 2026</span>
+      </a>
+
+      <!-- Quick 12-Sign Switcher -->
+      <div class="flex flex-wrap items-center gap-xs" role="tablist" aria-label="Changer de signe astrologique">
+        <button type="button" data-sign="belier" class="sign-tab px-sm py-xs rounded-xs border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">BÉL</button>
+        <button type="button" data-sign="taureau" class="sign-tab px-sm py-xs rounded-xs border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">TAU</button>
+        <button type="button" data-sign="gemeaux" class="sign-tab px-sm py-xs rounded-xs border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">GÉM</button>
+        <button type="button" data-sign="cancer" class="sign-tab px-sm py-xs rounded-xs border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">CAN</button>
+        <button type="button" data-sign="lion" class="sign-tab px-sm py-xs rounded-xs border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">LIO</button>
+        <button type="button" data-sign="vierge" class="sign-tab px-sm py-xs rounded-xs border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">VIE</button>
+        <button type="button" data-sign="balance" class="sign-tab px-sm py-xs rounded-xs border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">BAL</button>
+        <button type="button" data-sign="scorpion" class="sign-tab px-sm py-xs rounded-xs border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">SCO</button>
+        <button type="button" data-sign="sagittaire" class="sign-tab px-sm py-xs rounded-xs border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">SAG</button>
+        <button type="button" data-sign="capricorne" class="sign-tab px-sm py-xs rounded-xs border border-primary bg-primary text-on-primary font-mono text-mono-sm transition-colors duration-state-change">CAP</button>
+        <button type="button" data-sign="verseau" class="sign-tab px-sm py-xs rounded-xs border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">VER</button>
+        <button type="button" data-sign="poissons" class="sign-tab px-sm py-xs rounded-xs border border-outline-variant bg-surface text-on-surface-variant hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">POI</button>
+      </div>
+    </div>
+
+    <!-- 2-Column Article + Ephemeris Sidebar -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+
+      <!-- Main Editorial Article -->
+      <article class="lg:col-span-8 flex flex-col gap-xl">
+        <header class="flex flex-col gap-md border-b border-outline-variant pb-lg">
+          <div class="flex items-center gap-md">
+            <span class="w-11 h-11 rounded-full border border-gold bg-surface-container flex items-center justify-center shrink-0">
+              <svg id="article-glyph" class="w-5 h-5" viewBox="-8 -8 16 16" fill="none" aria-hidden="true">
+                <path d="M-5,-4 L-2.5,3.5 L0,-3 L2.5,2.5 A2.2,2.2 0 1,1 1,5.5" stroke="#232321" stroke-width="1.2" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <div class="flex flex-col">
+              <span id="article-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-on-surface-variant">
+                CAPRICORNE · 22 DÉC. – 19 JAN. · TERRE
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Mardi 22 décembre 2026 · 4 min de lecture · Par Claire Delacroix
+              </span>
+            </div>
+          </div>
+
+          <h1 id="article-title" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            La patience des sommets d&#39;hiver
+          </h1>
+
+          <p id="article-lead" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Alors que le Soleil entre dans les premiers degrés du Capricorne et que la Lune stabilise le Taureau, votre saison s&#39;ouvre sous le signe d&#39;une clarté tranquille.
+          </p>
+        </header>
+
+        <div class="flex flex-col gap-lg max-w-prose">
+          <section class="flex flex-col gap-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Le climat du jour
+            </h2>
+            <p id="article-p1" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Au lendemain du solstice, la lumière ne cherche plus à convaincre : elle s&#39;installe avec sobriété. Ce mardi 22 décembre, la conjonction du Soleil à l&#39;entrée de votre signe forme un trigone exact avec la Lune en Taureau. Vous ressentez moins le besoin de prouver votre valeur que celui de bâtir des fondations qui résistent au temps.
+            </p>
+          </section>
+
+          <blockquote class="border-l border-gold pl-lg py-xs">
+            <p id="article-quote" data-design-text-token="title-lg" class="font-title italic text-title-lg text-on-surface text-pretty">
+              « Ce qui est construit sans hâte conserve sa forme lorsque les saisons tournent. »
+            </p>
+          </blockquote>
+
+          <section class="flex flex-col gap-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Vie intérieure &amp; liens
+            </h2>
+            <p id="article-p2" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Sur le plan relationnel, Vénus en Verseau vous invite à accueillir l&#39;imprévu avec douceur. Une conversation sobre, autour d&#39;un thé ou d&#39;une marche hivernale, éclairera mieux une situation qu&#39;un long échange de messages. Accordez-vous le droit de répondre demain aux sollicitations qui peuvent attendre.
+            </p>
+          </section>
+
+          <section class="rounded border border-outline-variant bg-surface-container p-lg flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Conseil des éphémérides</span>
+            <p id="article-tip" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Consacrez vingt minutes ce soir à noter un objectif pour le premier trimestre 2027, sans chercher à en résoudre tous les détails dès aujourd&#39;hui.
+            </p>
+          </section>
+        </div>
+
+        <!-- Prev / Next Sign Footer -->
+        <footer class="pt-lg border-t border-outline-variant flex items-center justify-between gap-md">
+          <button type="button" id="prev-sign" class="inline-flex items-center gap-xs font-label text-label-md text-on-surface hover:underline underline-offset-4">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Sagittaire</span>
+          </button>
+          <a href="LeJournal.html" class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Tous les signes</span>
+          </a>
+          <button type="button" id="next-sign" class="inline-flex items-center gap-xs font-label text-label-md text-on-surface hover:underline underline-offset-4">
+            <span data-design-text-token="label-md">Verseau</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Right Sidebar: Daily Ephemeris & Book Upsell -->
+      <aside class="lg:col-span-4 flex flex-col gap-lg">
+        <!-- Daily Ephemeris -->
+        <div class="rounded border border-outline-variant bg-surface-container p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Éphémérides du 22 déc.</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">12:00 UTC</span>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Soleil</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">00°54&#39; Capricorne</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Lune</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">14°21&#39; Taureau</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Mercure</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">19°08&#39; Sagittaire</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Vénus</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">08°42&#39; Verseau</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book CTA Card -->
+        <div class="rounded border border-outline-variant bg-surface p-lg flex flex-col gap-md">
+          <img src="images/image_1.png" alt="Livre relié en lin naturel Éditions Célestes" class="w-full h-44 object-cover rounded-xs border border-outline-variant">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Aller plus loin</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Votre thème natal relié en lin
+            </h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Votre signe solaire n&#39;est qu&#39;un chapitre. Découvrez votre Ascendant et vos 12 maisons dans un ouvrage de 240 pages.
+            </p>
+          </div>
+          <a href="../configurator/ConfigurateurLivre.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal-ink transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Créer mon livre · 89 €</span>
+          </a>
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      var order = ['belier', 'taureau', 'gemeaux', 'cancer', 'lion', 'vierge', 'balance', 'scorpion', 'sagittaire', 'capricorne', 'verseau', 'poissons'];
+      var articles = {
+        belier: {
+          name: 'Bélier',
+          meta: 'BÉLIER · 21 MARS – 19 AVR. · FEU',
+          title: 'Canalisations d\'hiver et élan mesuré',
+          lead: 'Le carré solaire vous demande de transformer votre impatience en stratégie patiente : une décision posée aujourd\'hui portera ses fruits tout l\'hiver.',
+          p1: 'L\'entrée du Soleil en Capricorne éclaire votre secteur de vocation. Plutôt que de multiplier les départs, concentrez votre énergie sur un seul chantier prioritaire.',
+          quote: '« La force véritable sait attendre l\'heure juste pour s\'élancer. »',
+          p2: 'Dans vos échanges, la clarté directe reste votre meilleur atout, à condition d\'écouter le rythme de vos interlocuteurs.',
+          tip: 'Choisissez une seule tâche décisive à achever avant 17 heures.',
+          glyph: '<path d="M-5,-2 C-5,-6 -1,-6 0,-1 C1,-6 5,-6 5,-2 M0,-1 L0,6" stroke="#232321" stroke-width="1.2" stroke-linecap="round"/>'
+        },
+        taureau: {
+          name: 'Taureau',
+          meta: 'TAUREAU · 20 AVR. – 20 MAI · TERRE',
+          title: 'La clarté des matières tangibles',
+          lead: 'Avec la Lune dans votre signe en trigone au Soleil, votre intuition pratique est d\'une justesse rare pour conclure un accord ou aménager votre foyer.',
+          p1: 'Ce mardi offre une stabilité rare : vos sens et votre jugement avancent au même pas. Tout ce qui touche aux objets durables ou au confort quotidien est favorisé.',
+          quote: '« Le calme matériel est le premier berceau de la liberté d\'esprit. »',
+          p2: 'Vos proches apprécient votre présence rassurante et votre capacité à simplifier les situations complexes.',
+          tip: 'Prenez le temps d\'un repas préparé avec soin, loin des écrans.',
+          glyph: '<circle cx="0" cy="2" r="3.6" stroke="#232321" stroke-width="1.2"/><path d="M-4.5,-5 C-4,-1.8 -2,-1.8 0,-1.8 C2,-1.8 4,-1.8 4.5,-5" stroke="#232321" stroke-width="1.2" stroke-linecap="round"/>'
+        },
+        gemeaux: {
+          name: 'Gémeaux',
+          meta: 'GÉMEAUX · 21 MAI – 20 JUIN · AIR',
+          title: 'L\'art de trier l\'essentiel du bruit',
+          lead: 'Mercure en face de votre signe éclaire vos échanges : privilégiez une conversation approfondie en tête-à-tête plutôt que dix messages dispersés.',
+          p1: 'Votre curiosité naturelle est stimulée, mais le ciel d\'hiver vous invite à ralentir le tempo pour laisser mûrir une idée importante.',
+          quote: '« Un mot juste pèse davantage que cent phrases pressées. »',
+          p2: 'Un dialogue sincère avec un partenaire ou un ami proche dissipe un léger malentendu.',
+          tip: 'Notez vos trois lectures ou projets prioritaires pour la fin d\'année.',
+          glyph: '<path d="M-5,-5 Q0,-3.5 5,-5 M-5,5 Q0,3.5 5,5 M-2.2,-4.2 L-2.2,4.2 M2.2,-4.2 L2.2,4.2" stroke="#232321" stroke-width="1.2" stroke-linecap="round"/>'
+        },
+        cancer: {
+          name: 'Cancer',
+          meta: 'CANCER · 21 JUIN – 22 JUIL. · EAU',
+          title: 'Le miroir des alliances sincères',
+          lead: 'Le Soleil dans votre signe opposé met en lumière la qualité de vos engagements : écoutez ce que l\'autre exprime entre les lignes.',
+          p1: 'La Lune en Taureau soutient vos amitiés et vos projets collectifs. Vous vous sentez entouré par des personnes fiables et attentives.',
+          quote: '« L\'écoute silencieuse est souvent la plus haute forme d\'hospitalité. »',
+          p2: 'Prenez soin de vos frontières émotionnelles sans vous fermer à une marque d\'affection inattendue.',
+          tip: 'Envoyez une courte lettre ou un message attentif à quelqu\'un que vous admirez.',
+          glyph: '<circle cx="-3" cy="-2" r="2.1" stroke="#232321" stroke-width="1.2"/><path d="M-3,-4.1 C1,-4.5 4.5,-2.5 5,0" stroke="#232321" stroke-width="1.2" stroke-linecap="round"/><circle cx="3" cy="2" r="2.1" stroke="#232321" stroke-width="1.2"/><path d="M3,4.1 C-1,4.5 -4.5,2.5 -5,0" stroke="#232321" stroke-width="1.2" stroke-linecap="round"/>'
+        },
+        lion: {
+          name: 'Lion',
+          meta: 'LION · 23 JUIL. – 22 AOÛT · FEU',
+          title: 'La noblesse du travail bien fait',
+          lead: 'Aujourd\'hui, votre rayonnement passe par la discrétion et le soin du détail. Un geste attentif envers un proche marquera durablement les esprits.',
+          p1: 'Le Soleil en Capricorne vous invite à structurer votre quotidien avec élégance. La régularité devient votre meilleure alliée.',
+          quote: '« La maîtrise se reconnaît à la qualité des gestes que personne ne remarque. »',
+          p2: 'Sur le plan affectif, la générosité simple vaut mieux que les grandes démonstrations.',
+          tip: 'Rangez et préparez votre espace de travail pour aborder la fin de semaine sereinement.',
+          glyph: '<circle cx="-3" cy="1.5" r="2.1" stroke="#232321" stroke-width="1.2"/><path d="M-1,0.5 C-0.5,-4.5 3.5,-5 4,-1.5 C4.5,2 1.5,5 4.5,5.5" stroke="#232321" stroke-width="1.2" stroke-linecap="round"/>'
+        },
+        vierge: {
+          name: 'Vierge',
+          meta: 'VIERGE · 23 AOÛT – 22 SEPT. · TERRE',
+          title: 'Un grand trigone de Terre favorable',
+          lead: 'Soleil et Lune forment un axe harmonieux avec votre signe : c\'est le moment idéal pour écrire, planifier et donner une forme concrète à une idée chère.',
+          p1: 'Votre esprit analytique trouve aujourd\'hui une fluidité apaisée. Vous avancez sans friction dans vos dossiers et vos préparatifs.',
+          quote: '« L\'ordre véritable libère l\'imagination au lieu de la contraindre. »',
+          p2: 'Autorisez-vous un moment de création pure, sans chercher la perfection immédiate.',
+          tip: 'Esquissez sur papier un projet personnel qui vous tient à cœur depuis l\'automne.',
+          glyph: '<path d="M-5,-4 L-5,4 M-5,-2 C-3,-5 -1.5,-4 -1.5,-1 L-1.5,4 M-1.5,-2 C0.5,-5 2,-4 2,-1 L2,4.5 C2,6 0,6.5 -1,5.5 M2,-1 C4,-3.5 5.5,-1.5 3.5,2 C2.5,3.5 0.5,4.5 -1,5.5" stroke="#232321" stroke-width="1.15" stroke-linecap="round"/>'
+        },
+        balance: {
+          name: 'Balance',
+          meta: 'BALANCE · 23 SEPT. – 22 OCT. · AIR',
+          title: 'Retrouver la mesure dans votre refuge',
+          lead: 'Vénus en Verseau allège votre climat affectif tandis que le Soleil vous invite à préserver des plages de calme chez vous avant les fêtes.',
+          p1: 'Votre sens esthétique est particulièrement vif aujourd\'hui : une lumière douce, un livre ou une musique choisie suffisent à rééquilibrer votre journée.',
+          quote: '« L\'harmonie commence lorsque l\'on cesse de vouloir plaire à tous. »',
+          p2: 'En amour ou en amitié, la légèreté et l\'humour ouvrent toutes les portes.',
+          tip: 'Offrez-vous une heure de lecture sans interruption en fin de journée.',
+          glyph: '<path d="M-5.5,4 L5.5,4 M-5.5,1.5 L-2.5,1.5 A2.8,2.8 0 1,1 2.5,1.5 L5.5,1.5" stroke="#232321" stroke-width="1.2" stroke-linecap="round"/>'
+        },
+        scorpion: {
+          name: 'Scorpion',
+          meta: 'SCORPION · 23 OCT. – 21 NOV. · EAU',
+          title: 'La justesse des mots non dits',
+          lead: 'Face à la Lune en Taureau, vos relations demandent de la simplicité : laissez tomber les sous-entendus et privilégiez la présence tranquille.',
+          p1: 'Votre intensité naturelle gagne à s\'exprimer avec sobriété aujourd\'hui. Un échange calme révèle la solidité d\'un lien.',
+          quote: '« La profondeur n\'a pas besoin d\'élever la voix pour être entendue. »',
+          p2: 'Évitez de sur-interpréter un silence : chacun traverse cette fin d\'année à son propre rythme.',
+          tip: 'Marchez vingt minutes en plein air pour aérer vos pensées.',
+          glyph: '<path d="M-5.5,-4 L-5.5,3.5 M-5.5,-2 C-3.5,-5 -2,-4 -2,-1 L-2,3.5 M-2,-2 C0,-5 1.5,-4 1.5,-1 L1.5,3 C1.5,4.8 3.5,4.8 5,3.5 M3.5,2 L5.5,3.5 L4,5.5" stroke="#232321" stroke-width="1.15" stroke-linecap="round"/>'
+        },
+        sagittaire: {
+          name: 'Sagittaire',
+          meta: 'SAGITTAIRE · 22 NOV. – 21 DÉC. · FEU',
+          title: 'Après l\'élan, l\'ancrage durable',
+          lead: 'Mercure séjourne encore dans votre signe : profitez de cette lucidité pour noter vos intuitions avant que l\'agitation de fin d\'année ne prenne le dessus.',
+          p1: 'Le Soleil vient de quitter votre signe pour entrer en Capricorne : il est temps de transformer vos grandes visions en étapes concrètes.',
+          quote: '« L\'horizon reste vaste même lorsque l\'on regarde où l\'on pose le pied. »',
+          p2: 'Vos échanges sont vifs et enthousiastes ; veillez simplement à ne pas promettre plus que votre agenda ne le permet.',
+          tip: 'Faites le point sur un budget ou un projet de voyage pour le printemps.',
+          glyph: '<path d="M-4.5,4.5 L4.5,-4.5 M1,-4.5 L4.5,-4.5 L4.5,-1 M-3.5,-0.5 L0.5,3.5" stroke="#232321" stroke-width="1.2" stroke-linecap="round"/>'
+        },
+        capricorne: {
+          name: 'Capricorne',
+          meta: 'CAPRICORNE · 22 DÉC. – 19 JAN. · TERRE',
+          title: 'La patience des sommets d\'hiver',
+          lead: 'Alors que le Soleil entre dans les premiers degrés du Capricorne et que la Lune stabilise le Taureau, votre saison s\'ouvre sous le signe d\'une clarté tranquille.',
+          p1: 'Au lendemain du solstice, la lumière ne cherche plus à convaincre : elle s\'installe avec sobriété. Ce mardi 22 décembre, la conjonction du Soleil à l\'entrée de votre signe forme un trigone exact avec la Lune en Taureau. Vous ressentez moins le besoin de prouver votre valeur que celui de bâtir des fondations qui résistent au temps.',
+          quote: '« Ce qui est construit sans hâte conserve sa forme lorsque les saisons tournent. »',
+          p2: 'Sur le plan relationnel, Vénus en Verseau vous invite à accueillir l\'imprévu avec douceur. Une conversation sobre, autour d\'un thé ou d\'une marche hivernale, éclairera mieux une situation qu\'un long échange de messages.',
+          tip: 'Consacrez vingt minutes ce soir à noter un objectif pour le premier trimestre 2027, sans chercher à en résoudre tous les détails dès aujourd\'hui.',
+          glyph: '<path d="M-5,-4 L-2.5,3.5 L0,-3 L2.5,2.5 A2.2,2.2 0 1,1 1,5.5" stroke="#232321" stroke-width="1.2" stroke-linecap="round"/>'
+        },
+        verseau: {
+          name: 'Verseau',
+          meta: 'VERSEAU · 20 JAN. – 18 FÉV. · AIR',
+          title: 'Une grâce inattendue dans le lien',
+          lead: 'Vénus dans votre signe vous offre un magnétisme singulier et léger : osez proposer une rencontre ou une idée hors des sentiers habituels.',
+          p1: 'Tandis que le Soleil invite au retrait hivernal, Vénus vous garde ouvert aux affinités nouvelles et aux conversations inspirantes.',
+          quote: '« La liberté la plus douce est celle qui n\'a pas besoin de s\'opposer pour exister. »',
+          p2: 'Un projet artistique ou collectif prend une tournure prometteuse grâce à un regard neuf.',
+          tip: 'Prenez des nouvelles d\'un ami lointain dont l\'esprit vous stimule.',
+          glyph: '<path d="M-5.5,-2 L-3,-4.2 L-0.5,-2 L2,-4.2 L4.5,-2 M-5.5,2.5 L-3,0.3 L-0.5,2.5 L2,0.3 L4.5,2.5" stroke="#232321" stroke-width="1.2" stroke-linecap="round"/>'
+        },
+        poissons: {
+          name: 'Poissons',
+          meta: 'POISSONS · 19 FÉV. – 20 MARS · EAU',
+          title: 'Le refuge fécond de l\'imagination',
+          lead: 'Le sextile lunaire adoucit votre sensibilité et rend vos lectures, vos rêves et vos gestes créatifs particulièrement inspirés ce mardi.',
+          p1: 'Vous captez avec finesse l\'atmosphère des lieux et des personnes. Protégez ce calme intérieur en évitant les environnements trop bruyants.',
+          quote: '« Ce qui mûrit dans le silence finit toujours par trouver sa forme juste. »',
+          p2: 'Un geste bienveillant reçu aujourd\'hui vous confirme que vous êtes à votre place.',
+          tip: 'Gardez un carnet près de vous pour recueillir les images et idées de la soirée.',
+          glyph: '<path d="M-4.5,-5 C-1.5,-2 -1.5,2 -4.5,5 M4.5,-5 C1.5,-2 1.5,2 4.5,5 M-5,0 L5,0" stroke="#232321" stroke-width="1.2" stroke-linecap="round"/>'
+        }
+      };
+
+      var current = 'capricorne';
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('signe');
+        if (q && articles[q]) current = q;
+      } catch (e) {}
+
+      var tabs = document.querySelectorAll('.sign-tab');
+      var prevBtn = document.getElementById('prev-sign');
+      var nextBtn = document.getElementById('next-sign');
+
+      function renderSign(key) {
+        var d = articles[key];
+        if (!d) return;
+        current = key;
+        document.getElementById('article-meta').textContent = d.meta;
+        document.getElementById('article-title').textContent = d.title;
+        document.getElementById('article-lead').textContent = d.lead;
+        document.getElementById('article-p1').textContent = d.p1;
+        document.getElementById('article-quote').textContent = d.quote;
+        document.getElementById('article-p2').textContent = d.p2;
+        document.getElementById('article-tip').textContent = d.tip;
+        document.getElementById('article-glyph').innerHTML = d.glyph;
+
+        tabs.forEach(function (t) {
+          var active = t.getAttribute('data-sign') === key;
+          t.classList.toggle('bg-primary', active);
+          t.classList.toggle('text-on-primary', active);
+          t.classList.toggle('border-primary', active);
+          t.classList.toggle('bg-surface', !active);
+          t.classList.toggle('text-on-surface-variant', !active);
+          t.classList.toggle('border-outline-variant', !active);
+        });
+
+        var idx = order.indexOf(key);
+        var prevKey = order[(idx - 1 + order.length) % order.length];
+        var nextKey = order[(idx + 1) % order.length];
+        prevBtn.querySelector('span[data-design-text-token]').textContent = articles[prevKey].name;
+        prevBtn.setAttribute('data-target', prevKey);
+        nextBtn.querySelector('span[data-design-text-token]').textContent = articles[nextKey].name;
+        nextBtn.setAttribute('data-target', nextKey);
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          renderSign(t.getAttribute('data-sign'));
+        });
+      });
+
+      prevBtn.addEventListener('click', function () {
+        renderSign(prevBtn.getAttribute('data-target'));
+      });
+      nextBtn.addEventListener('click', function () {
+        renderSign(nextBtn.getAttribute('data-target'));
+      });
+
+      renderSign(current);
+    })();
+  </script>
+
+
+</body></html>

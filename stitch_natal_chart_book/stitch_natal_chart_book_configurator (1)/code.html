@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créer votre livre — Éditions Célestes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2C2C2A',
+        'on-primary': '#FAF8F5',
+        'surface': '#FAF8F5',
+        'on-surface': '#232321',
+        'surface-container': '#F2EDE4',
+        'on-surface-container': '#232321',
+        'surface-variant': '#E3DDD3',
+        'on-surface-variant': '#65625C',
+        'outline': '#66625C',
+        'outline-variant': '#E3DDD3',
+        'sage': '#7A8B7A',
+        'gold': '#C5A869',
+        'alabaster': '#FAF8F5',
+        'cream-stone': '#F2EDE4',
+        'charcoal-ink': '#232321',
+        'taupe-grey': '#66625C',
+        'deep-charcoal': '#2C2C2A',
+        'dark-linen': '#E3DDD3',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '3px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'page-margin': '24px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Editorial Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-sm text-on-surface focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="#C5A869" stroke-width="1"></circle>
+          <circle cx="12" cy="12" r="4" stroke="#232321" stroke-width="1"></circle>
+          <line x1="12" y1="2.5" x2="12" y2="21.5" stroke="#C5A869" stroke-width="0.75"></line>
+          <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#C5A869" stroke-width="0.75"></line>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg tracking-tight text-on-surface">Éditions Célestes</span>
+      </a>
+
+      <!-- Center Navigation -->
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-xl">
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">Le Livre</span>
+        </a>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">Horoscope</span>
+        </a>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">Le Journal</span>
+        </a>
+        <a href="#" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">À propos</span>
+        </a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-md">
+        <a href="#configurator" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-charcoal-ink">
+          <span data-design-text-token="label-lg">Créer mon thème</span>
+        </a>
+
+        <button type="button" aria-label="Ouvrir le panier (1 article)" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-sm" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-xs rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Configurator Workspace -->
+  <main id="configurator" class="flex-1 w-full max-w-[960px] mx-auto px-lg py-2xl flex flex-col gap-xl">
+
+    <!-- Editorial Title & 3-Step Progress Bar -->
+    <section class="flex flex-col gap-lg border-b border-outline-variant pb-lg">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Édition Personnalisée · Swiss Ephemeris</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+            Composer <em class="italic font-normal">votre livre astral</em>
+          </h1>
+        </div>
+        <span id="step-counter" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-on-surface-variant">Étape 1 / 3</span>
+      </div>
+
+      <!-- Progress Steps -->
+      <nav aria-label="Étapes de configuration" class="grid grid-cols-3 gap-sm sm:gap-md">
+        <button type="button" data-step-tab="1" class="step-tab min-w-0 text-left flex flex-col gap-xs pb-sm border-b-2 border-primary transition-colors duration-state-change">
+          <div class="flex items-center gap-xs sm:gap-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface shrink-0">1/3</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Identité</span>
+          </div>
+          <span data-design-text-token="body-sm" class="hidden sm:block font-body text-body-sm text-on-surface-variant">Prénom &amp; dédicace</span>
+        </button>
+
+        <button type="button" data-step-tab="2" class="step-tab min-w-0 text-left flex flex-col gap-xs pb-sm border-b-2 border-outline-variant transition-colors duration-state-change">
+          <div class="flex items-center gap-xs sm:gap-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant shrink-0">2/3</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant truncate">Naissance</span>
+          </div>
+          <span data-design-text-token="body-sm" class="hidden sm:block font-body text-body-sm text-on-surface-variant">Date, heure &amp; coordonnées</span>
+        </button>
+
+        <button type="button" data-step-tab="3" class="step-tab min-w-0 text-left flex flex-col gap-xs pb-sm border-b-2 border-outline-variant transition-colors duration-state-change">
+          <div class="flex items-center gap-xs sm:gap-sm min-w-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant shrink-0">3/3</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant truncate">Aperçu</span>
+          </div>
+          <span data-design-text-token="body-sm" class="hidden sm:block font-body text-body-sm text-on-surface-variant">Couverture &amp; carte du ciel</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- STEP 1: IDENTITÉ -->
+    <section id="step-1" class="step-panel grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+      <div class="lg:col-span-7 flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">À qui est destiné cet ouvrage ?</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+            Le prénom sera doré à chaud sur la couverture en lin naturel et ouvrira le premier chapitre de l&#39;ouvrage.
+          </p>
+        </div>
+
+        <!-- First Name Input -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Prénom pour la couverture et l&#39;introduction</span>
+          <input id="input-firstname" type="text" value="Camille" placeholder="Ex. Camille" aria-describedby="firstname-hint" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none transition-colors duration-state-change">
+          <span id="firstname-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tel qu&#39;il apparaîtra sur la jaquette et en page de titre.</span>
+        </label>
+
+        <!-- Optional Dedication -->
+        <label class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Dédicace en page de garde</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Optionnel</span>
+          </div>
+          <textarea id="input-dedication" rows="3" placeholder="Pour tes trente ans, sous ce ciel d&#39;octobre qui t&#39;a vue naître." maxlength="180" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none transition-colors duration-state-change resize-none"></textarea>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Imprimée en italique Garamond sur le feuillet d&#39;ouverture (180 caractères max.).</span>
+        </label>
+
+        <div class="pt-sm flex items-center justify-between gap-md">
+          <button type="button" data-go-step="2" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-charcoal-ink">
+            <span data-design-text-token="label-lg">Continuer vers la naissance</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Graceful Branch Card -->
+      <aside class="lg:col-span-5">
+        <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="rounded border border-outline-variant bg-surface-container p-lg flex flex-col gap-md">
+          <div class="flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-md text-on-surface mt-0.5" aria-hidden="true">auto_stories</span>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Vous n&#39;avez pas l&#39;heure exacte ?</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Vous souhaitez offrir ce livre sans connaître la minute ou le lieu de naissance ? Notre Édition Générique explore les grands archétypes célestes sans données natales.
+              </p>
+            </div>
+          </div>
+          <div class="border-t border-outline-variant pt-md">
+            <a href="#" class="inline-flex items-center gap-xs font-label text-label-lg text-on-surface hover:underline underline-offset-4">
+              <span data-design-text-token="label-lg">Je veux offrir sans infos · Édition Générique</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <!-- STEP 2: NAISSANCE -->
+    <section id="step-2" class="step-panel grid grid-cols-1 lg:grid-cols-12 gap-xl items-start" hidden>
+      <div class="lg:col-span-7 flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Coordonnées célestes de naissance</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+            Nos algorithmes interrogent les éphémérides suisses (Swiss Ephemeris) pour situer chaque planète au degré près.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+          <!-- Date of birth -->
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Date de naissance</span>
+            <input id="input-birthdate" type="date" value="1994-10-14" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-mono text-mono-md tabular-nums text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+          </label>
+
+          <!-- Exact time + helper tooltip toggle -->
+          <div class="flex flex-col gap-xs relative">
+            <div class="flex items-center justify-between gap-xs">
+              <label for="input-birthtime" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Heure exacte</label>
+              <button id="toggle-time-help" type="button" aria-expanded="false" aria-controls="time-tooltip" class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface underline underline-offset-2">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">help_outline</span>
+                <span data-design-text-token="label-sm">Pourquoi l&#39;heure ?</span>
+              </button>
+            </div>
+            <input id="input-birthtime" type="time" value="08:42" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-mono text-mono-md tabular-nums text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+
+            <!-- Helper Tooltip -->
+            <div id="time-tooltip" hidden role="note" class="mt-xs rounded border border-outline-variant bg-surface-container p-md flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Précision de l&#39;Ascendant et des Maisons</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                L&#39;Ascendant change de degré toutes les 4 minutes. L&#39;heure exacte (inscrite sur l&#39;acte de naissance) détermine les 12 Maisons astrologiques qui structurent la moitié du livre.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Birthplace Autocomplete -->
+        <div class="flex flex-col gap-xs relative">
+          <label for="input-birthplace" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Lieu de naissance</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-md text-title-md text-on-surface-variant pointer-events-none" aria-hidden="true">location_on</span>
+            <input id="input-birthplace" type="text" value="Paris, Île-de-France, France" autocomplete="off" placeholder="Ville, pays..." class="w-full rounded border border-outline-variant bg-surface pl-2xl pr-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+          </div>
+
+          <!-- Autocomplete Suggestions Dropdown -->
+          <ul id="city-suggestions" hidden class="rounded border border-outline-variant bg-surface divide-y divide-outline-variant" role="listbox">
+            <li>
+              <button type="button" data-city="Paris, Île-de-France, France" data-gps="48°51&#39;24&#34; N · 2°21&#39;07&#34; E · UTC+1 (Heure d&#39;hiver)" class="w-full text-left px-md py-sm hover:bg-surface-container flex items-center justify-between gap-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Paris, Île-de-France, France</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">UTC+1</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-city="Lyon, Auvergne-Rhône-Alpes, France" data-gps="45°45&#39;50&#34; N · 4°50&#39;08&#34; E · UTC+1 (Heure d&#39;hiver)" class="w-full text-left px-md py-sm hover:bg-surface-container flex items-center justify-between gap-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Lyon, Auvergne-Rhône-Alpes, France</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">UTC+1</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-city="Genève, Suisse" data-gps="46°12&#39;15&#34; N · 6°08&#39;35&#34; E · UTC+1 (CET)" class="w-full text-left px-md py-sm hover:bg-surface-container flex items-center justify-between gap-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Genève, Suisse</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">UTC+1</span>
+              </button>
+            </li>
+          </ul>
+
+          <!-- Resolved GPS & Timezone Bar -->
+          <div class="rounded border border-outline-variant bg-surface-container px-md py-sm flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-xs">
+              <span class="w-2 h-2 rounded-full bg-sage inline-block" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Coordonnées résolues</span>
+            </div>
+            <span id="resolved-gps" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">
+              48°51&#39;24&#34; N · 2°21&#39;07&#34; E · UTC+1 (Heure d&#39;hiver)
+            </span>
+          </div>
+        </div>
+
+        <div class="pt-sm flex flex-wrap items-center justify-between gap-md">
+          <button type="button" data-go-step="1" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs px-md py-md rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Retour</span>
+          </button>
+
+          <button type="button" data-go-step="3" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal-ink transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Générer l&#39;aperçu du livre</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Astronomical Precision Sidebar -->
+      <aside class="lg:col-span-5">
+        <article class="rounded border border-outline-variant bg-surface-container p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Précision astronomique</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">DE431 · JPL</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Les fuseaux horaires historiques (changements d&#39;heure d&#39;été/hiver depuis 1900) sont automatiquement corrigés pour votre commune de naissance.
+          </p>
+          <div class="flex flex-col gap-xs pt-xs">
+            <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+              <span data-design-text-token="mono-sm">Système de domification</span>
+              <span data-design-text-token="mono-sm" class="text-on-surface">Placidus</span>
+            </div>
+            <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+              <span data-design-text-token="mono-sm">Zodiaque</span>
+              <span data-design-text-token="mono-sm" class="text-on-surface">Tropical</span>
+            </div>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <!-- STEP 3: APERÇU ("WOW" PREVIEW) -->
+    <section id="step-3" class="step-panel grid grid-cols-1 lg:grid-cols-12 gap-xl items-start" hidden>
+
+      <!-- Left: Personalized Hardcover Book Preview -->
+      <div class="lg:col-span-6 flex flex-col items-center justify-center rounded border border-outline-variant bg-surface-container p-xl">
+        <!-- Tactile Linen Hardcover Book Mockup -->
+        <div class="w-full max-w-[320px] aspect-[3/4] rounded-xs border border-outline-variant bg-surface p-lg flex flex-col justify-between relative">
+          <!-- Spine crease line -->
+          <div class="absolute inset-y-0 left-3 w-px bg-outline-variant" aria-hidden="true"></div>
+
+          <!-- Top Title & Name -->
+          <div class="pl-sm flex flex-col items-center text-center gap-xs pt-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant tracking-widest">Thème Natal</span>
+            <h3 id="cover-name" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface italic">Camille</h3>
+          </div>
+
+          <!-- Minimalist 1px Natal Wheel SVG -->
+          <div class="pl-sm flex items-center justify-center py-md">
+            <svg class="w-44 h-44" viewBox="0 0 200 200" fill="none" role="img" aria-label="Diagramme minimaliste de carte du ciel natale">
+              <!-- Outer zodiac ring -->
+              <circle cx="100" cy="100" r="88" stroke="#C5A869" stroke-width="1"></circle>
+              <circle cx="100" cy="100" r="72" stroke="#C5A869" stroke-width="0.75"></circle>
+              <circle cx="100" cy="100" r="28" stroke="#232321" stroke-width="0.75"></circle>
+              <!-- 12 House cusps -->
+              <line x1="12" y1="100" x2="188" y2="100" stroke="#232321" stroke-width="0.8"></line>
+              <line x1="100" y1="12" x2="100" y2="188" stroke="#232321" stroke-width="0.8"></line>
+              <line x1="24" y1="56" x2="176" y2="144" stroke="#C5A869" stroke-width="0.6"></line>
+              <line x1="56" y1="24" x2="144" y2="176" stroke="#C5A869" stroke-width="0.6"></line>
+              <line x1="144" y1="24" x2="56" y2="176" stroke="#C5A869" stroke-width="0.6"></line>
+              <line x1="176" y1="56" x2="24" y2="144" stroke="#C5A869" stroke-width="0.6"></line>
+              <!-- Aspect triangle inside inner ring -->
+              <polygon points="100,28 162,135 38,135" stroke="#232321" stroke-width="0.75" fill="none"></polygon>
+              <!-- Planetary nodes -->
+              <circle cx="100" cy="28" r="2.5" fill="#C5A869"></circle>
+              <circle cx="162" cy="135" r="2.5" fill="#232321"></circle>
+              <circle cx="38" cy="135" r="2.5" fill="#232321"></circle>
+              <circle cx="145" cy="68" r="2" fill="#C5A869"></circle>
+            </svg>
+          </div>
+
+          <!-- Bottom Coordinates & Publisher Mark -->
+          <div class="pl-sm flex flex-col items-center text-center gap-xs pb-xs border-t border-outline-variant pt-sm">
+            <span id="cover-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">14·10·1994 · 08:42 · PARIS</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Éditions Célestes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Sun / Moon / Ascendant Summary & Add to Cart -->
+      <div class="lg:col-span-6 flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Aperçu calculé à l&#39;instant</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Le ciel de <span id="preview-name-inline" class="italic">Camille</span>
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Voici les trois piliers de votre carte du ciel. L&#39;ouvrage complet détaille vos 10 planètes, 12 maisons et aspects majeurs sur 240 pages.
+          </p>
+        </div>
+
+        <!-- Big Three Summary Cards -->
+        <div class="grid grid-cols-1 gap-sm">
+          <div class="rounded border border-outline-variant bg-surface p-md flex items-center justify-between gap-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Soleil</span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Balance · Maison XI</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-on-surface-variant">21°04&#39;</span>
+          </div>
+
+          <div class="rounded border border-outline-variant bg-surface p-md flex items-center justify-between gap-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Lune</span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Poissons · Maison IV</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-on-surface-variant">09°38&#39;</span>
+          </div>
+
+          <div class="rounded border border-outline-variant bg-surface p-md flex items-center justify-between gap-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Ascendant</span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Scorpion</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-on-surface-variant">14°52&#39;</span>
+          </div>
+        </div>
+
+        <!-- Book Specs & CTA -->
+        <div class="border-t border-outline-variant pt-md flex flex-col gap-md">
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Couverture rigide toilée · 240 pages · Papier Munken</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-on-surface">89 €</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md">
+            <button type="button" data-go-step="2" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs px-md py-md rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              <span data-design-text-token="label-lg">Modifier</span>
+            </button>
+
+            <button id="add-to-cart-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal-ink transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg">Ajouter au panier · 89 €</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var stepTabs = document.querySelectorAll('[data-step-tab]');
+      var stepPanels = document.querySelectorAll('.step-panel');
+      var stepCounter = document.getElementById('step-counter');
+      var goButtons = document.querySelectorAll('[data-go-step]');
+
+      function setStep(stepNum) {
+        stepPanels.forEach(function (panel) {
+          panel.hidden = panel.id !== 'step-' + stepNum;
+        });
+
+        stepTabs.forEach(function (tab) {
+          var isActive = tab.getAttribute('data-step-tab') === String(stepNum);
+          tab.classList.toggle('border-primary', isActive);
+          tab.classList.toggle('border-outline-variant', !isActive);
+          var spans = tab.querySelectorAll('span[data-design-text-token="mono-sm"], span[data-design-text-token="label-lg"]');
+          spans.forEach(function (s) {
+            s.classList.toggle('text-on-surface', isActive);
+            s.classList.toggle('text-on-surface-variant', !isActive);
+          });
+        });
+
+        if (stepCounter) {
+          stepCounter.textContent = 'Étape ' + stepNum + ' / 3';
+        }
+
+        if (String(stepNum) === '3') {
+          syncPreview();
+        }
+      }
+
+      function syncPreview() {
+        var firstName = (document.getElementById('input-firstname').value || 'Camille').trim();
+        var birthDate = document.getElementById('input-birthdate').value || '1994-10-14';
+        var birthTime = document.getElementById('input-birthtime').value || '08:42';
+        var birthPlace = (document.getElementById('input-birthplace').value || 'Paris').split(',')[0].trim().toUpperCase();
+
+        var parts = birthDate.split('-');
+        var formattedDate = parts.length === 3 ? parts[2] + '·' + parts[1] + '·' + parts[0] : birthDate;
+
+        document.getElementById('cover-name').textContent = firstName;
+        document.getElementById('preview-name-inline').textContent = firstName;
+        document.getElementById('cover-meta').textContent = formattedDate + ' · ' + birthTime + ' · ' + birthPlace;
+      }
+
+      stepTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setStep(tab.getAttribute('data-step-tab'));
+        });
+      });
+
+      goButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setStep(btn.getAttribute('data-go-step'));
+        });
+      });
+
+      // Exact time tooltip toggle
+      var toggleHelp = document.getElementById('toggle-time-help');
+      var tooltip = document.getElementById('time-tooltip');
+      if (toggleHelp && tooltip) {
+        toggleHelp.addEventListener('click', function () {
+          var isHidden = tooltip.hidden;
+          tooltip.hidden = !isHidden;
+          toggleHelp.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      // City autocomplete
+      var cityInput = document.getElementById('input-birthplace');
+      var cityList = document.getElementById('city-suggestions');
+      var resolvedGps = document.getElementById('resolved-gps');
+
+      if (cityInput && cityList) {
+        cityInput.addEventListener('focus', function () {
+          cityList.hidden = false;
+        });
+        cityList.querySelectorAll('button[data-city]').forEach(function (item) {
+          item.addEventListener('click', function () {
+            cityInput.value = item.getAttribute('data-city');
+            if (resolvedGps) {
+              resolvedGps.textContent = item.getAttribute('data-gps');
+            }
+            cityList.hidden = true;
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { ZODIAC_SIGNS } from '#lib/zodiac.js';
@@ -29,9 +30,7 @@
 	} as const;
 </script>
 
-<svelte:head>
-	<title>{sign.title} — {signName(sign.key)} — {m.site_title()}</title>
-</svelte:head>
+<Seo title={`${sign.title} — ${signName(sign.key)} — ${m.site_title()}`} description={sign.lead} />
 
 <!-- shortcut: localized URLs are not route IDs, so resolve() cannot type them; switch when paths.base is set -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->

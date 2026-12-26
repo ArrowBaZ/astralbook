@@ -8,11 +8,13 @@
 - **Acceptance:** tables for drafts, orders, order_items, book_jobs, with status enums and timestamps. Migrations apply cleanly.
 
 ### AB-802 · Signed webhook endpoint
-- **Status:** TODO · **Priority:** P0 · **Size:** M · **Depends on:** AB-703
+- **Status:** CANCELLED · **Priority:** P0 · **Size:** M · **Depends on:** AB-703
+- **Note (2026-12-26):** Mollie sends no signature to verify. Replaced by AB-809, as the 2026-12-22 security review recommends.
 - **Acceptance:** signature checked on every event. Invalid signature returns 400 and writes nothing.
 
 ### AB-803 · Idempotency
-- **Status:** TODO · **Priority:** P0 · **Size:** M · **Depends on:** AB-802, AB-801
+- **Status:** IN REVIEW · **Priority:** P0 · **Size:** M · **Depends on:** AB-802, AB-801
+- **Note (2026-12-26):** Conditional update pending to paid: a repeated webhook changes nothing.
 - **Acceptance:** each event id processed once. Replaying the same webhook changes nothing and returns 200.
 
 ### AB-804 · On PAID, create the book job
@@ -36,7 +38,8 @@
 - **Acceptance:** each order line stores `book_language` (required, one of the 24 codes). The order stores `ui_locale` (language the visitor used at checkout, for emails). The book job (AB-804) uses the line language for text and the Lulu/PDF output. A test creates an order with two lines in different languages and checks both values are kept.
 
 ### AB-809 · Mollie webhook: re-fetch the payment, never trust the body
-- **Status:** TODO · **Priority:** P0 · **Size:** S · **Depends on:** AB-703
+- **Status:** IN REVIEW · **Priority:** P0 · **Size:** S · **Depends on:** AB-703
+- **Note (2026-12-26):** Webhook fetches the payment from Mollie and trusts only the status returned there.
 - **Acceptance:** the webhook reads only the payment ID from the form body, then fetches the payment from the Mollie API with our key and acts on that status. An unknown or unrelated payment ID writes nothing and returns 200. A test sends a forged "paid" body for an unpaid payment and checks that no order moves to PAID.
 - **Notes (2026-12-22):** Mollie sends no signature (Mollie entry in `planning/questions/questions.md`). AB-802's acceptance ("signature checked on every event") cannot be met with Mollie. Rewrite AB-802 once this task is done.
 
@@ -44,3 +47,8 @@
 - **Status:** TODO · **Priority:** P1 · **Size:** S · **Depends on:** AB-801
 - **Acceptance:** the secret link carries at least 128 random bits, generated on the server. Only a hash of the token is stored. Links are not sequential and do not contain the order number or the customer name. An unknown or wrong token gets the same 404 as a missing order. The page sends `noindex` and `Referrer-Policy: no-referrer`.
 - **Notes (2026-12-22):** written from the security review. AB-806 says "secret link" with no strength rule. This must exist before AB-806 ships.
+
+### AB-1416 · Supabase schema and RLS (products, orders, order_items)
+- **Status:** IN REVIEW · **Priority:** P0 · **Size:** S · **Depends on:** —
+- **Acceptance:** Tables exist in AstralBook production. Anonymous users can create draft orders only; no one can read or change orders from the browser.
+- **Note (2026-12-26):** Applied to production on 2026-12-26. The products table is still empty: real prices are needed.

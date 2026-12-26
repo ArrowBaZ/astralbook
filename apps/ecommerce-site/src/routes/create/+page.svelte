@@ -1,12 +1,14 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { onMount } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { EU_LOCALES, NATIVE_NAMES } from '#lib/locale-data.js';
 	import { defaultBookLanguage } from '#lib/book-language.js';
-	import { validateBirth, type BirthError, type BirthErrors, type BirthInput } from '#lib/birth-data.js';
+	import { birthDateFrom, daysInMonth, MIN_YEAR, validateBirth, type BirthError, type BirthErrors, type BirthInput } from '#lib/birth-data.js';
 	import { loadDraft, saveDraft } from '#lib/draft.js';
-	import { CITIES, findCity } from '#lib/cities.js';
+	import { normalizeName, searchCommunes, formatCoordinates, type Commune } from '#lib/communes.js';
+	import { parisUtcLabel } from '#lib/timezone.js';
 	import { cart } from '#lib/cart.svelte.js';
 	import { EDITIONS, formatEuro } from '#lib/editions.js';
 	import { SAMPLE_CHART } from '#lib/chart-sample.js';
@@ -32,6 +34,10 @@
 	let timeHelpOpen = $state(false);
 	let ready = $state(false);
 	let restored = $state(false);
+	// Birth date as three selects; form.birthDate is rebuilt from them on each change.
+	let birthYear = $state('');
+	let birthMonth = $state('');
+	let birthDay = $state('');
 
 	const errors: BirthErrors = $derived(validateBirth(form));
 	const shown: BirthErrors = $derived(attempted ? errors : {});
@@ -49,16 +55,28 @@
 		place_missing: () => m.error_place_missing()
 	};
 
+	const currentYear = new Date().getFullYear();
+	const years = Array.from({ length: currentYear - MIN_YEAR + 1 }, (_, i) => currentYear - i);
+	const monthFormat = new Intl.DateTimeFormat(getLocale(), { month: 'long', timeZone: 'UTC' });
+	const monthNames = Array.from({ length: 12 }, (_, i) => monthFormat.format(new Date(Date.UTC(2000, i, 1))));
+	// Without a year, February gets 29 days, so a leap day can still be picked first.
+	const maxDay = $derived(birthMonth ? daysInMonth(Number(birthYear) || 2000, Number(birthMonth)) : 31);
+	const days = $derived(Array.from({ length: maxDay }, (_, i) => i + 1));
+
 	const steps = $derived([
 		{ title: m.step_identity(), hint: m.step_identity_hint() },
 		{ title: m.step_birth(), hint: m.step_birth_hint() },
 		{ title: m.step_preview(), hint: m.step_preview_hint() }
 	]);
 
-	const city = $derived(findCity(form.birthPlace));
-	// Suggestions narrow as the visitor types, and disappear once a city is picked, so they never cover the submit button.
-	const matchingCities = $derived(CITIES.filter((c) => c.label.toLowerCase().includes(form.birthPlace.trim().toLowerCase())));
-	const showCities = $derived(cityListOpen && !city && matchingCities.length > 0);
+	// Suggestions come from the commune lookup. They hide once a commune is picked, so they never cover the submit button.
+	let suggestions = $state<Commune[]>([]);
+	let lookupTimer: ReturnType<typeof setTimeout> | undefined;
+	let lookupAbort: AbortController | undefined;
+	const showCities = $derived(cityListOpen && form.birthLat === undefined && suggestions.length > 0);
+	const coords = $derived(form.birthLat === undefined || form.birthLon === undefined ? undefined : formatCoordinates(form.birthLat, form.birthLon));
+	const utc = $derived(parisUtcLabel(form.birthDate, form.birthTime, form.timeUnknown));
+	const resolvedText = $derived(form.birthPlace.trim() ? [coords ?? m.field_coords_approx(), utc].filter(Boolean).join(' · ') : m.field_resolved_empty());
 	const firstName = $derived(form.firstName.trim() || 'Camille');
 
 	// Date as 14·10·1994, place as PARIS, for the cover line.
@@ -95,6 +113,10 @@
 			form = { ...form, ...draft };
 			restored = true;
 		}
+		const [year = '', month = '', day = ''] = form.birthDate.split('-');
+		birthYear = year;
+		birthMonth = month ? String(Number(month)) : '';
+		birthDay = day ? String(Number(day)) : '';
 		ready = true;
 	});
 
@@ -102,6 +124,11 @@
 	$effect(() => {
 		if (ready) saveDraft(localStorage, $state.snapshot(form));
 	});
+
+	function onBirthPartChange() {
+		if (Number(birthDay) > maxDay) birthDay = String(maxDay);
+		form.birthDate = birthDateFrom(birthYear, birthMonth, birthDay);
+	}
 
 	function goTo(target: number) {
 		attempted = false;
@@ -116,8 +143,41 @@
 		if (!invalid) goTo(current + 1);
 	}
 
-	function pickCity(label: string) {
-		form.birthPlace = label;
+	// Looks the typed text up after a short pause. Any new keystroke drops the picked commune.
+	function onPlaceInput() {
+		form.birthLat = undefined;
+		form.birthLon = undefined;
+		cityListOpen = true;
+		clearTimeout(lookupTimer);
+		lookupTimer = setTimeout(() => void lookup(form.birthPlace), 250);
+	}
+
+	async function lookup(text: string) {
+		lookupAbort?.abort();
+		lookupAbort = new AbortController();
+		try {
+			suggestions = await searchCommunes(text, lookupAbort.signal);
+		} catch (error) {
+			if (!(error instanceof DOMException && error.name === 'AbortError')) suggestions = [];
+		}
+	}
+
+	// Leaving the field without picking: a typed name that equals a commune still gets its coordinates; anything else stays approximate.
+	function settlePlace() {
+		cityListOpen = false;
+		if (form.birthLat !== undefined) return;
+		const typed = normalizeName(form.birthPlace.split(',')[0] ?? '');
+		const exact = suggestions.find((c) => normalizeName(c.name) === typed);
+		if (exact) {
+			form.birthLat = exact.lat;
+			form.birthLon = exact.lon;
+		}
+	}
+
+	function pickCity(commune: Commune) {
+		form.birthPlace = commune.label;
+		form.birthLat = commune.lat;
+		form.birthLon = commune.lon;
 		cityListOpen = false;
 	}
 
@@ -129,9 +189,7 @@
 	const price = formatEuro(EDITIONS[1].price, getLocale());
 </script>
 
-<svelte:head>
-	<title>{m.create_title()}</title>
-</svelte:head>
+<Seo title={m.create_title()} description={m.create_identity_intro()} />
 
 <!-- shortcut: localized URLs are not route IDs, so resolve() cannot type them; switch when paths.base is set -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -228,19 +286,24 @@
 
 				<form novalidate onsubmit={(event) => (event.preventDefault(), continueFrom(1))}>
 					<div class="pair">
-						<div class="field">
-							<label for="birthDate">{m.field_birth_date()}</label>
-							<input
-								id="birthDate"
-								name="birthDate"
-								type="date"
-								min="1900-01-01"
-								bind:value={form.birthDate}
-								aria-invalid={shown.birthDate ? 'true' : undefined}
-								aria-describedby={shown.birthDate ? 'birthDate-error' : undefined}
-							/>
+						<fieldset class="field date-field" aria-describedby={shown.birthDate ? 'birthDate-error' : undefined}>
+							<legend>{m.field_birth_date()}</legend>
+							<div class="date-parts">
+								<select id="birthDay" aria-label={m.field_birth_day()} bind:value={birthDay} onchange={onBirthPartChange} aria-invalid={shown.birthDate ? 'true' : undefined}>
+									<option value="">{m.field_birth_day()}</option>
+									{#each days as day (day)}<option value={String(day)}>{day}</option>{/each}
+								</select>
+								<select id="birthMonth" aria-label={m.field_birth_month()} bind:value={birthMonth} onchange={onBirthPartChange} aria-invalid={shown.birthDate ? 'true' : undefined}>
+									<option value="">{m.field_birth_month()}</option>
+									{#each monthNames as name, i (i)}<option value={String(i + 1)}>{name}</option>{/each}
+								</select>
+								<select id="birthYear" aria-label={m.field_birth_year()} bind:value={birthYear} onchange={onBirthPartChange} aria-invalid={shown.birthDate ? 'true' : undefined}>
+									<option value="">{m.field_birth_year()}</option>
+									{#each years as year (year)}<option value={String(year)}>{year}</option>{/each}
+								</select>
+							</div>
 							{#if shown.birthDate}<p id="birthDate-error" class="error">{messageFor[shown.birthDate]()}</p>{/if}
-						</div>
+						</fieldset>
 
 						<div class="field">
 							<div class="label-row">
@@ -282,18 +345,19 @@
 							placeholder={m.field_birth_place_placeholder()}
 							bind:value={form.birthPlace}
 							onfocus={() => (cityListOpen = true)}
-							onblur={() => setTimeout(() => (cityListOpen = false), 150)}
+							oninput={onPlaceInput}
+							onblur={() => setTimeout(settlePlace, 150)}
 							onkeydown={(event) => event.key === 'Escape' && (cityListOpen = false)}
 							aria-invalid={shown.birthPlace ? 'true' : undefined}
 							aria-describedby={shown.birthPlace ? 'birthPlace-error' : undefined}
 						/>
 						{#if showCities}
 							<ul class="suggestions" role="listbox" aria-label={m.field_birth_place()}>
-								{#each matchingCities as option (option.label)}
+								{#each suggestions as option (option.label)}
 									<li>
-										<button type="button" role="option" aria-selected={city?.label === option.label} onmousedown={() => pickCity(option.label)}>
-											<span>{option.label}</span>
-											<span class="mono">{option.utc}</span>
+										<button type="button" role="option" aria-selected={form.birthLat === option.lat && form.birthLon === option.lon} onmousedown={() => pickCity(option)}>
+											<span>{option.name}</span>
+											<span class="mono">{option.region}</span>
 										</button>
 									</li>
 								{/each}
@@ -306,7 +370,7 @@
 								<span class="dot" aria-hidden="true"></span>
 								{m.field_resolved_label()}
 							</span>
-							<span class="mono">{city ? `${city.coordinates} · ${city.utc}` : m.field_resolved_empty()}</span>
+							<span class="mono">{resolvedText}</span>
 						</div>
 					</div>
 
@@ -455,6 +519,33 @@
 	.pair {
 		display: grid;
 		gap: 0 var(--space-md);
+	}
+
+	.date-field {
+		min-width: 0;
+		margin-inline: 0;
+		padding: 0;
+		border: 0;
+		align-content: start;
+	}
+
+	.date-field > legend {
+		padding: 0;
+		margin-bottom: var(--space-xs);
+		font-size: 13px;
+		font-weight: 500;
+		letter-spacing: 0.3px;
+	}
+
+	.date-parts {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr) minmax(0, 1fr);
+		align-items: start;
+		gap: var(--space-sm);
+	}
+
+	.date-parts select {
+		padding-inline: var(--space-sm);
 	}
 
 	.inline {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { onMount } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
@@ -40,9 +41,7 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{m.checkout_title()}</title>
-</svelte:head>
+<Seo title={m.checkout_title()} description={m.checkout_secure()} />
 
 <!-- shortcut: localized URLs are not route IDs, so resolve() cannot type them; switch when paths.base is set -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -135,7 +134,7 @@
 		<aside class="summary card" aria-labelledby="summary-heading">
 			<div class="block-head">
 				<h2 id="summary-heading">{m.checkout_summary()}</h2>
-				<a class="text-link" href={localizeHref('/product')}>{m.checkout_edit()}</a>
+				<a class="text-link" href={localizeHref('/natal-chart-book-gift')}>{m.checkout_edit()}</a>
 			</div>
 
 			<div class="item">

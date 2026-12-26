@@ -1,27 +1,40 @@
 <script lang="ts">
 	import '../app.css';
-	import '@fontsource/cormorant-garamond/400.css';
-	import '@fontsource/cormorant-garamond/500.css';
-	import '@fontsource/cormorant-garamond/600.css';
-	import '@fontsource/cormorant-garamond/400-italic.css';
-	import '@fontsource/cormorant-garamond/500-italic.css';
-	import '@fontsource/dm-sans/400.css';
-	import '@fontsource/dm-sans/500.css';
-	import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/cormorant-garamond/latin-400.css';
+	import '@fontsource/cormorant-garamond/latin-ext-400.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+	import '@fontsource/cormorant-garamond/latin-ext-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+	import '@fontsource/cormorant-garamond/latin-ext-600.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
+	import '@fontsource/cormorant-garamond/latin-ext-400-italic.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+	import '@fontsource/cormorant-garamond/latin-ext-500-italic.css';
+import '@fontsource/dm-sans/latin-400.css';
+	import '@fontsource/dm-sans/latin-ext-400.css';
+import '@fontsource/dm-sans/latin-500.css';
+	import '@fontsource/dm-sans/latin-ext-500.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+	import '@fontsource/jetbrains-mono/latin-ext-400.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
 	import { deLocalizeUrl, getLocale, getTextDirection, localizeHref } from '#lib/paraglide/runtime.js';
-	import { BASE_LOCALE, EU_LOCALES } from '#lib/locale-data.js';
+	import { BASE_LOCALE, isJournalLocale, localesFor } from '#lib/locale-data.js';
 	import Header from '#lib/components/Header.svelte';
 	import CartDrawer from '#lib/components/CartDrawer.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 
+	const journalOpen = $derived.by(() => {
+		void page.url.pathname;
+		return isJournalLocale(getLocale());
+	});
+
 	// One alternate per language, so search engines link the versions of the same page.
 	const alternates = $derived(
-		EU_LOCALES.map((code) => ({
+		localesFor(deLocalizeUrl(page.url).pathname).map((code) => ({
 			code,
 			href: new URL(localizeHref(deLocalizeUrl(page.url).pathname, { locale: code }), page.url.origin).href
 		}))
@@ -40,6 +53,8 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<link rel="manifest" href="/manifest.webmanifest" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	{#each alternates as alt (alt.code)}
 		<link rel="alternate" hreflang={alt.code} href={alt.href} />
 	{/each}
@@ -66,7 +81,7 @@
 		<p class="mono">{m.site_title()}</p>
 		<p class="hint">{m.footer_tagline()}</p>
 		<nav class="footer-nav" aria-label={m.footer_nav_label()}>
-			<a href={localizeHref('/journal')}>{m.nav_journal()}</a>
+			{#if journalOpen}<a href={localizeHref('/journal')}>{m.nav_journal()}</a>{/if}
 			<a href={localizeHref('/a-propos')}>{m.nav_about()}</a>
 			<a href={localizeHref('/mentions-legales')}>{m.legal_link()}</a>
 		</nav>
