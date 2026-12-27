@@ -7,6 +7,7 @@
 	import type { BirthInput } from '#lib/birth-data.js';
 	import { APPROXIMATE, formatCoordinates } from '#lib/communes.js';
 	import { cart } from '#lib/cart.svelte.js';
+	import { track } from '#lib/analytics.js';
 	import { EDITIONS, formatEuro } from '#lib/editions.js';
 	import { HOUSE_TEXTS, SAMPLE_CHART, cuspSign, type PlanetId } from '#lib/chart-sample.js';
 	import { formatDegree, houseOf, ROMAN, signKey } from '#lib/astro.js';
@@ -65,6 +66,7 @@
 	const moonSign = $derived(SAMPLE_CHART.planets[1]);
 
 	function addToCart() {
+		track('cart_add', '/preview');
 		cart.quantity = Math.max(cart.quantity, 1);
 		cart.open = true;
 	}

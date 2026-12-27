@@ -10,6 +10,7 @@
 	import { normalizeName, searchCommunes, formatCoordinates, type Commune } from '#lib/communes.js';
 	import { parisUtcLabel } from '#lib/timezone.js';
 	import { cart } from '#lib/cart.svelte.js';
+	import { track } from '#lib/analytics.js';
 	import { EDITIONS, formatEuro } from '#lib/editions.js';
 	import { SAMPLE_CHART } from '#lib/chart-sample.js';
 	import { formatDegree, houseOf, ROMAN, signIndex, signKey } from '#lib/astro.js';
@@ -131,6 +132,7 @@
 	}
 
 	function goTo(target: number) {
+		if (target !== step) track('create_step', '/create', target);
 		attempted = false;
 		step = target;
 	}
@@ -182,6 +184,7 @@
 	}
 
 	function addToCart() {
+		track('cart_add', '/create');
 		cart.quantity = Math.max(cart.quantity, 1);
 		cart.open = true;
 	}

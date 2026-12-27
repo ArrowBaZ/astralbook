@@ -18,5 +18,7 @@
   - Before applying to production: add the PDF bucket `book-pdfs` (private) in the Storage dashboard or with the CLI, since the SQL does not create it.
   - Still open: the purge rule for PDF-only orders (no book job), so those orders are not purged yet.
 
+- `0003_analytics.sql`: analytics_events (first-party funnel events, insert-only for anon, no IP or user agent) and the analytics_funnel_daily view. Read the view in the SQL editor.
+
 ## Flow
 Browser inserts a draft order (anon key) → `create-payment` prices it server-side and returns the Mollie checkout URL → Mollie calls `mollie-webhook` → the webhook re-reads the payment from Mollie and marks the order paid.
