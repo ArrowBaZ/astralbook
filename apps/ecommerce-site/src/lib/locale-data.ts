@@ -69,3 +69,16 @@ export function pickLocale(acceptLanguage: string | null | undefined): Locale | 
 	}
 	return undefined;
 }
+
+// The journal is French copy only (AB-1311): other languages get no journal pages, links or sitemap entries.
+export const JOURNAL_LOCALES: readonly Locale[] = ['fr'];
+
+export function isJournalLocale(locale: string): boolean {
+	return (JOURNAL_LOCALES as readonly string[]).includes(locale);
+}
+
+// The languages a route exists in. Used for hreflang, the sitemap and the journal gate.
+export function localesFor(pathname: string): readonly Locale[] {
+	const route = stripLocalePrefix(pathname);
+	return route === '/journal' || route.startsWith('/journal/') ? JOURNAL_LOCALES : EU_LOCALES;
+}

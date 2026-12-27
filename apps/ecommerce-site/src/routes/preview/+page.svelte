@@ -1,10 +1,11 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { onMount } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { loadDraft } from '#lib/draft.js';
 	import type { BirthInput } from '#lib/birth-data.js';
-	import { findCity } from '#lib/cities.js';
+	import { APPROXIMATE, formatCoordinates } from '#lib/communes.js';
 	import { cart } from '#lib/cart.svelte.js';
 	import { EDITIONS, formatEuro } from '#lib/editions.js';
 	import { HOUSE_TEXTS, SAMPLE_CHART, cuspSign, type PlanetId } from '#lib/chart-sample.js';
@@ -37,7 +38,7 @@
 
 	const name = $derived(draft.firstName?.trim() || 'Camille');
 	const place = $derived(draft.birthPlace?.split(',')[0]?.trim() || 'Paris');
-	const coordinates = $derived(findCity(draft.birthPlace ?? '')?.coordinates ?? `48°51'24" N · 2°21'07" E`);
+	const coordinates = $derived(formatCoordinates(draft.birthLat ?? APPROXIMATE.lat, draft.birthLon ?? APPROXIMATE.lon));
 	const dateLabel = $derived.by(() => {
 		if (!draft.birthDate) return '14 OCT. 1994';
 		const date = new Date(`${draft.birthDate}T00:00:00`);
@@ -73,9 +74,7 @@
 	const house = $derived(HOUSE_TEXTS[houseIndex]);
 </script>
 
-<svelte:head>
-	<title>{m.preview_page_title({ name })}</title>
-</svelte:head>
+<Seo title={m.preview_page_title({ name })} description={m.preview_text()} />
 
 <!-- shortcut: localized URLs are not route IDs, so resolve() cannot type them; switch when paths.base is set -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->

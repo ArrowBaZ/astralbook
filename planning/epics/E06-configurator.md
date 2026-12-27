@@ -1,7 +1,7 @@
 # E06 · Configurator & Preview
 
 **Goal:** a three-step flow that collects birth data and shows the "wow" preview before purchase.
-**Status:** 0 of 8 done.
+**Status:** 0 of 9 done.
 
 ### AB-601 · Step 1: first name, gift or dedication
 - **Status:** IN REVIEW · **Priority:** P0 · **Size:** M · **Depends on:** AB-005, AB-203
@@ -10,6 +10,7 @@
 
 ### AB-602 · Step 2: date, time and place
 - **Status:** IN REVIEW · **Priority:** P0 · **Size:** L · **Depends on:** AB-302, AB-307
+- **Note (2026-12-24):** the browser date input was replaced with three selects (day, month, year). Years run from the current year back to 1900. Unit and E2E tests updated.
 - **Note (2026-12-22):** date, time and place validated in the browser, with a static city list. No timezone shown back, no server validation (AB-307).
 - **Acceptance:** date and time inputs with validation. Place autocomplete. Timezone shown back to the user for confirmation.
 
@@ -41,3 +42,8 @@
 - **Status:** IN REVIEW · **Priority:** P0 · **Size:** S · **Depends on:** AB-603, AB-114
 - **Note (2026-12-22):** picker on step 2, default from the visitor's language, saved with the draft. Not yet shown on the preview or in the cart (AB-709).
 - **Acceptance:** the configurator shows the book language, set to the visitor language by default (AB-114 rule). The visitor can change it to any of the 24 EU languages. The choice is saved with the draft (AB-604) and shown again on the preview. Label and hint come from the message files, in the chosen UI language.
+
+### AB-609 · Tell apart the interface language and the book language
+- **Status:** TODO · **Priority:** P2 · **Size:** S · **Depends on:** AB-608
+- **Note (2026-12-24):** the create page has a site language (header) and a book language (step 1 select). A visitor can set one to English and the other to French without noticing.
+- **Acceptance:** the book language field explains that it sets the language of the book, and the header language switch does not change it. Checked in EN and FR.

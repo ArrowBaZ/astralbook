@@ -8,7 +8,8 @@
 		"lint": "node --check shipping-probe.mjs && node --check lib/lulu.mjs",
 		"probe": "node --env-file-if-exists=.env shipping-probe.mjs",
 		"test": "node --test test/*.test.mjs",
-		"mock": "node mock/lulu-mock.mjs"
+		"mock": "node mock/lulu-mock.mjs",
+		"print-job": "node --env-file-if-exists=.env create-print-job.mjs"
 	},
 	"engines": {
 		"node": ">=22"

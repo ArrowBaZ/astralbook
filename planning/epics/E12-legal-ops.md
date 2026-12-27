@@ -21,7 +21,7 @@
 
 ### AB-1204 · Birth-data deletion job
 - **Status:** TODO · **Priority:** P0 · **Size:** M · **Depends on:** AB-009, AB-804
-- **Acceptance:** scheduled job removes birth data after the retention window. Order record kept for accounting without personal fields. Job logged.
+- **Acceptance:** scheduled job removes birth data and the shipping address once Lulu confirms the print job (SENT_TO_PRINT). The invoice record (buyer name and address) is kept for 10 years. Job logged.
 
 ### AB-1205 · Rate limits on preview and order endpoints
 - **Status:** TODO · **Priority:** P0 · **Size:** S · **Depends on:** AB-605

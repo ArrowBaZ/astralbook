@@ -34,3 +34,10 @@
 ### AB-908 · Worker runs as a service and resumes after reboot
 - **Status:** TODO · **Priority:** P1 · **Size:** S · **Depends on:** AB-901
 - **Acceptance:** runs at login via launchd. After a crash or restart it resumes without losing or duplicating jobs.
+
+
+## Decisions (2026-12-26, see ADR 0012)
+- Manual approval before any print job; re-enabled when the website build changes.
+- `external_id` = book job id. Record SENDING before the Lulu POST; reconcile by `external_id` after a crash, never blind re-post.
+- Failure and stall alert comes from the Supabase side, not the laptop.
+- Birth data and address deleted only after Lulu confirms the job (conflicts with AB-007 and AB-009; see ADR 0012).

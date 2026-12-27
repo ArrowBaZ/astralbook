@@ -1,11 +1,16 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
-	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
+	import { isJournalLocale } from '#lib/locale-data.js';
 	import LanguageSwitcher from '#lib/components/LanguageSwitcher.svelte';
 	import { cart, itemCount } from '#lib/cart.svelte.js';
 	import { page } from '$app/state';
 
 	const onPreview = $derived(page.url.pathname.endsWith('/preview'));
+	const journalOpen = $derived.by(() => {
+		void page.url.pathname;
+		return isJournalLocale(getLocale());
+	});
 </script>
 
 <header class="site-header">
@@ -25,7 +30,7 @@
 		<nav class="main-nav" aria-label={m.nav_label()}>
 			<a href={localizeHref('/#editions')}>{m.nav_book()}</a>
 			<a href={localizeHref('/preview')} aria-current={onPreview ? 'page' : undefined}>{m.nav_horoscope()}</a>
-			<a href={localizeHref('/journal')}>{m.nav_journal()}</a>
+			{#if journalOpen}<a href={localizeHref('/journal')}>{m.nav_journal()}</a>{/if}
 			<a href={localizeHref('/a-propos')}>{m.nav_about()}</a>
 		</nav>
 		<!-- eslint-enable svelte/no-navigation-without-resolve -->

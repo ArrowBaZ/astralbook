@@ -1,0 +1,718 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aperçu du Thème Astral &amp; Maisons — Éditions Célestes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2C2C2A',
+        'on-primary': '#FAF8F5',
+        'surface': '#FAF8F5',
+        'on-surface': '#232321',
+        'surface-container': '#F2EDE4',
+        'on-surface-container': '#232321',
+        'surface-variant': '#E3DDD3',
+        'on-surface-variant': '#65625C',
+        'outline': '#66625C',
+        'outline-variant': '#E3DDD3',
+        'sage': '#7A8B7A',
+        'gold': '#C5A869',
+        'alabaster': '#FAF8F5',
+        'cream-stone': '#F2EDE4',
+        'charcoal-ink': '#232321',
+        'taupe-grey': '#66625C',
+        'deep-charcoal': '#2C2C2A',
+        'dark-linen': '#E3DDD3',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '3px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'page-margin': '24px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Editorial Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+      <a href="../home/AccueilBoutique.html" class="flex items-center gap-sm text-on-surface focus-visible:outline focus-visible:outline-1 focus-visible:outline-primary">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="#C5A869" stroke-width="1"></circle>
+          <circle cx="12" cy="12" r="4" stroke="#232321" stroke-width="1"></circle>
+          <line x1="12" y1="2.5" x2="12" y2="21.5" stroke="#C5A869" stroke-width="0.75"></line>
+          <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#C5A869" stroke-width="0.75"></line>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg tracking-tight text-on-surface">Éditions Célestes</span>
+      </a>
+
+      <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-xl">
+        <a href="../home/AccueilBoutique.html" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">Le Livre</span>
+        </a>
+        <a href="#" class="font-body text-body-md text-on-surface underline underline-offset-4">
+          <span data-design-text-token="body-md">Horoscope</span>
+        </a>
+        <a href="../home/AccueilBoutique.html#feuilleter" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">Le Journal</span>
+        </a>
+        <a href="../home/AccueilBoutique.html#maison" class="font-body text-body-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="body-md">À propos</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-md">
+        <a href="../configurator/ConfigurateurLivre.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-charcoal-ink">
+          <span data-design-text-token="label-lg">Créer mon thème</span>
+        </a>
+
+        <a href="../cart-drawer/PanierTiroir.html" aria-label="Ouvrir le panier (1 article)" class="relative inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-sm" class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-xs rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">1</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-lg py-2xl flex flex-col gap-xl">
+
+    <!-- Top Subject Header -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-lg border-b border-outline-variant pb-lg">
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Aperçu interactif du thème · Swiss Ephemeris DE431</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+          Thème natal de <em class="italic font-normal">Camille</em>
+        </h1>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-on-surface-variant">
+          14 OCT. 1994 · 08:42 UTC+1 · PARIS (48°51&#39;24&#34; N · 2°21&#39;07&#34; E)
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-md">
+        <a href="../configurator/ConfigurateurLivre.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs px-md py-sm rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg">Modifier</span>
+        </a>
+
+        <a href="../cart-drawer/PanierTiroir.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal-ink transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-lg">Commander le livre · 89 €</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2-Column Natal Wheel & Zodiac Houses Explorer -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+      <!-- LEFT: Complete 12-House Natal Wheel Diagram -->
+      <div class="lg:col-span-6 rounded border border-outline-variant bg-surface-container p-lg md:p-xl flex flex-col items-center gap-lg">
+        <div class="w-full flex items-center justify-between border-b border-outline-variant pb-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Carte du ciel · Placidus</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Zodiaque Tropical</span>
+        </div>
+
+        <!-- Detailed 1px Line-Art Natal Wheel SVG -->
+        <div class="w-full max-w-[440px] aspect-square flex items-center justify-center">
+          <svg class="w-full h-full" viewBox="0 0 440 440" fill="none" role="img" aria-label="Carte du ciel complète avec les 12 signes du zodiaque et les 12 maisons astrologiques">
+            <!-- Outer Medallion & Plate Rings -->
+            <circle cx="220" cy="220" r="208" stroke="#E3DDD3" stroke-width="0.75"></circle>
+            <circle cx="220" cy="220" r="202" fill="#FAF8F5" stroke="#C5A869" stroke-width="1"></circle>
+            <circle cx="220" cy="220" r="194" stroke="#E3DDD3" stroke-width="0.75"></circle>
+            <!-- Zodiac Band Inner Ring -->
+            <circle cx="220" cy="220" r="156" fill="#F2EDE4" fill-opacity="0.45" stroke="#C5A869" stroke-width="1"></circle>
+            <!-- House Ring -->
+            <circle cx="220" cy="220" r="122" fill="#FAF8F5" stroke="#232321" stroke-width="0.9"></circle>
+            <!-- Inner Aspect Ring & Celestial Rose -->
+            <circle cx="220" cy="220" r="78" stroke="#C5A869" stroke-width="0.75" stroke-dasharray="2 3"></circle>
+            <circle cx="220" cy="220" r="22" stroke="#E3DDD3" stroke-width="0.75"></circle>
+            <circle cx="220" cy="220" r="4" fill="#FAF8F5" stroke="#C5A869" stroke-width="0.9"></circle>
+            <!-- Subtle 8-Point Celestial Compass Rose -->
+            <path d="M220,202 L220,214 M220,226 L220,238 M202,220 L214,220 M226,220 L238,220 M207,207 L215.5,215.5 M224.5,224.5 L233,233 M233,207 L224.5,215.5 M215.5,224.5 L207,233" stroke="#C5A869" stroke-width="0.65"></path>
+
+            <!-- 12 Sectors: 30° Dividers + 72 Degree Ticks (Every 5°) -->
+            <g stroke="#C5A869">
+              <g transform="rotate(0 220 220)">
+                <line x1="376" y1="220" x2="422" y2="220" stroke-width="0.9"></line>
+                <line x1="342" y1="220" x2="376" y2="220" stroke-width="0.65" stroke-opacity="0.7"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(5 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(10 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(15 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(20 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(25 220 220)"></line>
+              </g>
+              <g transform="rotate(30 220 220)">
+                <line x1="376" y1="220" x2="422" y2="220" stroke-width="0.9"></line>
+                <line x1="342" y1="220" x2="376" y2="220" stroke-width="0.65" stroke-opacity="0.7"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(5 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(10 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(15 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(20 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(25 220 220)"></line>
+              </g>
+              <g transform="rotate(60 220 220)">
+                <line x1="376" y1="220" x2="422" y2="220" stroke-width="0.9"></line>
+                <line x1="342" y1="220" x2="376" y2="220" stroke-width="0.65" stroke-opacity="0.7"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(5 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(10 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(15 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(20 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(25 220 220)"></line>
+              </g>
+              <g transform="rotate(90 220 220)">
+                <line x1="376" y1="220" x2="422" y2="220" stroke-width="0.9"></line>
+                <line x1="342" y1="220" x2="376" y2="220" stroke-width="0.65" stroke-opacity="0.7"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(5 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(10 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(15 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(20 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(25 220 220)"></line>
+              </g>
+              <g transform="rotate(120 220 220)">
+                <line x1="376" y1="220" x2="422" y2="220" stroke-width="0.9"></line>
+                <line x1="342" y1="220" x2="376" y2="220" stroke-width="0.65" stroke-opacity="0.7"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(5 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(10 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(15 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(20 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(25 220 220)"></line>
+              </g>
+              <g transform="rotate(150 220 220)">
+                <line x1="376" y1="220" x2="422" y2="220" stroke-width="0.9"></line>
+                <line x1="342" y1="220" x2="376" y2="220" stroke-width="0.65" stroke-opacity="0.7"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(5 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(10 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(15 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(20 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(25 220 220)"></line>
+              </g>
+              <g transform="rotate(180 220 220)">
+                <line x1="376" y1="220" x2="422" y2="220" stroke-width="0.9"></line>
+                <line x1="342" y1="220" x2="376" y2="220" stroke-width="0.65" stroke-opacity="0.7"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(5 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(10 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(15 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(20 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(25 220 220)"></line>
+              </g>
+              <g transform="rotate(210 220 220)">
+                <line x1="376" y1="220" x2="422" y2="220" stroke-width="0.9"></line>
+                <line x1="342" y1="220" x2="376" y2="220" stroke-width="0.65" stroke-opacity="0.7"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(5 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(10 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(15 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(20 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(25 220 220)"></line>
+              </g>
+              <g transform="rotate(240 220 220)">
+                <line x1="376" y1="220" x2="422" y2="220" stroke-width="0.9"></line>
+                <line x1="342" y1="220" x2="376" y2="220" stroke-width="0.65" stroke-opacity="0.7"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(5 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(10 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(15 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(20 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(25 220 220)"></line>
+              </g>
+              <g transform="rotate(270 220 220)">
+                <line x1="376" y1="220" x2="422" y2="220" stroke-width="0.9"></line>
+                <line x1="342" y1="220" x2="376" y2="220" stroke-width="0.65" stroke-opacity="0.7"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(5 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(10 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(15 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(20 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(25 220 220)"></line>
+              </g>
+              <g transform="rotate(300 220 220)">
+                <line x1="376" y1="220" x2="422" y2="220" stroke-width="0.9"></line>
+                <line x1="342" y1="220" x2="376" y2="220" stroke-width="0.65" stroke-opacity="0.7"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(5 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(10 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(15 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(20 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(25 220 220)"></line>
+              </g>
+              <g transform="rotate(330 220 220)">
+                <line x1="376" y1="220" x2="422" y2="220" stroke-width="0.9"></line>
+                <line x1="342" y1="220" x2="376" y2="220" stroke-width="0.65" stroke-opacity="0.7"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(5 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(10 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(15 220 220)"></line>
+                <line x1="414" y1="220" x2="422" y2="220" stroke-width="0.75" transform="rotate(20 220 220)"></line>
+                <line x1="416" y1="220" x2="422" y2="220" stroke-width="0.6" transform="rotate(25 220 220)"></line>
+              </g>
+            </g>
+
+            <!-- Cardinal Axes (ASC-DSC & MC-IC) -->
+            <line x1="12" y1="220" x2="142" y2="220" stroke="#232321" stroke-width="1.25"></line>
+            <line x1="298" y1="220" x2="428" y2="220" stroke="#232321" stroke-width="1.25"></line>
+            <line x1="220" y1="12" x2="220" y2="142" stroke="#232321" stroke-width="1.25"></line>
+            <line x1="220" y1="298" x2="220" y2="428" stroke="#232321" stroke-width="1.25"></line>
+
+            <!-- 12 Bespoke 1px Vector Zodiac Glyphs (Zero Emoji) -->
+            <g stroke="#232321" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <!-- SCO (165°) -->
+              <g transform="translate(46.1, 266.6)">
+                <path d="M-5.5,-4 L-5.5,3.5 M-5.5,-2 C-3.5,-5 -2,-4 -2,-1 L-2,3.5 M-2,-2 C0,-5 1.5,-4 1.5,-1 L1.5,3 C1.5,4.8 3.5,4.8 5,3.5 M3.5,2 L5.5,3.5 L4,5.5"></path>
+              </g>
+              <!-- SAG (135°) -->
+              <g transform="translate(92.7, 347.3)">
+                <path d="M-4.5,4.5 L4.5,-4.5 M1,-4.5 L4.5,-4.5 L4.5,-1 M-3.5,-0.5 L0.5,3.5"></path>
+              </g>
+              <!-- CAP (105°) -->
+              <g transform="translate(173.4, 393.9)">
+                <path d="M-5,-4 L-2.5,3.5 L0,-3 L2.5,2.5 A2.2,2.2 0 1,1 1,5.5"></path>
+              </g>
+              <!-- VER (75°) -->
+              <g transform="translate(266.6, 393.9)">
+                <path d="M-5.5,-2 L-3,-4.2 L-0.5,-2 L2,-4.2 L4.5,-2 M-5.5,2.5 L-3,0.3 L-0.5,2.5 L2,0.3 L4.5,2.5"></path>
+              </g>
+              <!-- POI (45°) -->
+              <g transform="translate(347.3, 347.3)">
+                <path d="M-4.5,-5 C-1.5,-2 -1.5,2 -4.5,5 M4.5,-5 C1.5,-2 1.5,2 4.5,5 M-5,0 L5,0"></path>
+              </g>
+              <!-- BÉL (15°) -->
+              <g transform="translate(393.9, 266.6)">
+                <path d="M-5,-2 C-5,-6 -1,-6 0,-1 C1,-6 5,-6 5,-2 M0,-1 L0,6"></path>
+              </g>
+              <!-- TAU (345°) -->
+              <g transform="translate(393.9, 173.4)">
+                <circle cx="0" cy="2" r="3.6"></circle>
+                <path d="M-4.5,-5 C-4,-1.8 -2,-1.8 0,-1.8 C2,-1.8 4,-1.8 4.5,-5"></path>
+              </g>
+              <!-- GÉM (315°) -->
+              <g transform="translate(347.3, 92.7)">
+                <path d="M-5,-5 Q0,-3.5 5,-5 M-5,5 Q0,3.5 5,5 M-2.2,-4.2 L-2.2,4.2 M2.2,-4.2 L2.2,4.2"></path>
+              </g>
+              <!-- CAN (285°) -->
+              <g transform="translate(266.6, 46.1)">
+                <circle cx="-3" cy="-2" r="2.1"></circle>
+                <path d="M-3,-4.1 C1,-4.5 4.5,-2.5 5,0"></path>
+                <circle cx="3" cy="2" r="2.1"></circle>
+                <path d="M3,4.1 C-1,4.5 -4.5,2.5 -5,0"></path>
+              </g>
+              <!-- LIO (255°) -->
+              <g transform="translate(173.4, 46.1)">
+                <circle cx="-3" cy="1.5" r="2.1"></circle>
+                <path d="M-1,0.5 C-0.5,-4.5 3.5,-5 4,-1.5 C4.5,2 1.5,5 4.5,5.5"></path>
+              </g>
+              <!-- VIE (225°) -->
+              <g transform="translate(92.7, 92.7)">
+                <path d="M-5,-4 L-5,4 M-5,-2 C-3,-5 -1.5,-4 -1.5,-1 L-1.5,4 M-1.5,-2 C0.5,-5 2,-4 2,-1 L2,4.5 C2,6 0,6.5 -1,5.5 M2,-1 C4,-3.5 5.5,-1.5 3.5,2 C2.5,3.5 0.5,4.5 -1,5.5"></path>
+              </g>
+              <!-- BAL (195°) -->
+              <g transform="translate(46.1, 173.4)">
+                <path d="M-5.5,4 L5.5,4 M-5.5,1.5 L-2.5,1.5 A2.8,2.8 0 1,1 2.5,1.5 L5.5,1.5"></path>
+              </g>
+            </g>
+
+            <!-- Zodiac Sign Abbreviations (Inner Edge of Zodiac Band) -->
+            <g fill="#65625C" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="0.6" text-anchor="middle">
+              <text x="61.6" y="264.9">SCO</text>
+              <text x="104.0" y="338.5">SAG</text>
+              <text x="177.6" y="380.9">CAP</text>
+              <text x="262.4" y="380.9">VER</text>
+              <text x="336.0" y="338.5">POI</text>
+              <text x="378.4" y="264.9">BÉL</text>
+              <text x="378.4" y="180.1">TAU</text>
+              <text x="336.0" y="106.5">GÉM</text>
+              <text x="262.4" y="64.1">CAN</text>
+              <text x="177.6" y="64.1">LIO</text>
+              <text x="104.0" y="106.5">VIE</text>
+              <text x="61.6" y="180.1">BAL</text>
+            </g>
+
+            <!-- House Roman Numerals (I to XII, Editorial Serif) -->
+            <g font-family="Cormorant Garamond, Georgia, serif" text-anchor="middle">
+              <text data-wheel-house="1" x="86.7" y="259.7" fill="#232321" font-size="13" font-weight="600">I</text>
+              <text data-wheel-house="2" x="122.4" y="321.6" fill="#65625C" font-size="12">II</text>
+              <text data-wheel-house="3" x="184.3" y="357.3" fill="#65625C" font-size="12">III</text>
+              <text data-wheel-house="4" x="255.7" y="357.3" fill="#65625C" font-size="12">IV</text>
+              <text data-wheel-house="5" x="317.6" y="321.6" fill="#65625C" font-size="12">V</text>
+              <text data-wheel-house="6" x="353.3" y="259.7" fill="#65625C" font-size="12">VI</text>
+              <text data-wheel-house="7" x="353.3" y="188.3" fill="#65625C" font-size="12">VII</text>
+              <text data-wheel-house="8" x="317.6" y="126.4" fill="#65625C" font-size="12">VIII</text>
+              <text data-wheel-house="9" x="255.7" y="90.7" fill="#65625C" font-size="12">IX</text>
+              <text data-wheel-house="10" x="184.3" y="90.7" fill="#65625C" font-size="12">X</text>
+              <text data-wheel-house="11" x="122.4" y="126.4" fill="#65625C" font-size="12">XI</text>
+              <text data-wheel-house="12" x="86.7" y="188.3" fill="#65625C" font-size="12">XII</text>
+            </g>
+
+            <!-- Inner Aspect Geometry (Trines, Sextiles, Oppositions) -->
+            <polygon points="126,184 290,290 128,256" stroke="#C5A869" stroke-width="0.95" fill="none"></polygon>
+            <line x1="126" y1="184" x2="195" y2="124" stroke="#7A8B7A" stroke-width="0.9"></line>
+            <line x1="195" y1="124" x2="290" y2="290" stroke="#232321" stroke-width="0.7" stroke-dasharray="3 2"></line>
+            <line x1="128" y1="256" x2="195" y2="124" stroke="#C5A869" stroke-width="0.75"></line>
+
+            <!-- Planetary Markers (1px Pure Vector Glyphs on Alabaster Medallions) -->
+            <!-- Soleil (Balance · Maison XI) -->
+            <g transform="translate(126, 184)">
+              <circle cx="0" cy="0" r="11" fill="#FAF8F5" stroke="#C5A869" stroke-width="1.1"></circle>
+              <circle cx="0" cy="0" r="4.2" stroke="#232321" stroke-width="1"></circle>
+              <circle cx="0" cy="0" r="1.1" fill="#232321"></circle>
+            </g>
+
+            <!-- Lune (Poissons · Maison IV) -->
+            <g transform="translate(290, 290)">
+              <circle cx="0" cy="0" r="11" fill="#FAF8F5" stroke="#232321" stroke-width="0.9"></circle>
+              <path d="M2,-4.2 A4.3,4.3 0 1,0 2,4.2 A3.3,3.3 0 0,1 2,-4.2 Z" stroke="#232321" stroke-width="0.95" fill="none"></path>
+            </g>
+
+            <!-- Vénus (Scorpion · Maison I) -->
+            <g transform="translate(128, 256)">
+              <circle cx="0" cy="0" r="11" fill="#FAF8F5" stroke="#232321" stroke-width="0.9"></circle>
+              <circle cx="0" cy="-1.8" r="2.9" stroke="#232321" stroke-width="0.95"></circle>
+              <line x1="0" y1="1.1" x2="0" y2="5.5" stroke="#232321" stroke-width="0.95"></line>
+              <line x1="-2.3" y1="3.4" x2="2.3" y2="3.4" stroke="#232321" stroke-width="0.95"></line>
+            </g>
+
+            <!-- Mars (Lion · Maison IX) -->
+            <g transform="translate(195, 124)">
+              <circle cx="0" cy="0" r="11" fill="#FAF8F5" stroke="#7A8B7A" stroke-width="1"></circle>
+              <circle cx="-1.3" cy="1.5" r="2.8" stroke="#232321" stroke-width="0.95"></circle>
+              <line x1="0.8" y1="-0.6" x2="4.2" y2="-4" stroke="#232321" stroke-width="0.95"></line>
+              <polyline points="1.4,-4 4.2,-4 4.2,-1.2" stroke="#232321" stroke-width="0.95" fill="none"></polyline>
+            </g>
+
+            <!-- Mercure (Scorpion · Maison XII) -->
+            <g transform="translate(116, 212)">
+              <circle cx="0" cy="0" r="9.5" fill="#FAF8F5" stroke="#C5A869" stroke-width="0.9"></circle>
+              <path d="M-2.2,-4.5 A2.2,2.2 0 0,0 2.2,-4.5" stroke="#232321" stroke-width="0.9"></path>
+              <circle cx="0" cy="-1" r="2.3" stroke="#232321" stroke-width="0.9"></circle>
+              <line x1="0" y1="1.3" x2="0" y2="5" stroke="#232321" stroke-width="0.9"></line>
+              <line x1="-2" y1="3.3" x2="2" y2="3.3" stroke="#232321" stroke-width="0.9"></line>
+            </g>
+
+            <!-- Jupiter (Scorpion · Maison I) -->
+            <g transform="translate(152, 294)">
+              <circle cx="0" cy="0" r="9.5" fill="#FAF8F5" stroke="#232321" stroke-width="0.9"></circle>
+              <path d="M-3,-2.5 C-3,-4.5 0.5,-4.5 0.5,-1.5 C0.5,1 -3,2 -3,2 L3.5,2 M1.5,-3 L1.5,4.5" stroke="#232321" stroke-width="0.9" stroke-linecap="round"></path>
+            </g>
+
+            <!-- Cardinal Labels -->
+            <text x="16" y="214" fill="#232321" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="500">ASC</text>
+            <text x="406" y="214" fill="#65625C" font-family="JetBrains Mono, monospace" font-size="8.5">DSC</text>
+            <text x="226" y="20" fill="#232321" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="500">MC</text>
+            <text x="226" y="432" fill="#65625C" font-family="JetBrains Mono, monospace" font-size="8.5">IC</text>
+          </svg>
+        </div>
+
+        <!-- Compact Legend -->
+        <div class="w-full grid grid-cols-3 gap-sm pt-sm border-t border-outline-variant text-center">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Soleil</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">Balance 21°04&#39;</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Lune</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">Poissons 09°38&#39;</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Ascendant</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">Scorpion 14°52&#39;</span>
+          </div>
+        </div>
+
+        <!-- 4 Elements Balance -->
+        <div class="w-full pt-sm border-t border-outline-variant flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Équilibre des Éléments</span>
+          <div class="grid grid-cols-4 gap-xs">
+            <div class="rounded-xs bg-surface border border-outline-variant px-sm py-xs flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Eau</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">45%</span>
+            </div>
+            <div class="rounded-xs bg-surface border border-outline-variant px-sm py-xs flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Air</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">25%</span>
+            </div>
+            <div class="rounded-xs bg-surface border border-outline-variant px-sm py-xs flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Terre</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">20%</span>
+            </div>
+            <div class="rounded-xs bg-surface border border-outline-variant px-sm py-xs flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Feu</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">10%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Interactive 12 Zodiac Houses Explorer & Book Excerpt -->
+      <div class="lg:col-span-6 flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Chapitre III · Les 12 Maisons du Thème</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Explorer vos maisons astrologiques</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Sélectionnez une maison pour lire un extrait du chapitre qui lui est consacré dans votre livre imprimé.
+          </p>
+        </div>
+
+        <!-- 12 House Selector Grid (6x2 on desktop, 4x3 on mobile) -->
+        <div class="grid grid-cols-4 sm:grid-cols-6 gap-xs" role="tablist" aria-label="Sélectionner une maison astrologique">
+          <button type="button" data-house="1" class="house-btn px-sm py-sm rounded border border-primary bg-primary text-on-primary font-mono text-mono-sm transition-colors duration-state-change">I</button>
+          <button type="button" data-house="2" class="house-btn px-sm py-sm rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">II</button>
+          <button type="button" data-house="3" class="house-btn px-sm py-sm rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">III</button>
+          <button type="button" data-house="4" class="house-btn px-sm py-sm rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">IV</button>
+          <button type="button" data-house="5" class="house-btn px-sm py-sm rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">V</button>
+          <button type="button" data-house="6" class="house-btn px-sm py-sm rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">VI</button>
+          <button type="button" data-house="7" class="house-btn px-sm py-sm rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">VII</button>
+          <button type="button" data-house="8" class="house-btn px-sm py-sm rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">VIII</button>
+          <button type="button" data-house="9" class="house-btn px-sm py-sm rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">IX</button>
+          <button type="button" data-house="10" class="house-btn px-sm py-sm rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">X</button>
+          <button type="button" data-house="11" class="house-btn px-sm py-sm rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">XI</button>
+          <button type="button" data-house="12" class="house-btn px-sm py-sm rounded border border-outline-variant bg-surface text-on-surface hover:bg-surface-container font-mono text-mono-sm transition-colors duration-state-change">XII</button>
+        </div>
+
+        <!-- Active House Book Page Excerpt -->
+        <article class="rounded border border-outline-variant bg-surface p-xl flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+            <span id="house-tag" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface">Maison I · L&#39;Ascendant</span>
+            <span id="house-coords" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">Scorpion 14°52&#39; · Maître : Pluton</span>
+          </div>
+
+          <h3 id="house-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Le seuil du monde et la posture intérieure
+          </h3>
+
+          <p id="house-excerpt" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+            Avec l&#39;Ascendant en Scorpion, vous abordez chaque rencontre avec une attention silencieuse et pénétrante. Là où d&#39;autres se dispersent, vous percevez d&#39;emblée l&#39;essentiel, la nuance cachée, la sincérité d&#39;un geste.
+          </p>
+
+          <div class="pt-sm border-t border-outline-variant flex items-center justify-between gap-md">
+            <span id="house-page" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">EXTRAIT · PAGE 64 / 240</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Texte complet imprimé dans l&#39;ouvrage</span>
+          </div>
+        </article>
+
+        <!-- Key Planets Placement List -->
+        <div class="rounded border border-outline-variant bg-surface-container p-lg flex flex-col gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Positions planétaires principales</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm pt-xs">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Mercure · Maison XII</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">04°19&#39; Scorpion</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Vénus · Maison I</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">18°44&#39; Scorpion</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Mars · Maison IX</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">11°07&#39; Lion</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-outline-variant pb-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Jupiter · Maison I</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">19°52&#39; Scorpion</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var houses = {
+        "1": {
+          tag: "Maison I · L'Ascendant",
+          coords: "Scorpion 14°52' · Maître : Pluton",
+          title: "Le seuil du monde et la posture intérieure",
+          excerpt: "Avec l'Ascendant en Scorpion, vous abordez chaque rencontre avec une attention silencieuse et pénétrante. Là où d'autres se dispersent, vous percevez d'emblée l'essentiel, la nuance cachée, la sincérité d'un geste.",
+          page: "EXTRAIT · PAGE 64 / 240"
+        },
+        "2": {
+          tag: "Maison II · Ressources & Valeurs",
+          coords: "Sagittaire 16°10' · Maître : Jupiter",
+          title: "Ce qui vous ancre et ce que vous cultivez",
+          excerpt: "Votre rapport à la matière cherche le sens et la liberté. Vous construisez votre sécurité sur des savoirs durables, des voyages et des projets qui élargissent votre horizon.",
+          page: "EXTRAIT · PAGE 76 / 240"
+        },
+        "3": {
+          tag: "Maison III · Parole & Esprit",
+          coords: "Capricorne 20°05' · Maître : Saturne",
+          title: "La précision du mot juste",
+          excerpt: "Votre pensée est structurée, patiente et exigeante. Vous préférez le silence réfléchi aux paroles hâtives, et vos écrits portent toujours une clarté architecturale.",
+          page: "EXTRAIT · PAGE 88 / 240"
+        },
+        "4": {
+          tag: "Maison IV · Le Fond du Ciel",
+          coords: "Poissons 09°38' · Maître : Neptune",
+          title: "La mémoire intime et le sanctuaire",
+          excerpt: "La Lune en Poissons dans votre quatrième maison fait de votre foyer un refuge poétique. Vos racines se nourrissent de calme, d'art et d'une grande fidélité affective.",
+          page: "EXTRAIT · PAGE 102 / 240"
+        },
+        "5": {
+          tag: "Maison V · Création & Joie",
+          coords: "Bélier 03°14' · Maître : Mars",
+          title: "L'élan créateur et le jeu",
+          excerpt: "Dans le domaine de la création, vous retrouvez une spontanéité vive et directe. Créer est pour vous un acte d'affirmation joyeuse.",
+          page: "EXTRAIT · PAGE 116 / 240"
+        },
+        "6": {
+          tag: "Maison VI · Rythme Quotidien",
+          coords: "Taureau 08°41' · Maître : Vénus",
+          title: "L'artisanat des jours ordinaires",
+          excerpt: "Votre équilibre quotidien repose sur la beauté des gestes simples, la régularité et le soin apporté aux matières tangibles.",
+          page: "EXTRAIT · PAGE 128 / 240"
+        },
+        "7": {
+          tag: "Maison VII · Le Descendant",
+          coords: "Taureau 14°52' · Maître : Vénus",
+          title: "L'autre comme miroir de sérénité",
+          excerpt: "Face à l'intensité de votre Ascendant Scorpion, vous recherchez dans vos alliances une présence stable, sensuelle et apaisante.",
+          page: "EXTRAIT · PAGE 142 / 240"
+        },
+        "8": {
+          tag: "Maison VIII · Métamorphoses",
+          coords: "Gémeaux 16°10' · Maître : Mercure",
+          title: "Comprendre les passages profonds",
+          excerpt: "Vous traversez les transformations de l'existence par la lucidité et la mise en mots. Nommer ce qui change vous permet de l'apprivoiser.",
+          page: "EXTRAIT · PAGE 156 / 240"
+        },
+        "9": {
+          tag: "Maison IX · Horizons Lointains",
+          coords: "Cancer 20°05' · Maître : Lune",
+          title: "La quête de sens et d'appartenance",
+          excerpt: "Vos convictions s'enracinent dans l'histoire, la transmission et les cultures qui honorent la mémoire humaine.",
+          page: "EXTRAIT · PAGE 170 / 240"
+        },
+        "10": {
+          tag: "Maison X · Le Milieu du Ciel",
+          coords: "Lion 24°18' · Maître : Soleil",
+          title: "Votre trace dans la cité",
+          excerpt: "Votre vocation appelle une œuvre personnelle et rayonnante, où vous pouvez signer de votre nom ce que vous bâtissez avec cœur.",
+          page: "EXTRAIT · PAGE 184 / 240"
+        },
+        "11": {
+          tag: "Maison XI · Projets & Amitiés",
+          coords: "Balance 21°04' · Maître : Vénus",
+          title: "L'harmonie des cercles choisis",
+          excerpt: "Avec le Soleil en Maison XI, vos amitiés et vos engagements collectifs sont le lieu privilégié de votre rayonnement.",
+          page: "EXTRAIT · PAGE 198 / 240"
+        },
+        "12": {
+          tag: "Maison XII · Vie Intérieure",
+          coords: "Scorpion 04°19' · Maître : Pluton",
+          title: "Le silence fertile",
+          excerpt: "Mercure en Maison XII vous dote d'une intuition fine et d'une vie intérieure riche, propice à l'écriture et à la contemplation.",
+          page: "EXTRAIT · PAGE 212 / 240"
+        }
+      };
+
+      var btns = document.querySelectorAll('.house-btn');
+      var tagEl = document.getElementById('house-tag');
+      var coordsEl = document.getElementById('house-coords');
+      var titleEl = document.getElementById('house-title');
+      var excerptEl = document.getElementById('house-excerpt');
+      var pageEl = document.getElementById('house-page');
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-house');
+          var data = houses[id];
+          if (!data) return;
+
+          tagEl.textContent = data.tag;
+          coordsEl.textContent = data.coords;
+          titleEl.textContent = data.title;
+          excerptEl.textContent = data.excerpt;
+          pageEl.textContent = data.page;
+
+          btns.forEach(function (b) {
+            var active = b.getAttribute('data-house') === id;
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('bg-surface', !active);
+            b.classList.toggle('text-on-surface', !active);
+            b.classList.toggle('border-outline-variant', !active);
+          });
+
+          document.querySelectorAll('[data-wheel-house]').forEach(function (el) {
+            var active = el.getAttribute('data-wheel-house') === id;
+            el.setAttribute('fill', active ? '#232321' : '#65625C');
+            el.setAttribute('font-weight', active ? '600' : '400');
+            el.setAttribute('font-size', active ? '14' : '12');
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,4 +1,5 @@
 import { sequence, type Handle } from '@sveltejs/kit/hooks';
+import { SECURITY_HEADERS } from '#lib/seo.js';
 import { paraglideMiddleware } from '#lib/paraglide/server.js';
 import { getTextDirection } from '#lib/paraglide/runtime.js';
 import {
@@ -24,7 +25,7 @@ function isPageRequest(request: Request, pathname: string): boolean {
 // Visitor on "/" (English URL): send them to their saved language, or to the language their
 // browser asks for. English visitors stay on "/". A URL with a language prefix always wins.
 const localeRedirect: Handle = ({ event, resolve }) => {
-	const { pathname, search } = event.url;
+	const { pathname } = event.url; // url.search is read only when redirecting: reading it during prerender fails the build
 	const prefix = localePrefixOf(pathname);
 
 	if (prefix) {
@@ -37,7 +38,7 @@ const localeRedirect: Handle = ({ event, resolve }) => {
 			// A Response (not a thrown redirect) so that the Vary header is set on it too.
 			return new Response(null, {
 				status: 302,
-				headers: { location: localizePath(pathname, target) + search, vary: 'Accept-Language, Cookie' }
+				headers: { location: localizePath(pathname, target) + event.url.search, vary: 'Accept-Language, Cookie' }
 			});
 		}
 	}
@@ -67,4 +68,11 @@ const varyHeaders: Handle = async ({ event, resolve }) => {
 	return response;
 };
 
-export const handle: Handle = sequence(varyHeaders, localeRedirect, paraglideHandle);
+// Security headers on every page response, redirects included (AB-115). The CSP is set by kit.csp.
+const securityHeaders: Handle = async ({ event, resolve }) => {
+	const response = await resolve(event);
+	for (const [name, value] of Object.entries(SECURITY_HEADERS)) response.headers.set(name, value);
+	return response;
+};
+
+export const handle: Handle = sequence(securityHeaders, varyHeaders, localeRedirect, paraglideHandle);

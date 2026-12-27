@@ -29,7 +29,7 @@ Prepared 2026-12-22 for AB-1201 (CGV) and AB-1202 (privacy policy). No lawyer is
 1. Controller: the company above. Contact address for requests.
 2. Data collected: name, email, shipping address, birth date, birth time (may be unknown), birth place, order and payment status, language and cookie preference.
 3. Legal basis: contract (order and delivery), consent for the birth-data processing if needed (**lawyer to confirm** whether consent or contract is the right basis for chart content), legal obligation for invoices.
-4. Retention: birth date, time and place deleted 30 days after shipping. Shipping address deleted after shipping. Order record kept for accounting without personal fields. Confirm the accounting retention period (10 years for invoices in France is the usual reference).
+4. Retention (decided 2026-12-26): birth date, time and place and the shipping address are deleted once Lulu confirms the print job. The invoice keeps the buyer name and address for 10 years (accounting and VAT obligation). Confirm both periods and whether the PDF needs its own rule (see questions below).
 5. Processors and transfers: Lulu (print and shipping, US and other countries), Mollie (payment, NL), Supabase (database and storage, EU Frankfurt), Brevo (email, FR), Sentry (errors, EU), Plausible (analytics, EU, no cookies), Nominatim (geocoding of birth places, OpenStreetMap). Confirm that Lulu's transfers outside the EU are covered (standard contractual clauses).
 6. Cookies: which cookies are essential (language, cart). Confirm that no consent banner is needed for analytics (Plausible without cookies).
 7. User rights: access, rectification, erasure, portability, objection. How to exercise them and the response time (one month).
@@ -41,6 +41,10 @@ Prepared 2026-12-22 for AB-1201 (CGV) and AB-1202 (privacy policy). No lawyer is
 - Is the free PDF covered by the immediate-supply waiver, and what text should the buyer accept?
 - Are the bundle discounts and the "Generic" edition explanation compliant with the consumer price rules?
 - Do we need a mediator (médiateur de la consommation) entry in the legal page?
+- Invoices: is the buyer's name and address required on every invoice (B2C), and is 10 years the right retention? Confirm the accountant's view too.
+- Defects and the 2-year guarantee: if a book is faulty after the birth data is deleted, we cannot reprint it (no reprints are offered). Is a refund or credit an acceptable remedy under French and EU law, or must we replace the book? What should the terms say?
+- Free PDF: it is built from the birth data. If the free PDF is sold as a download, how long can the file stay on the download page, and what must the privacy policy say? If there is no free PDF, the PDF is deleted with the birth data.
+- Processors: how should the privacy policy describe the copies that Lulu, Mollie, Brevo and Supabase keep under their own retention rules?
 
 ## Output wanted
 - Marked-up CGV and privacy policy, in French and English.

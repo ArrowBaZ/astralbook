@@ -13,6 +13,12 @@
 	}: { compact?: boolean; activeHouse?: number; label?: string } = $props();
 
 	const C = 200;
+	// Coordinates to 0.1 unit: the wheel is in the HTML of every home page, so fewer digits means fewer bytes.
+	const round1 = (n: number) => Math.round(n * 10) / 10;
+	const pol = (...args: Parameters<typeof polar>): [number, number] => {
+		const [x, y] = polar(...args);
+		return [round1(x), round1(y)];
+	};
 	const asc = SAMPLE_CHART.ascendant;
 	const cusps = SAMPLE_CHART.cusps;
 	const planets: readonly Planet[] = SAMPLE_CHART.planets;
@@ -34,8 +40,8 @@
 
 	// Line from radius r1 to r2 along a longitude.
 	function seg(longitude: number, r1: number, r2: number) {
-		const [x1, y1] = polar(longitude, r1, asc, C, C);
-		const [x2, y2] = polar(longitude, r2, asc, C, C);
+		const [x1, y1] = pol(longitude, r1, asc, C, C);
+		const [x2, y2] = pol(longitude, r2, asc, C, C);
 		return { x1, y1, x2, y2 };
 	}
 
@@ -43,8 +49,8 @@
 
 	const signBoundaries = Array.from({ length: 12 }, (_, i) => ({ key: i, ...seg(i * 30, 154, 186) }));
 	const signMarks = Array.from({ length: 12 }, (_, i) => {
-		const [x, y] = polar(i * 30 + 15, 176, asc, C, C);
-		const [nx, ny] = polar(i * 30 + 15, 160, asc, C, C);
+		const [x, y] = pol(i * 30 + 15, 176, asc, C, C);
+		const [nx, ny] = pol(i * 30 + 15, 160, asc, C, C);
 		// Three-letter name, as printed on the wheel: "Scorpion" becomes "SCO".
 		const short = signName(signKey(i * 30 + 15)).slice(0, 3).toUpperCase();
 		return { index: i, x, y, nx, ny, short };
@@ -71,24 +77,24 @@
 	].map((angle) => ({
 		...angle,
 		line: seg(angle.longitude, 18, 186),
-		text: polar(angle.longitude, 203, asc, C, C)
+		text: pol(angle.longitude, 203, asc, C, C)
 	}));
 
 	const houseLabels = cusps.map((start, i) => {
 		const span = normalize(cusps[(i + 1) % 12] - start);
-		const [x, y] = polar(start + span / 2, 139, asc, C, C);
+		const [x, y] = pol(start + span / 2, 139, asc, C, C);
 		return { number: i + 1, numeral: ROMAN[i], x, y };
 	});
 
 	const aspectLines = aspectsOf(planets.map((p) => p.longitude)).map((aspect, i) => {
-		const [x1, y1] = polar(planets[aspect.from].longitude, 72, asc, C, C);
-		const [x2, y2] = polar(planets[aspect.to].longitude, 72, asc, C, C);
+		const [x1, y1] = pol(planets[aspect.from].longitude, 72, asc, C, C);
+		const [x2, y2] = pol(planets[aspect.to].longitude, 72, asc, C, C);
 		const soft = aspect.kind === 'trine' || aspect.kind === 'sextile';
 		return { key: i, x1, y1, x2, y2, soft, dashed: !soft };
 	});
 
 	const planetMarks = planets.map((planet) => {
-		const [x, y] = polar(planet.longitude, radii[planet.id], asc, C, C);
+		const [x, y] = pol(planet.longitude, radii[planet.id], asc, C, C);
 		return { id: planet.id, symbol: planet.symbol, x, y };
 	});
 
@@ -98,22 +104,22 @@
 
 <svg class="wheel" viewBox="-14 -14 428 428" fill="none" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
 	<!-- Rings -->
-	<circle cx={C} cy={C} r="186" style:stroke="var(--color-gold)" stroke-width="1" />
-	<circle cx={C} cy={C} r="154" style:stroke="var(--color-gold)" stroke-width="1" />
-	<circle cx={C} cy={C} r="124" style:stroke="var(--color-on-surface)" stroke-width="0.75" />
-	{#if !compact}<circle cx={C} cy={C} r="74" style:stroke="var(--color-gold)" stroke-width="0.75" stroke-dasharray="1 2" />{/if}
-	<circle cx={C} cy={C} r="18" style:stroke="var(--color-outline-variant)" stroke-width="0.75" />
+	<circle cx={C} cy={C} r="186" class="gold" stroke-width="1" />
+	<circle cx={C} cy={C} r="154" class="gold" stroke-width="1" />
+	<circle cx={C} cy={C} r="124" class="ink" stroke-width="0.75" />
+	{#if !compact}<circle cx={C} cy={C} r="74" class="gold" stroke-width="0.75" stroke-dasharray="1 2" />{/if}
+	<circle cx={C} cy={C} r="18" class="faint" stroke-width="0.75" />
 
 	{#if !compact}
 		<!-- Degree ticks on the outer edge -->
 		{#each ticks as tick (tick.key)}
-			<line x1={tick.x1} y1={tick.y1} x2={tick.x2} y2={tick.y2} style:stroke="var(--color-gold)" stroke-width="0.6" />
+			<line x1={tick.x1} y1={tick.y1} x2={tick.x2} y2={tick.y2} class="gold" stroke-width="0.6" />
 		{/each}
 	{/if}
 
 	<!-- Sign boundaries, glyphs and names -->
 	{#each signBoundaries as s (s.key)}
-		<line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} style:stroke="var(--color-gold)" stroke-width="0.75" />
+		<line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} class="gold" stroke-width="0.75" />
 	{/each}
 	{#each signMarks as mark (mark.index)}
 		<ZodiacSignMark index={mark.index} x={mark.x} y={mark.y} scale={0.58} gold={1.4} ink={0.8} />
@@ -126,7 +132,7 @@
 				font-family="JetBrains Mono, monospace"
 				font-size="5.5"
 				letter-spacing="0.4"
-				style:fill="var(--color-on-surface-variant)">{mark.short}</text
+				class="muted">{mark.short}</text
 			>
 		{/if}
 	{/each}
@@ -138,7 +144,7 @@
 			y1={line.y1}
 			x2={line.x2}
 			y2={line.y2}
-			style:stroke={line.heavy ? 'var(--color-on-surface)' : 'var(--color-gold)'}
+			class={line.heavy ? 'ink' : 'gold'}
 			stroke-width={line.heavy ? 1.2 : 0.75}
 		/>
 	{/each}
@@ -146,7 +152,7 @@
 	{#if !compact}
 		<!-- Angles across the wheel, with their labels -->
 		{#each angles as angle (angle.key)}
-			<line x1={angle.line.x1} y1={angle.line.y1} x2={angle.line.x2} y2={angle.line.y2} style:stroke="var(--color-on-surface)" stroke-width="0.9" />
+			<line x1={angle.line.x1} y1={angle.line.y1} x2={angle.line.x2} y2={angle.line.y2} class="ink" stroke-width="0.9" />
 			<text
 				x={angle.text[0]}
 				y={angle.text[1]}
@@ -154,7 +160,7 @@
 				dominant-baseline="middle"
 				font-family="JetBrains Mono, monospace"
 				font-size="7"
-				style:fill="var(--color-on-surface)">{angle.label}</text
+				class="ink-fill">{angle.label}</text
 			>
 		{/each}
 
@@ -168,7 +174,7 @@
 				font-family="JetBrains Mono, monospace"
 				font-size={activeHouse === house.number ? 12 : 10}
 				font-weight={activeHouse === house.number ? 600 : 400}
-				style:fill={activeHouse === house.number ? 'var(--color-on-surface)' : 'var(--color-on-surface-variant)'}>{house.numeral}</text
+				class={activeHouse === house.number ? 'ink-fill' : 'muted'}>{house.numeral}</text
 			>
 		{/each}
 
@@ -179,21 +185,21 @@
 				y1={line.y1}
 				x2={line.x2}
 				y2={line.y2}
-				style:stroke={line.soft ? 'var(--color-gold)' : 'var(--color-sage)'}
+				class={line.soft ? 'gold' : 'sage'}
 				stroke-width="0.8"
 				stroke-dasharray={line.dashed ? '3 2' : undefined}
 			/>
 		{/each}
 
 		<!-- Centre sun -->
-		<circle cx={C} cy={C} r="5" style:stroke="var(--color-gold)" stroke-width="0.8" />
+		<circle cx={C} cy={C} r="5" class="gold" stroke-width="0.8" />
 		{#each sunRays as ray, i (i)}
-			<line x1={ray.x1} y1={ray.y1} x2={ray.x2} y2={ray.y2} style:stroke="var(--color-gold)" stroke-width="0.7" />
+			<line x1={ray.x1} y1={ray.y1} x2={ray.x2} y2={ray.y2} class="gold" stroke-width="0.7" />
 		{/each}
 
 		<!-- Planets -->
 		{#each planetMarks as planet (planet.id)}
-			<circle cx={planet.x} cy={planet.y} r="9.5" style:fill="var(--color-surface)" style:stroke="var(--color-on-surface)" stroke-width="0.8" />
+			<circle cx={planet.x} cy={planet.y} r="9.5" class="surface-fill ink" stroke-width="0.8" />
 			<text
 				x={planet.x}
 				y={planet.y}
@@ -201,13 +207,21 @@
 				dominant-baseline="central"
 				font-family="'Noto Sans Symbols 2', 'Apple Symbols', 'Segoe UI Symbol', sans-serif"
 				font-size="12"
-				style:fill="var(--color-on-surface)">{planet.symbol}</text
+				class="ink-fill">{planet.symbol}</text
 			>
 		{/each}
 	{/if}
 </svg>
 
 <style>
+	/* Stroke and fill colours as classes: one rule instead of an inline style on each of ~400 elements. */
+	.gold { stroke: var(--color-gold); }
+	.ink { stroke: var(--color-on-surface); }
+	.faint { stroke: var(--color-outline-variant); }
+	.sage { stroke: var(--color-sage); }
+	.muted { fill: var(--color-on-surface-variant); }
+	.ink-fill { fill: var(--color-on-surface); }
+	.surface-fill { fill: var(--color-surface); }
 	.wheel {
 		display: block;
 		width: 100%;

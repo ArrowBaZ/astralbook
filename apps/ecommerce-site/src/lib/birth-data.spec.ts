@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isBirthComplete, validateBirth, type BirthInput } from '#lib/birth-data.js';
+import { birthDateFrom, daysInMonth, isBirthComplete, validateBirth, type BirthInput } from '#lib/birth-data.js';
 import { DRAFT_KEY, loadDraft, saveDraft, type KeyValueStore } from '#lib/draft.js';
 
 const TODAY = new Date('2026-12-22T12:00:00Z');
@@ -23,6 +23,23 @@ function memoryStore(initial: Record<string, string> = {}): KeyValueStore & { da
 		}
 	};
 }
+
+describe('birth date selects', () => {
+	it('builds YYYY-MM-DD only once day, month and year are all picked', () => {
+		expect(birthDateFrom('1994', '10', '14')).toBe('1994-10-14');
+		expect(birthDateFrom('1994', '2', '3')).toBe('1994-02-03');
+		expect(birthDateFrom('1994', '', '14')).toBe('');
+		expect(birthDateFrom('', '10', '14')).toBe('');
+	});
+
+	it('knows the length of each month, including leap years', () => {
+		expect(daysInMonth(2023, 2)).toBe(28);
+		expect(daysInMonth(2024, 2)).toBe(29);
+		expect(daysInMonth(1900, 2)).toBe(28);
+		expect(daysInMonth(2026, 12)).toBe(31);
+		expect(daysInMonth(2026, 4)).toBe(30);
+	});
+});
 
 describe('validateBirth', () => {
 	it('accepts a complete form', () => {

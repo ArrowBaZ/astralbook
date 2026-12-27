@@ -1,0 +1,22 @@
+# systemd unit for the storefront on the OVHcloud VPS (AB-010). Install as /etc/systemd/system/astralbook.service.
+[Unit]
+Description=AstralBook storefront (SvelteKit adapter-node)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=astralbook
+Group=astralbook
+WorkingDirectory=/srv/astralbook/app
+EnvironmentFile=/etc/astralbook/astralbook.env
+ExecStart=/usr/bin/node build
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

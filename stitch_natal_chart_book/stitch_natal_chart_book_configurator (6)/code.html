@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paiement sécurisé — Éditions Célestes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2C2C2A',
+        'on-primary': '#FAF8F5',
+        'surface': '#FAF8F5',
+        'on-surface': '#232321',
+        'surface-container': '#F2EDE4',
+        'on-surface-container': '#232321',
+        'surface-variant': '#E3DDD3',
+        'on-surface-variant': '#65625C',
+        'outline': '#66625C',
+        'outline-variant': '#E3DDD3',
+        'sage': '#7A8B7A',
+        'gold': '#C5A869',
+        'alabaster': '#FAF8F5',
+        'cream-stone': '#F2EDE4',
+        'charcoal-ink': '#232321',
+        'taupe-grey': '#66625C',
+        'deep-charcoal': '#2C2C2A',
+        'dark-linen': '#E3DDD3',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '3px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'page-margin': '24px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Distraction-Free Checkout Header -->
+  <header class="bg-surface border-b border-outline-variant">
+    <div class="max-w-[1100px] mx-auto px-lg h-16 flex items-center justify-between gap-md">
+      <a href="../home/AccueilBoutique.html" class="flex items-center gap-sm text-on-surface">
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="#C5A869" stroke-width="1"></circle>
+          <circle cx="12" cy="12" r="4" stroke="#232321" stroke-width="1"></circle>
+          <line x1="12" y1="2.5" x2="12" y2="21.5" stroke="#C5A869" stroke-width="0.75"></line>
+          <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#C5A869" stroke-width="0.75"></line>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg tracking-tight text-on-surface">Éditions Célestes</span>
+      </a>
+
+      <div class="flex items-center gap-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md text-sage" aria-hidden="true">lock</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Paiement sécurisé</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1100px] w-full mx-auto px-lg py-2xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+      <!-- LEFT COLUMN: Lean Single-Page Checkout Form -->
+      <form class="lg:col-span-7 flex flex-col gap-xl" onsubmit="return false;">
+
+        <!-- 1. Guest Email -->
+        <section class="flex flex-col gap-md pb-lg border-b border-outline-variant">
+          <div class="flex items-baseline justify-between gap-sm">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">1. Coordonnées</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Commande invité sans compte</span>
+          </div>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Adresse e-mail</span>
+            <input type="email" placeholder="camille.laurent@exemple.fr" required class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pour recevoir votre confirmation d&#39;impression et le suivi colis.</span>
+          </label>
+        </section>
+
+        <!-- 2. Shipping Address -->
+        <section class="flex flex-col gap-md pb-lg border-b border-outline-variant">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">2. Adresse de livraison</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Prénom</span>
+              <input type="text" value="Camille" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Nom</span>
+              <input type="text" value="Laurent" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-0 focus:outline-none">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Adresse postale</span>
+            <input type="text" placeholder="14 rue des Archives" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Code postal</span>
+              <input type="text" placeholder="75004" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-mono text-mono-md tabular-nums text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+            </label>
+            <label class="sm:col-span-2 flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Ville</span>
+              <input type="text" placeholder="Paris" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+            </label>
+          </div>
+        </section>
+
+        <!-- 3. Payment Selection -->
+        <section class="flex flex-col gap-md pb-lg border-b border-outline-variant">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">3. Règlement</h2>
+
+          <div class="grid grid-cols-3 gap-sm">
+            <button type="button" data-pay="card" class="pay-tab px-md py-sm rounded border border-primary bg-surface-container font-label text-label-md text-on-surface text-center">
+              <span data-design-text-token="label-md">Carte bancaire</span>
+            </button>
+            <button type="button" data-pay="apple" class="pay-tab px-md py-sm rounded border border-outline-variant bg-surface font-label text-label-md text-on-surface-variant hover:text-on-surface text-center">
+              <span data-design-text-token="label-md">Apple Pay</span>
+            </button>
+            <button type="button" data-pay="paypal" class="pay-tab px-md py-sm rounded border border-outline-variant bg-surface font-label text-label-md text-on-surface-variant hover:text-on-surface text-center">
+              <span data-design-text-token="label-md">PayPal</span>
+            </button>
+          </div>
+
+          <div id="card-fields" class="flex flex-col gap-md pt-xs">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Numéro de carte</span>
+              <input type="text" placeholder="4242 •••• •••• 4242" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-mono text-mono-md tabular-nums text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+            </label>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Expiration</span>
+                <input type="text" placeholder="MM / AA" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-mono text-mono-md tabular-nums text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Cryptogramme</span>
+                <input type="text" placeholder="123" class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-mono text-mono-md tabular-nums text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0 focus:outline-none">
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mandatory Accuracy Confirmation Checkbox -->
+        <section class="flex flex-col gap-md">
+          <label class="rounded border border-outline-variant bg-surface-container p-md flex items-start gap-md cursor-pointer">
+            <input type="checkbox" required class="mt-0.5 rounded-xs border-outline text-primary focus:ring-0">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+                Je confirme l&#39;exactitude des données de naissance avant impression
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">
+                Camille · 14 oct. 1994 · 08:42 · Paris
+              </span>
+            </div>
+          </label>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg hover:bg-charcoal-ink transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg">Valider et payer · 89,00 €</span>
+          </button>
+        </section>
+      </form>
+
+      <!-- RIGHT COLUMN: Fixed/Sticky Order Summary -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-8 rounded border border-outline-variant bg-surface-container p-lg flex flex-col gap-lg">
+        <div class="flex items-center justify-between border-b border-outline-variant pb-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Récapitulatif</h2>
+          <a href="../cart-drawer/PanierTiroir.html" class="font-label text-label-sm text-on-surface underline underline-offset-2">
+            <span data-design-text-token="label-sm">Modifier</span>
+          </a>
+        </div>
+
+        <!-- Book Item -->
+        <div class="flex gap-md pb-md border-b border-outline-variant">
+          <div class="w-16 aspect-[3/4] shrink-0 rounded-xs border border-outline-variant bg-surface p-xs flex flex-col justify-between items-center text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface italic">Camille</span>
+            <svg class="w-8 h-8" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <circle cx="50" cy="50" r="42" stroke="#C5A869" stroke-width="1.2"></circle>
+              <circle cx="50" cy="50" r="16" stroke="#232321" stroke-width="1"></circle>
+              <polygon points="50,16 80,68 20,68" stroke="#232321" stroke-width="0.9" fill="none"></polygon>
+            </svg>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">1994</span>
+          </div>
+
+          <div class="flex-1 flex flex-col justify-between gap-xs">
+            <div class="flex items-start justify-between gap-sm">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Le Livre du Ciel</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-on-surface">89,00 €</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Édition Personnalisée Standard · Reliure lin</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">14·10·1994 · 08:42 · Paris</span>
+          </div>
+        </div>
+
+        <!-- Totals -->
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sous-total</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-on-surface">89,00 €</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Livraison suivie</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Offerte</span>
+          </div>
+          <div class="flex items-baseline justify-between pt-sm border-t border-outline-variant">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Total TTC</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-on-surface">89,00 €</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-xs pt-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-sage" aria-hidden="true">verified</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Imprimé en Europe · Paiement chiffré SSL</span>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var cardFields = document.getElementById('card-fields');
+      document.querySelectorAll('.pay-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var mode = tab.getAttribute('data-pay');
+          cardFields.hidden = mode !== 'card';
+          document.querySelectorAll('.pay-tab').forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('border-primary', active);
+            t.classList.toggle('bg-surface-container', active);
+            t.classList.toggle('text-on-surface', active);
+            t.classList.toggle('border-outline-variant', !active);
+            t.classList.toggle('bg-surface', !active);
+            t.classList.toggle('text-on-surface-variant', !active);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
