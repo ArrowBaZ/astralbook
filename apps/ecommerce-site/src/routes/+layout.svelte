@@ -21,8 +21,10 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 	import { m } from '#lib/paraglide/messages.js';
 	import { deLocalizeUrl, getLocale, getTextDirection, localizeHref } from '#lib/paraglide/runtime.js';
 	import { BASE_LOCALE, isJournalLocale, localesFor } from '#lib/locale-data.js';
+	import { track } from '#lib/analytics.js';
 	import Header from '#lib/components/Header.svelte';
 	import CartDrawer from '#lib/components/CartDrawer.svelte';
+	import { untrack } from 'svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -48,6 +50,12 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 		const locale = getLocale();
 		document.documentElement.lang = locale;
 		document.documentElement.dir = getTextDirection(locale);
+	});
+
+	// One view per route. A language switch keeps the route id, so it is not counted again.
+	$effect(() => {
+		const route = page.route.id ?? 'other';
+		untrack(() => track('page_view', route));
 	});
 </script>
 

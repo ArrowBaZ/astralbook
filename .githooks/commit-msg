@@ -5,7 +5,7 @@ msg=$(head -n 1 "$1")
 case "$msg" in
   Merge\ *|Revert\ *|fixup!\ *|squash!\ *) exit 0 ;;
 esac
-if printf '%s' "$msg" | grep -Eq '^(feat|fix|docs|test|refactor|perf|ci|build|chore|style)\(AB-[0-9]{3}\): .+'; then
+if printf '%s' "$msg" | grep -Eq '^(feat|fix|docs|test|refactor|perf|ci|build|chore|style)\(AB-[0-9]{3,}\): .+'; then
   exit 0
 fi
 echo "Commit message must look like: feat(AB-107): short summary" >&2

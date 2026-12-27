@@ -20,7 +20,7 @@ npm ci                                   # one install for all workspaces
 npm run dev                              # http://localhost:5173 (EN) and /fr (FR)
 ```
 
-Optional: copy the `.env.example` files to `.env` when a package needs a secret (see section 6). The storefront needs none yet.
+Optional: copy the `.env.example` files to `.env` when a package needs a secret. The storefront needs no secret. Its build variables (site URL, Supabase publishable key) are in section 6.
 
 ## 3. Repository layout
 
@@ -121,9 +121,9 @@ The language the printed book is written in is separate from the site language. 
 
 Pages live in `src/routes/`. Do not create a `[lang]` folder: Paraglide and `src/hooks.ts` handle the prefix.
 
-### 5.5 Adapter
+### 5.5 Adapter and hosting
 
-`adapter-auto` is used until hosting is chosen (AB-010). When it is, switch to the matching adapter and update this section.
+`@sveltejs/adapter-static` (ADR 0006). Every route is prerendered, so `npm run build` writes plain files to `apps/ecommerce-site/build/`. Those files are uploaded to the OVHcloud shared hosting. Section 14 covers the upload. The VPS files in `apps/ecommerce-site/deploy/` are not used.
 
 ## 6. Environment and secrets
 
@@ -131,6 +131,16 @@ Pages live in `src/routes/`. Do not create a `[lang]` folder: Paraglide and `src
 - Copy it to `.env` in the same folder. `.env` and `.env.*` are git-ignored (except `.env.example`).
 - Read secrets on the server only. Never put a secret in a `PUBLIC_` variable or in client code.
 - Use sandbox keys until the go / no-go (AB-1405). Account and key list: `planning/questions/api-keys-and-accounts.md`.
+
+### 6.1 Storefront build variables
+
+| Variable | Read at | Needed for | Value |
+|---|---|---|---|
+| `PUBLIC_SITE_URL` | build | canonical URLs, sitemap, robots, hreflang | `https://editionscelestes.com` (production) |
+| `PUBLIC_SUPABASE_URL` | build, in the browser | analytics (`src/lib/analytics.ts`) | Supabase project URL |
+| `PUBLIC_SUPABASE_ANON_KEY` | build, in the browser | analytics | Supabase **publishable** key, `sb_publishable_…`. Public by design. Never put a `service_role` key here. |
+
+Set them in `apps/ecommerce-site/.env` (git-ignored) so every build picks them up, or pass them on the command line (section 14.2). If the two Supabase variables are empty, analytics turns itself off and the build still works.
 - A key that was pasted in chat, or committed by mistake, must be rotated at once. Runbook: AB-1208.
 
 ## 7. Lulu shipping probe
@@ -172,9 +182,11 @@ npm run probe --workspace print-worker -- --countries FR,DE --pages 48 --pod 060
 | Translations | The 24 UI languages are machine-drafted, not native-reviewed. | AB-111 |
 | Language switch | Checked with curl and unit tests; no browser test yet. | AB-113 |
 | Paraglide plugin | Dev only. Builds run the CLI first, so both use the same generated files. | AB-110 |
-| Adapter | `adapter-auto`, not a host yet. Build prints a warning. | AB-010 |
+| Adapter | `adapter-static` (ADR 0006). Hosting is OVH shared, uploaded by hand (section 14). | AB-1413 |
 | Storefront env | No validation yet: there is no secret to validate. | AB-103 |
 | Chart and PDF services | Folders exist, no code. | E03, E04 |
+| Analytics auth header | `src/lib/analytics.ts` sends the publishable key as `Authorization: Bearer`. Supabase publishable keys are not JWTs, so the write may be rejected and the failure is silent. Remove the header once a row lands. | open |
+| Deploy | Manual SFTP upload, no CI deploy. The OVH plan has no SSH or key login. Apache redirects add `:443` to the `Location` header. | AB-1413 |
 
 ## 11. Troubleshooting
 
@@ -184,7 +196,9 @@ npm run probe --workspace print-worker -- --countries FR,DE --pages 48 --pod 060
 | `$lib has been removed. Use #lib instead` | Import from `#lib/...`, see 5.2. |
 | `Missing LULU_CLIENT_KEY or LULU_CLIENT_SECRET` | Fill in `services/print-worker/.env`, see section 7. |
 | `npm ci` fails on engines | Use Node 22 or newer: `node -v`. |
-| Build warns "Could not detect a supported production environment" | Expected until hosting is chosen (AB-010). |
+| Build logs `404 GET /journal` during prerender | Expected. The journal is French only (AB-1311), so the English URL 404s. The build still succeeds. |
+| Build logs `IMPORT_IS_UNDEFINED` for `PUBLIC_SUPABASE_*` in `src/lib/analytics.ts` | Reported on the last build with the variables passed on the command line. Check the analytics rows in Supabase after a deploy before you trust it (section 14.4). |
+| Live sitemap lists `http://sveltekit-prerender/` | The build ran without `PUBLIC_SITE_URL`. Rebuild with it set (section 14.2) and upload again. |
 
 ## 12. Where to ask and decide
 
@@ -206,3 +220,80 @@ To skip the hooks in an emergency: `git commit --no-verify`. CI still runs every
 The browser tests run against the dev server on port 5173 (`playwright.config.ts`). The first request to each route compiles it, so the helpers retry clicks until Svelte has attached its handlers.
 
 Gotcha: the `paraglide` script must pass the same `--strategy` as `vite.config.ts` (`url cookie baseLocale`). Without it the CLI writes a runtime that ignores the URL, and `/fr` renders in English. `npm run check` and `npm run build` both run that script.
+
+## 14. Deploying the storefront (OVHcloud shared hosting)
+
+The storefront is a static site (ADR 0006). There is no server to run: checkout, orders and print jobs run on Supabase. A deploy is: build locally, upload `build/` over SFTP, check the live site.
+
+### 14.1 What is what
+
+| Item | What it is | Where |
+|---|---|---|
+| `apps/ecommerce-site/build/` | Output of `npm run build`. Upload its contents, not the folder itself. | Local, git-ignored |
+| `static/.htaccess` | Apache rules: `/product` 301 to `/natal-chart-book-gift`, `frame-ancestors 'none'`. Copied into `build/` by the build. | Repo |
+| `static/` (`og-image.png`, `apple-touch-icon.png`) | Files served as they are. | Repo |
+| `PUBLIC_SITE_URL` | Build-time. Sets the canonical origin in sitemap, robots and hreflang. | `.env` or command line |
+| `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` | Build-time. Used by analytics in the browser. | `.env` or command line |
+| SFTP host | `ftp.cluster130.hosting.ovh.net`, port 22, SFTP only. The OVH plan has no SSH and no key login: use the FTP account password. | OVH panel |
+| FTP user | The main account on the OVH hosting (`editioq` at the time of writing). | OVH panel |
+| Web root | The folder Apache serves for the domain: `/homez.1012/<user>/www` is assumed. Confirm it in the OVH panel before the first `--delete` upload. | OVH panel |
+| Domain | `https://editionscelestes.com` (sender domain for email, see ADR 0010). Confirm it is the site domain. | OVH panel |
+
+### 14.2 Build with the right variables
+
+Preferred: put the values in `apps/ecommerce-site/.env` once (git-ignored), then:
+
+```sh
+cd apps/ecommerce-site
+npm ci                     # first time, or after dependency changes
+npm test && npm run check  # must pass before a deploy
+npm run build              # paraglide, then vite build with adapter-static
+```
+
+Or pass them for one build only (the values are not written to a file):
+
+```sh
+cd apps/ecommerce-site
+PUBLIC_SITE_URL=https://editionscelestes.com \
+PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co \
+PUBLIC_SUPABASE_ANON_KEY=sb_publishable_<key> \
+npm run build
+```
+
+Checks on the output, before you upload:
+
+```sh
+grep -c 'https://editionscelestes.com' build/sitemap.xml       # more than 0
+grep -rl 'sveltekit-prerender' build || echo 'no placeholder origin'
+ls build/.htaccess build/fr/journal/index.html                  # both exist
+```
+
+Expected build logs: `Wrote site to "build"` and `done`. Two warnings are known: the `404 GET /journal` prerender line (section 11) and the `IMPORT_IS_UNDEFINED` lines for the Supabase variables in `analytics.ts` (section 10).
+
+### 14.3 Upload
+
+Use `lftp`. It mirrors `build/` into the web root and removes files that are no longer in the build. The FTP password is typed at the prompt and is never stored in the repo.
+
+```sh
+lftp -u <ftp-user> sftp://ftp.cluster130.hosting.ovh.net -e "mirror -R --delete --verbose=1 apps/ecommerce-site/build /homez.1012/<ftp-user>/www; bye"
+```
+
+Run it from the repo root. To avoid typing the password each time, `~/.netrc` (with `chmod 600`) also works. Delete it when the deploy is over: it holds the password in plain text. `--delete` empties the web root of anything not in `build/`. Check the web root path first.
+
+### 14.4 Verify the live site
+
+```sh
+curl -sI https://editionscelestes.com/ | head -1                 # HTTP/2 200
+curl -sI https://editionscelestes.com/ | grep -i content-security  # frame-ancestors 'none'
+curl -s https://editionscelestes.com/sitemap.xml | grep -c editionscelestes.com   # not 0
+curl -s https://editionscelestes.com/sitemap.xml | grep -c sveltekit-prerender    # must be 0
+curl -s -o /dev/null -w '%{http_code}\n' https://editionscelestes.com/fr/journal/ # 200
+curl -s -o /dev/null -w '%{http_code}\n' https://editionscelestes.com/journal     # 404, expected
+curl -sI https://editionscelestes.com/product | grep -i location                  # 301 to natal-chart-book-gift
+```
+
+Then open the site in a browser: the language switch, the journal, and an order step. Analytics rows appear in the `analytics_events` table in Supabase once the browser calls it (see section 10).
+
+### 14.5 Rollback
+
+Keep a copy of each release's `build/` folder outside the repo (for example, `tar czf` with the date and the git commit). To roll back, run the upload in 14.3 with that folder in place of `build/`.
