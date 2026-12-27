@@ -48,7 +48,3 @@
 - **Acceptance:** the secret link carries at least 128 random bits, generated on the server. Only a hash of the token is stored. Links are not sequential and do not contain the order number or the customer name. An unknown or wrong token gets the same 404 as a missing order. The page sends `noindex` and `Referrer-Policy: no-referrer`.
 - **Notes (2026-12-22):** written from the security review. AB-806 says "secret link" with no strength rule. This must exist before AB-806 ships.
 
-### AB-1416 · Supabase schema and RLS (products, orders, order_items)
-- **Status:** IN REVIEW · **Priority:** P0 · **Size:** S · **Depends on:** —
-- **Acceptance:** Tables exist in AstralBook production. Anonymous users can create draft orders only; no one can read or change orders from the browser.
-- **Note (2026-12-26):** Applied to production on 2026-12-26. The products table is still empty: real prices are needed.

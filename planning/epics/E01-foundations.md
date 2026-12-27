@@ -1,7 +1,7 @@
 # E01 · Foundations & Monorepo
 
 **Goal:** a clean monorepo with the agreed packages, environments and CI.
-**Status:** 7 of 21 done, 6 in review, 8 TODO. AB-104 and AB-105 wait on your accounts, see `planning/questions/`. AB-115 to AB-118 come from the 2026-12-22 security review.
+**Status:** 9 of 21 done, 6 in review, 8 TODO. AB-104 and AB-105 wait on your accounts, see `planning/questions/`. AB-115 to AB-118 come from the 2026-12-22 security review.
 
 ### AB-101 · Initialise the monorepo layout
 - **Status:** DONE · **Priority:** P0 · **Size:** S · **Depends on:** —
@@ -125,12 +125,3 @@
 - **Note (2026-12-24):** `/favicon.ico` and `/manifest.webmanifest` return 404, so every first visit logs an error. The layout links an SVG favicon only.
 - **Acceptance:** `/favicon.ico` returns 200; an apple-touch-icon exists; a web manifest is added or the request is dropped. Checked with `curl` on the production build.
 
-### AB-1413 · Static build for OVH shared hosting
-- **Status:** IN REVIEW · **Priority:** P0 · **Size:** M · **Depends on:** —
-- **Acceptance:** Build runs with adapter-static, every route prerenders, output in build/ with .htaccess (product 301, frame-ancestors). Not uploaded yet.
-- **Note (2026-12-26):** adapter-node removed. Server-side locale redirect skipped in static: visitors choose a language from the links.
-
-### AB-1415 · Dependency upgrade and TypeScript pin
-- **Status:** DONE · **Priority:** P1 · **Size:** S · **Depends on:** —
-- **Acceptance:** Build, 45 unit tests and svelte-check pass on the upgraded packages.
-- **Note (2026-12-26):** TypeScript kept at 6.x: svelte-check does not support 7.x yet.

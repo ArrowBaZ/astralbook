@@ -28,3 +28,6 @@ Thumbs.db
 
 # IDE project files (personal, not shared)
 .idea/
+
+# Supabase CLI local state and secrets
+supabase/.temp/

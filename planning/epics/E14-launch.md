@@ -1,7 +1,7 @@
 # E14 · Testing & Launch
 
 **Goal:** prove the whole flow works with real books, then open sales.
-**Status:** 0 of 10 done.
+**Status:** 2 of 15 done.
 
 ### AB-1401 · Physical proof order (BAT)
 - **Status:** TODO · **Priority:** P0 · **Size:** M · **Depends on:** AB-904, AB-407
@@ -47,3 +47,30 @@
 - **Built (2026-12-25):** scripts/preprod-smoke.mjs (npm run smoke) checks 18 HTTP page views, headers, metadata, sitemap and robots: 0 failures. Browser pass (console errors, 36 views, mobile) still open.
 - **Done (2026-12-25):** browser pass on the Node 22 production build via the chrome-devtools CLI: 36 views, 0 console errors or warnings, 0 failed requests except the expected EN journal 404s, 0 horizontal overflow, correct lang and URL. Basket drawer and language switch verified. Not covered: real touch devices, keyboard and screen-reader passes (AB-1408, AB-1409).
 - **Browser pass (2026-12-25, IDE browser, production build):** 36 views (9 routes x EN/FR x 1280 and 390 px). No console errors or warnings reported, no failed or 5xx requests, no mobile overflow, lang, title, description and one h1 on each view. Found and fixed: CSP blocked the inlined fonts (data: URIs), now allowed. Still open: the language switcher and basket drawer did not respond to clicks in this tool, so interaction is unverified; run them in a real browser. Also open: the smoke script is HTTP-only.
+
+## Pre-prod review follow-ups (2026-12-26)
+
+### AB-1413 · Static build for OVH shared hosting
+- **Status:** IN REVIEW · **Priority:** P0 · **Size:** M · **Depends on:** —
+- **Acceptance:** Build runs with adapter-static, every route prerenders, output in build/ with .htaccess (product 301, frame-ancestors). Not uploaded yet.
+- **Note (2026-12-26):** adapter-node removed. Server-side locale redirect skipped in static: visitors choose a language from the links.
+
+### AB-1415 · Dependency upgrade and TypeScript pin
+- **Status:** DONE · **Priority:** P1 · **Size:** S · **Depends on:** —
+- **Acceptance:** Build, 45 unit tests and svelte-check pass on the upgraded packages.
+- **Note (2026-12-26):** TypeScript kept at 6.x: svelte-check does not support 7.x yet.
+
+### AB-1414 · Thank-you page /checkout/merci
+- **Status:** IN REVIEW · **Priority:** P0 · **Size:** S · **Depends on:** AB-1413
+- **Acceptance:** Mollie redirects here after payment. Page renders in EN and FR.
+- **Note (2026-12-26):** Built, not viewed in a browser yet. Other languages fall back to English (translations needed before launch).
+
+### AB-1417 · Wire checkout to the backend
+- **Status:** TODO · **Priority:** P0 · **Size:** M · **Depends on:** AB-1416, AB-703
+- **Acceptance:** Submit saves the draft order (with birth data) to Supabase, calls create-payment and redirects to the Mollie checkout URL. Shows an error and stays on the page if the backend call fails.
+- **Note (2026-12-26):** Found in the 2026-12-26 pre-prod review: the checkout submit handler does nothing today, so no order can be placed.
+
+### AB-1416 · Supabase schema and RLS (products, orders, order_items)
+- **Status:** IN REVIEW · **Priority:** P0 · **Size:** S · **Depends on:** —
+- **Acceptance:** Tables exist in AstralBook production. Anonymous users can create draft orders only; no one can read or change orders from the browser.
+- **Note (2026-12-26):** Applied to production on 2026-12-26. The products table is still empty: real prices are needed.

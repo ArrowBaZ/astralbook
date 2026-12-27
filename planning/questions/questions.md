@@ -24,7 +24,7 @@ Each item has my recommendation. Reply "ok" to take it, or give your own answer.
    - **Decision:** Mollie. `MOLLIE_API_KEY` replaces the generic payment variables. Mollie sends no webhook signing secret; the webhook receives a payment ID and we fetch the status from Mollie's API. Fees go in the price table (AB-702).
 
 6. **Who collects the shipping address (AB-007).** Your reply: we need the address to place the Lulu order, but we do not need to keep it.
-   - **Decision:** our own checkout form collects the shipping address (Mollie does not collect it for us). We send it to Lulu when the print job is created, and delete it after the parcel ships, keeping only the order record without personal fields (same rule as item 10).
+   - **Decision:** our own checkout form collects the shipping address (Mollie does not collect it for us). We send it to Lulu when the print job is created, and delete it after the parcel ships, keeping only the order record without personal fields (decision 2026-12-26: deleted once Lulu confirms the print job; the invoice keeps name and address for 10 years, see item 10).
 
 ## Product rules (E00)
 
@@ -36,10 +36,11 @@ Each item has my recommendation. Reply "ok" to take it, or give your own answer.
 
 9. **Premium extras (AB-008).** Your reply: the free PDF is delivered on a download page.
    - **Decision:** free PDF on a download page (signed link, 15 minutes, as for the print assets).
+- **Changed 2026-12-26:** the PDF is sold as a small-price entry product in the basket. OPEN: the price (owner), whether it is credited against a later book, and the download window.
    - **OPEN:** which of gilding, bookmark and box are physical, and who makes each one. Needed before AB-008 is done.
 
 10. **Birth-data retention (AB-009).** Your reply: ok.
-    - **Decision:** delete birth date, time and place 30 days after shipping. Keep only the order record without personal fields. To be checked by the lawyer (AB-1201).
+    - **Decision (changed 2026-12-26):** delete birth date, time and place once Lulu confirms the print job (SENT_TO_PRINT). No retention window after that. Keep the invoice record: buyer name and address, for 10 years as a legal obligation. To be checked by the lawyer (AB-1201).
 
 ## VAT and legal
 

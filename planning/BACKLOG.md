@@ -6,20 +6,20 @@ Last updated: 2026-12-26 (static build, checkout backend, pre-prod review: see L
 | Epic | Name | Tasks | Done | Open | File |
 |---|---|---|---|---|---|
 | E00 | Decisions & Discovery | 11 | 7 | 4 (2 in review) | [E00-decisions.md](epics/E00-decisions.md) |
-| E01 | Foundations & Monorepo | 23 | 10 | 13 (8 in review) | [E01-foundations.md](epics/E01-foundations.md) |
+| E01 | Foundations & Monorepo | 21 | 9 | 12 (7 in review) | [E01-foundations.md](epics/E01-foundations.md) |
 | E02 | Design System "Celestial Editorial" | 6 | 0 | 6 (2 in review) | [E02-design-system.md](epics/E02-design-system.md) |
 | E03 | Natal Chart Service (deterministic core) | 7 | 0 | 7 | [E03-natal-chart.md](epics/E03-natal-chart.md) |
 | E04 | Book Builder & Print PDF | 8 | 0 | 8 | [E04-book-builder.md](epics/E04-book-builder.md) |
 | E05 | Storefront & Product Pages | 10 | 0 | 10 (4 in review) | [E05-storefront.md](epics/E05-storefront.md) |
 | E06 | Configurator & Preview | 9 | 0 | 9 (3 in review) | [E06-configurator.md](epics/E06-configurator.md) |
-| E07 | Cart, Checkout & Payments | 11 | 0 | 11 (2 in review) | [E07-checkout.md](epics/E07-checkout.md) |
-| E08 | Orders & Book Jobs | 11 | 0 | 10 (3 in review) | [E08-orders-jobs.md](epics/E08-orders-jobs.md) |
+| E07 | Cart, Checkout & Payments | 9 | 0 | 9 (1 in review) | [E07-checkout.md](epics/E07-checkout.md) |
+| E08 | Orders & Book Jobs | 10 | 0 | 10 (2 in review) | [E08-orders-jobs.md](epics/E08-orders-jobs.md) |
 | E09 | Print Worker & Lulu Integration | 8 | 0 | 8 | [E09-print-worker.md](epics/E09-print-worker.md) |
 | E10 | Shipping, VAT & EU Delivery | 9 | 2 | 7 (2 in review) | [E10-shipping-vat.md](epics/E10-shipping-vat.md) |
 | E11 | Post-Sale & Customer Communication | 6 | 0 | 6 (1 blocked) | [E11-post-sale.md](epics/E11-post-sale.md) |
 | E12 | Legal, Privacy & Operations | 10 | 0 | 10 (1 blocked) | [E12-legal-ops.md](epics/E12-legal-ops.md) |
 | E13 | Acquisition: SEO, Journal, Horoscope & Video | 11 | 0 | 11 (4 in review) | [E13-acquisition.md](epics/E13-acquisition.md) |
-| E14 | Testing & Launch | 10 | 1 | 9 | [E14-launch.md](epics/E14-launch.md) |
+| E14 | Testing & Launch | 15 | 2 | 13 (3 in review) | [E14-launch.md](epics/E14-launch.md) |
 
 ## Critical path to the first sellable EU order
 

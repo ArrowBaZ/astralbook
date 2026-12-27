@@ -45,12 +45,3 @@
 - **Note (2026-12-22):** cart and checkout do not show the book language yet.
 - **Acceptance:** each cart line shows its book language (for example "Book language: German") and the checkout summary repeats it per article. Changing the language on a line updates that line only. The cart line type requires `bookLanguage` (`createCartLine`). Switching the site language does not change any book language already chosen.
 
-### AB-1414 · Thank-you page /checkout/merci
-- **Status:** IN REVIEW · **Priority:** P0 · **Size:** S · **Depends on:** AB-1413
-- **Acceptance:** Mollie redirects here after payment. Page renders in EN and FR.
-- **Note (2026-12-26):** Built, not viewed in a browser yet. Other languages fall back to English (translations needed before launch).
-
-### AB-1417 · Wire checkout to the backend
-- **Status:** TODO · **Priority:** P0 · **Size:** M · **Depends on:** AB-1416, AB-703
-- **Acceptance:** Submit saves the draft order (with birth data) to Supabase, calls create-payment and redirects to the Mollie checkout URL. Shows an error and stays on the page if the backend call fails.
-- **Note (2026-12-26):** Found in the 2026-12-26 pre-prod review: the checkout submit handler does nothing today, so no order can be placed.
