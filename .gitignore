@@ -1,12 +1,26 @@
 # Dependencies
 node_modules/
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
 # Environment and secrets (only the .env.example files are tracked)
 .env
 .env.*
 !.env.example
+*.env
 *.pem
-service-account-key.json
+*.key
+*.p8
+*.p12
+*.pfx
+*.keystore
+service-account*.json
+credentials*.json
+secrets/
 
 # Generated output: PDFs, print files, build artefacts
 /output/
@@ -16,18 +30,38 @@ service-account-key.json
 .svelte-kit/
 .vercel/
 .netlify/
+.wrangler/
+.cloudflare/
 .output/
 *.tsbuildinfo
 coverage/
+.cache/
+.eslintcache
+.vite/
+*.timestamp-*
+
+# Test and tool output
+test-results/
+playwright-report/
+.vitest-attachments/
+storybook-static/
 
 # Logs and OS / IDE noise
 *.log
 .DS_Store
 Thumbs.db
-.idea/workspace.xml
+Desktop.ini
 
 # IDE project files (personal, not shared)
 .idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
 
-# Supabase CLI local state and secrets
+# Claude Code local settings (personal, may hold paths or tokens)
+.claude/settings.local.json
+.claude/*.local.*
+
+# Supabase CLI local state and secrets (see supabase/.gitignore)
 supabase/.temp/
+supabase/.branches/

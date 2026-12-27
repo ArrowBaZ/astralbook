@@ -1,0 +1,11 @@
+# Supabase CLI local state (linked project, branch, container secrets). Never commit.
+.temp/
+.branches/
+snippets/
+
+# Secrets and local env files. Only the examples are tracked.
+.env
+.env.*
+!.env.example
+*.env
+secrets/
