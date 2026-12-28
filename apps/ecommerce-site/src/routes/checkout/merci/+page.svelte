@@ -16,5 +16,6 @@
 <main class="container merci">
 	<h1>{t.title}</h1>
 	<p class="lede">{t.text}</p>
+	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 	<a class="button" href={localizeHref('/')}>{t.home}</a>
 </main>

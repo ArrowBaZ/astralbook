@@ -63,6 +63,7 @@
 
 	// Puts the chosen edition and bundle in the cart, then goes to the configurator to fill in the details.
 	function personalise() {
+		cart.edition = edition;
 		cart.unitPrice = unit;
 		cart.quantity = copies;
 		cart.discount = discount;

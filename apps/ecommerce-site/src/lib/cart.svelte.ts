@@ -8,6 +8,7 @@ export const cart = $state({
 	open: false,
 	quantity: 1,
 	pdf: false,
+	edition: EDITIONS[1].id,
 	unitPrice: EDITIONS[1].price,
 	discount: 0 // euros off the whole order, from the bundle chosen on the product page
 });

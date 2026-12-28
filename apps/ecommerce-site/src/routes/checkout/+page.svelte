@@ -4,15 +4,22 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { cart, total } from '#lib/cart.svelte.js';
-	import { formatEuro } from '#lib/editions.js';
+	import { EDITIONS, formatEuro } from '#lib/editions.js';
 	import { loadDraft } from '#lib/draft.js';
 	import type { BirthInput } from '#lib/birth-data.js';
 	import BookCover from '#lib/components/BookCover.svelte';
+	import { OrderError, backendConfig, placeOrder } from '#lib/orders.js';
 
 	let draft = $state<Partial<BirthInput>>({});
 	onMount(() => {
 		draft = loadDraft(localStorage) ?? {};
 	});
+
+	let email = $state('');
+	let consent = $state(false);
+	let withdrawalRead = $state(false);
+	let busy = $state(false);
+	let error = $state<'form' | 'backend' | undefined>();
 
 	// Birth details as printed on the book: name, date, time, town.
 	const details = $derived.by(() => {
@@ -24,20 +31,30 @@
 		return [draft.firstName, day, time, place].filter(Boolean).join(' · ');
 	});
 
-	type Pay = 'card' | 'apple' | 'paypal';
-	let pay = $state<Pay>('card');
-	const payments: { id: Pay; label: () => string }[] = [
-		{ id: 'card', label: () => m.checkout_pay_card() },
-		{ id: 'apple', label: () => m.checkout_pay_apple() },
-		{ id: 'paypal', label: () => m.checkout_pay_paypal() }
-	];
-
 	const amount = $derived(formatEuro(total(), getLocale(), 2));
 	const subtotal = $derived(formatEuro(cart.quantity * cart.unitPrice, getLocale(), 2));
 
-	// shortcut: no payment provider is connected yet. Submitting does nothing, so no card data leaves the page.
-	function submit(event: SubmitEvent) {
+	// Card details are entered on Mollie's hosted page, never on this form.
+	// shortcut: the edition is matched from the cart by its id, set on the gift page only (AB-702 will move prices to the server).
+	async function submit(event: SubmitEvent) {
 		event.preventDefault();
+		error = undefined;
+		const edition = EDITIONS.find((e) => e.id === cart.edition);
+		const config = backendConfig();
+		if (!consent || !withdrawalRead || !edition) {
+			error = 'form';
+			return;
+		}
+		busy = true;
+		try {
+			if (!config) throw new OrderError('backend not configured');
+			const url = await placeOrder({ email, birth: draft, edition: edition.id, copies: cart.quantity, pdf: cart.pdf }, config);
+			window.location.assign(url);
+		} catch (e) {
+			const formProblem = e instanceof OrderError && ['invalid email', 'birth data missing'].includes(e.message);
+			error = formProblem ? 'form' : 'backend';
+			busy = false;
+		}
 	}
 </script>
 
@@ -57,7 +74,7 @@
 				</div>
 				<div class="field">
 					<label for="email">{m.checkout_email()}</label>
-					<input id="email" type="email" autocomplete="email" placeholder={m.checkout_email_placeholder()} aria-describedby="email-hint" required />
+					<input id="email" type="email" autocomplete="email" placeholder={m.checkout_email_placeholder()} aria-describedby="email-hint" bind:value={email} required />
 					<p id="email-hint" class="hint">{m.checkout_email_hint()}</p>
 				</div>
 			</section>
@@ -92,43 +109,30 @@
 
 			<section class="block">
 				<h2>{m.checkout_section_payment()}</h2>
-				<div class="pay-tabs" role="tablist" aria-label={m.checkout_section_payment()}>
-					{#each payments as option (option.id)}
-						<button type="button" role="tab" aria-selected={pay === option.id} class={{ active: pay === option.id }} onclick={() => (pay = option.id)}>
-							{option.label()}
-						</button>
-					{/each}
-				</div>
-
-				{#if pay === 'card'}
-					<div class="card-fields">
-						<div class="field">
-							<label for="card-number">{m.checkout_card_number()}</label>
-							<input id="card-number" class="mono" inputmode="numeric" autocomplete="cc-number" placeholder="4242 •••• •••• 4242" />
-						</div>
-						<div class="pair">
-							<div class="field">
-								<label for="card-exp">{m.checkout_expiry()}</label>
-								<input id="card-exp" class="mono" autocomplete="cc-exp" placeholder={m.checkout_expiry_placeholder()} />
-							</div>
-							<div class="field">
-								<label for="card-cvc">{m.checkout_cvc()}</label>
-								<input id="card-cvc" class="mono" inputmode="numeric" autocomplete="cc-csc" placeholder="123" />
-							</div>
-						</div>
-					</div>
-				{/if}
+				<p class="hint">{m.checkout_pay_hosted()}</p>
 			</section>
 
 			<label class="confirm">
-				<input type="checkbox" required />
+				<input type="checkbox" bind:checked={consent} required />
 				<span>
 					<span class="label-strong">{m.checkout_confirm()}</span>
 					<span class="mono hint">{details}</span>
 				</span>
 			</label>
 
-			<button class="button wide" type="submit">{m.checkout_submit({ price: amount })}</button>
+			<label class="confirm">
+				<input type="checkbox" bind:checked={withdrawalRead} required />
+				<span>
+					<span class="label-strong">{m.checkout_withdrawal()}</span>
+					<a class="text-link" href="/cgv" target="_blank" rel="external">{m.checkout_terms_link()}</a>
+				</span>
+			</label>
+
+			{#if error}
+				<p class="error" role="alert">{error === 'form' ? m.checkout_error_form() : m.checkout_error_backend()}</p>
+			{/if}
+
+			<button class="button wide" type="submit" disabled={busy}>{m.checkout_submit({ price: amount })}</button>
 		</form>
 
 		<aside class="summary card" aria-labelledby="summary-heading">
@@ -229,35 +233,6 @@
 	.trio {
 		display: grid;
 		gap: 0 var(--space-md);
-	}
-
-	.pay-tabs {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: var(--space-sm);
-	}
-
-	.pay-tabs button {
-		font: inherit;
-		font-size: 12px;
-		font-weight: 500;
-		padding: var(--space-sm) var(--space-md);
-		color: var(--color-on-surface-variant);
-		background: var(--color-surface);
-		border: 1px solid var(--color-outline-variant);
-		border-radius: var(--radius);
-		cursor: pointer;
-	}
-
-	.pay-tabs button.active {
-		color: var(--color-on-surface);
-		background: var(--color-surface-container);
-		border-color: var(--color-primary);
-	}
-
-	.card-fields {
-		display: grid;
-		gap: var(--space-sm);
 	}
 
 	.confirm {

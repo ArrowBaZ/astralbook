@@ -66,9 +66,10 @@
 - **Note (2026-12-26):** Built, not viewed in a browser yet. Other languages fall back to English (translations needed before launch).
 
 ### AB-1417 · Wire checkout to the backend
-- **Status:** TODO · **Priority:** P0 · **Size:** M · **Depends on:** AB-1416, AB-703
+- **Status:** IN REVIEW · **Priority:** P0 · **Size:** M · **Depends on:** AB-1416, AB-703
 - **Acceptance:** Submit saves the draft order (with birth data) to Supabase, calls create-payment and redirects to the Mollie checkout URL. Shows an error and stays on the page if the backend call fails.
 - **Note (2026-12-26):** Found in the 2026-12-26 pre-prod review: the checkout submit handler does nothing today, so no order can be placed.
+- **Note (2026-12-28):** `src/lib/orders.ts` saves the draft order and its lines, then calls create-payment and redirects to Mollie. Card fields removed (Mollie's hosted page takes card details). Bundles use one product row per edition and copies (`book-<edition>-<copies>`, prices in the table are the bundle totals). Not run end to end: needs the products rows (AB-1416), Mollie test keys and a live Supabase. **Shipping address is not stored**: the orders table has no column for it; a migration is needed before the first Lulu job.
 
 ### AB-1416 · Supabase schema and RLS (products, orders, order_items)
 - **Status:** IN REVIEW · **Priority:** P0 · **Size:** S · **Depends on:** —

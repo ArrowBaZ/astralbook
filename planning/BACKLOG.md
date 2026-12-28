@@ -1,7 +1,7 @@
 # AstralBook — Backlog Index
 
-**Total:** 150 tasks across 15 epics · **Done:** 20 · **In progress:** 0 · **In review:** 30 · **Todo:** 97 · **Blocked:** 2 · **Cancelled:** 1
-Last updated: 2026-12-26 (static build, checkout backend, pre-prod review: see LOGBOOK and reviews/2026-12-26-preprod-review.md)
+**Total:** 150 tasks across 15 epics · **Done:** 20 · **In progress:** 0 · **In review:** 32 · **Todo:** 96 · **Blocked:** 1 · **Cancelled:** 1
+Last updated: 2026-12-28 (static build, checkout backend, pre-prod review: see LOGBOOK and reviews/2026-12-26-preprod-review.md)
 
 | Epic | Name | Tasks | Done | Open | File |
 |---|---|---|---|---|---|
@@ -17,9 +17,9 @@ Last updated: 2026-12-26 (static build, checkout backend, pre-prod review: see L
 | E09 | Print Worker & Lulu Integration | 8 | 0 | 8 | [E09-print-worker.md](epics/E09-print-worker.md) |
 | E10 | Shipping, VAT & EU Delivery | 9 | 2 | 7 (2 in review) | [E10-shipping-vat.md](epics/E10-shipping-vat.md) |
 | E11 | Post-Sale & Customer Communication | 6 | 0 | 6 (1 blocked) | [E11-post-sale.md](epics/E11-post-sale.md) |
-| E12 | Legal, Privacy & Operations | 10 | 0 | 10 (1 blocked) | [E12-legal-ops.md](epics/E12-legal-ops.md) |
+| E12 | Legal, Privacy & Operations | 10 | 0 | 10 (1 in review) | [E12-legal-ops.md](epics/E12-legal-ops.md) |
 | E13 | Acquisition: SEO, Journal, Horoscope & Video | 11 | 0 | 11 (4 in review) | [E13-acquisition.md](epics/E13-acquisition.md) |
-| E14 | Testing & Launch | 15 | 2 | 13 (3 in review) | [E14-launch.md](epics/E14-launch.md) |
+| E14 | Testing & Launch | 15 | 2 | 13 (4 in review) | [E14-launch.md](epics/E14-launch.md) |
 
 ## Critical path to the first sellable EU order
 
@@ -54,7 +54,7 @@ Full list with recommendations: [`questions/`](questions/README.md). Accounts an
 
 - Hardcover `pod_package_id` for the probe re-run (AB-1003, AB-404), question 4
 - Sending domain and DNS for Brevo (AB-1102, blocked), question 18
-- Company legal name and contact email (AB-1209, blocked), question 12
+- Company legal name as on the Kbis, to check against the legal page (AB-1209, in review), question 12
 - Accountant answer on VAT: Lulu EU shipments and non-EU duties (AB-004), question 11
 - Lawyer review of CGV and privacy (AB-1201, AB-1202), checklist in `legal/lawyer-checklist.md`
 - First push to GitHub `astralbook` (AB-106), question 21

@@ -92,6 +92,7 @@ import '@fontsource/jetbrains-mono/latin-400.css';
 			{#if journalOpen}<a href={localizeHref('/journal')}>{m.nav_journal()}</a>{/if}
 			<a href={localizeHref('/a-propos')}>{m.nav_about()}</a>
 			<a href={localizeHref('/mentions-legales')}>{m.legal_link()}</a>
+				<a href={localizeHref('/cgv')}>CGV</a>
 		</nav>
 	</div>
 </footer>
